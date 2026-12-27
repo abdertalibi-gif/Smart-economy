@@ -1,9 +1,10 @@
 from __future__ import annotations
 
 import logging
-import os
 import re
-from typing import List, Optional
+from typing import Dict, List, Optional
+
+from curl_cffi import requests as curl_requests
 
 from app.scrapers.base_scraper import BaseScraper, ScrapeResult, ScrapedProduct
 
@@ -12,18 +13,33 @@ logger = logging.getLogger("smart_ecommerce.scrapers.amazon")
 
 class AmazonScraper(BaseScraper):
     """
-    Collecteur Amazon respectant strictement les conditions d'utilisation d'Amazon :
-    - Le scraping HTML automatisé des pages grand public Amazon est restreint par robots.txt
-      et protégé par des mécanismes anti-bot/CAPTCHA qu'il est interdit de contourner.
-    - La collecte automatisée en production doit passer par l'API officielle Amazon
-      (Product Advertising API / Creators API) avec clés configurées.
-    - En l'absence de clés officielles, `scrape()` retourne proprement un statut
-      `blocked_policy` sans simuler de fausses données.
-    - `parse_html()` reste disponible pour l'analyse BeautifulSoup4 de captures autorisées.
+    Collecteur Amazon utilisant exclusivement `curl_cffi.requests` pour les requêtes HTTP.
+    - Impersonation TLS/browser fingerprint compatible (`chrome`).
+    - Aucune utilisation de `requests`, `httpx`, Selenium ou Playwright.
+    - BeautifulSoup4 est utilisé uniquement pour parser le HTML déjà récupéré par `curl_cffi`.
+    - En cas de HTTP 403, 503 ou CAPTCHA, enregistre l'échec et arrête proprement la collecte
+      sans tenter de contournement.
     """
 
     source_name = "amazon"
     allowed_domains = ("amazon.fr", "amazon.com", "webservices.amazon.fr")
+
+    # Configuration centralisée du scraper Amazon (curl_cffi uniquement)
+    DEFAULT_TARGET_URL = "https://www.amazon.fr/s?k=ordinateur+portable"
+    IMPERSONATE_BROWSER = "chrome"
+    REQUEST_TIMEOUT_SECONDS = 15
+    MAX_RETRIES = 2
+    DEFAULT_HEADERS: Dict[str, str] = {
+        "Accept-Language": "fr-FR,fr;q=0.9,en-US;q=0.8,en;q=0.7",
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    }
+    CAPTCHA_MARKERS = (
+        "validatecaptcha",
+        "type the characters you see in this image",
+        "saisissez les caractères que vous voyez",
+        "sorry, we just need to make sure you're not a robot",
+        "api-services-support@amazon.",
+    )
 
     def parse_html(self, html: str, website_url: str = "https://www.amazon.fr") -> List[ScrapedProduct]:
         soup = self.parse_soup(html)
@@ -177,33 +193,89 @@ class AmazonScraper(BaseScraper):
 
         return self.deduplicate_products(items)
 
-    def scrape(self, target_url: Optional[str] = None, max_pages: int = 1) -> ScrapeResult:
-        has_official_paapi = bool(
-            os.getenv("AMAZON_PAAPI_ACCESS_KEY") and os.getenv("AMAZON_PAAPI_SECRET_KEY")
-        )
-        if not has_official_paapi:
-            msg = (
-                "Collecte Amazon suspendue par conformité (ToS & robots.txt) : "
-                "l'automatisation HTML directe sans identifiants API officiels (PA-API) "
-                "n'est pas autorisée. Utilisez la source autorisée ou configurez PA-API."
-            )
-            logger.info(msg)
-            return ScrapeResult(
-                source=self.source_name,
-                status="blocked_policy",
-                products=[],
-                errors=[msg],
-                pages_visited=0,
-            )
+    def _has_captcha(self, html: str) -> bool:
+        lower_html = html.lower()
+        return any(marker in lower_html for marker in self.CAPTCHA_MARKERS)
 
-        msg = (
-            "Clés PA-API détectées mais le client signé PA-API 5.0 n'est pas encore implémenté : "
-            "aucune collecte simulée autorisée."
-        )
+    def scrape(self, target_url: Optional[str] = None, max_pages: int = 1) -> ScrapeResult:
+        url = target_url or self.DEFAULT_TARGET_URL
+        errors: List[str] = []
+        pages_visited = 0
+
+        for attempt in range(1, self.MAX_RETRIES + 1):
+            try:
+                response = curl_requests.get(
+                    url,
+                    impersonate=self.IMPERSONATE_BROWSER,
+                    headers=self.DEFAULT_HEADERS,
+                    timeout=self.REQUEST_TIMEOUT_SECONDS,
+                )
+                pages_visited += 1
+                status_code = response.status_code
+
+                if status_code in (403, 503):
+                    msg = f"Échec d'accès Amazon (HTTP {status_code}) via curl_cffi : collecte arrêtée."
+                    logger.warning(msg)
+                    return ScrapeResult(
+                        source=self.source_name,
+                        status="blocked_http",
+                        products=[],
+                        errors=[msg],
+                        pages_visited=pages_visited,
+                    )
+
+                if status_code >= 400:
+                    msg = f"Erreur HTTP {status_code} lors de la requête Amazon via curl_cffi."
+                    logger.warning(msg)
+                    return ScrapeResult(
+                        source=self.source_name,
+                        status="error",
+                        products=[],
+                        errors=[msg],
+                        pages_visited=pages_visited,
+                    )
+
+                html = response.text or ""
+                if self._has_captcha(html):
+                    msg = "CAPTCHA / contrôle anti-bot détecté sur Amazon : collecte arrêtée sans contournement."
+                    logger.warning(msg)
+                    return ScrapeResult(
+                        source=self.source_name,
+                        status="blocked_captcha",
+                        products=[],
+                        errors=[msg],
+                        pages_visited=pages_visited,
+                    )
+
+                products = self.parse_html(html, website_url="https://www.amazon.fr")
+                if not products:
+                    msg = "Aucun produit valide extrait de la réponse Amazon."
+                    logger.info(msg)
+                    return ScrapeResult(
+                        source=self.source_name,
+                        status="empty",
+                        products=[],
+                        errors=[msg],
+                        pages_visited=pages_visited,
+                    )
+
+                return ScrapeResult(
+                    source=self.source_name,
+                    status="success",
+                    products=products,
+                    errors=[],
+                    pages_visited=pages_visited,
+                )
+
+            except Exception as exc:
+                msg = f"Erreur réseau/timeout curl_cffi Amazon (tentative {attempt}/{self.MAX_RETRIES}) : {exc}"
+                logger.warning(msg)
+                errors.append(msg)
+
         return ScrapeResult(
             source=self.source_name,
-            status="blocked_policy",
+            status="error",
             products=[],
-            errors=[msg],
-            pages_visited=0,
+            errors=errors,
+            pages_visited=pages_visited,
         )
