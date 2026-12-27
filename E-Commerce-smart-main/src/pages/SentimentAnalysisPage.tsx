@@ -102,8 +102,8 @@ export function SentimentAnalysisPage({
                     ? 'Données insuffisantes (insufficient_data) pour entraîner le classifieur NLP'
                     : 'Insufficient data (insufficient_data) to train the NLP classifier'
                   : lang === 'fr'
-                    ? 'Modèle non entraîné — lancez /api/v1/ml/train depuis AI Insights'
-                    : 'Model not trained — trigger /api/v1/ml/train from AI Insights'}
+                    ? 'Modèle non entraîné — lancez l’entraînement depuis AI Insights'
+                    : 'Model not trained — trigger training from AI Insights'}
             </div>
             <p className="mt-0.5">
               {overview.message ??
@@ -306,8 +306,8 @@ export function SentimentAnalysisPage({
         <CardHeader>
           <CardTitle>
             {lang === 'fr'
-              ? 'Testeur d’Inférence NLP (POST /api/v1/ml/sentiment/predict)'
-              : 'Live NLP Inference Tester (POST /api/v1/ml/sentiment/predict)'}
+              ? 'Testeur d’Inférence NLP'
+              : 'Live NLP Inference Tester'}
           </CardTitle>
           <CardDescription>
             {lang === 'fr'

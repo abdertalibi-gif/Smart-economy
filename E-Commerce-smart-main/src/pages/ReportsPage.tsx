@@ -833,8 +833,8 @@ export function ReportsPage({
           {data.products.length === 0 ? (
             <div className="px-6 py-8 text-center text-xs text-[var(--text-secondary)]">
               {lang === 'fr'
-                ? 'Source : /api/v1/products · Dernière collecte : aucune donnée enregistrée pour le moment.'
-                : 'Source: /api/v1/products · Last updated: no records collected yet.'}
+                ? 'Dernière collecte : aucune donnée enregistrée pour le moment.'
+                : 'Last updated: no records collected yet.'}
             </div>
           ) : (
             <div className="overflow-x-auto">

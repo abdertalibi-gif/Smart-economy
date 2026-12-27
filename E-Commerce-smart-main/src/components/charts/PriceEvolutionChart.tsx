@@ -46,18 +46,64 @@ export function PriceEvolutionChart({
     )
   );
 
-  if (data.length < 2 || seriesKeys.length === 0) {
+  if (data.length === 0 || seriesKeys.length === 0) {
     return (
       <div
         className="w-full flex flex-col items-center justify-center text-center px-4 text-xs text-[var(--text-muted)] space-y-1"
         style={{ height }}
       >
         <span className="font-medium text-[var(--text-secondary)]">
-          Historique insuffisant pour calculer cette évolution.
+          Aucune observation de prix enregistrée pour ce produit.
         </span>
-        <span>
-          ({data.length} observation(s) enregistrée(s) — minimum 2 dates requises)
-        </span>
+      </div>
+    );
+  }
+
+  if (data.length === 1) {
+    const point = data[0];
+    return (
+      <div
+        className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-app)] p-5 flex flex-col justify-between gap-4"
+        style={{ minHeight: Math.min(height, 180) }}
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span className="font-semibold text-[var(--text-primary)]">
+            Observation actuelle enregistrée
+          </span>
+          <span className="font-mono text-[var(--text-muted)]">
+            Date : {point.date}
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {seriesKeys.map((key, idx) => {
+            const value = point[key];
+            if (typeof value !== 'number') return null;
+            return (
+              <div
+                key={key}
+                className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] px-4 py-3 flex items-center justify-between gap-3"
+              >
+                <div className="flex items-center gap-2">
+                  <span
+                    className="h-2.5 w-2.5 rounded-full shrink-0"
+                    style={{ backgroundColor: SERIES_COLORS[idx % SERIES_COLORS.length] }}
+                  />
+                  <span className="text-xs font-medium text-[var(--text-secondary)]">
+                    {SERIES_LABELS[key] ?? key}
+                  </span>
+                </div>
+                <span className="font-mono text-sm font-bold text-[var(--text-primary)] tabular-nums">
+                  {formatCurrency(value, currency, effectiveSourceCurrency)}
+                </span>
+              </div>
+            );
+          })}
+        </div>
+
+        <div className="text-[11px] text-[var(--text-muted)]">
+          La courbe d’évolution s’affichera automatiquement dès qu’une 2ᵉ date de collecte sera enregistrée.
+        </div>
       </div>
     );
   }

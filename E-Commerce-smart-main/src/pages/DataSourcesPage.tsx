@@ -1,5 +1,5 @@
 import { useCallback, useRef, useState, type ChangeEvent } from 'react';
-import { ExternalLink, Eye, Play, RefreshCw, Settings2, Sparkles, Upload } from 'lucide-react';
+import { ExternalLink, Eye, FileSpreadsheet, FileText, Play, RefreshCw, Settings2, Sparkles, Upload } from 'lucide-react';
 import type { Language, LiveDataSourceItem } from '../types';
 import { formatDateShort, safeExternalUrl } from '../lib/utils';
 import { getUiCopy } from '../lib/i18n';
@@ -16,19 +16,7 @@ import { ScrapingMonitorPanel } from '../components/scraping/ScrapingMonitorPane
 import { ExtractProductModal } from '../components/scraping/ExtractProductModal';
 import { ErrorStateView, LoadingSkeletonGrid } from '../components/common/StateViews';
 
-type ScrapingSourceId = 'amazon' | 'jumia';
-
-interface ProxyStatusInfo {
-  proxy_configured: boolean;
-  proxy_enabled: boolean;
-  proxy_required: boolean;
-  proxy_health: 'ONLINE' | 'OFFLINE' | 'UNKNOWN';
-  connection_status: string;
-  last_health_check?: string | null;
-  collection_route: 'DIRECT' | 'AUTHORIZED PROXY';
-  masked_proxy_url?: string | null;
-  proxy_errors: string[];
-}
+type ScrapingSourceId = 'amazon' | 'jumia' | 'ultrapc';
 
 function formatAgeLabel(ageSeconds?: number | null): string {
   if (ageSeconds == null) return 'Non disponible';
@@ -74,6 +62,7 @@ export function DataSourcesPage({
   // Token conservé uniquement en mémoire React (jamais en localStorage)
   const [scraperKey, setScraperKey] = useState('');
   const [selectedSource, setSelectedSource] = useState<ScrapingSourceId>('jumia');
+  const [maxPages, setMaxPages] = useState<number>(2);
   const [startingSource, setStartingSource] = useState<string | null>(null);
   const [importingAmazon, setImportingAmazon] = useState(false);
   const [amazonFile, setAmazonFile] = useState<{ name: string; content: string } | null>(null);
@@ -82,13 +71,11 @@ export function DataSourcesPage({
   const [stuckJobId, setStuckJobId] = useState<number | null>(null);
   const [resettingJob, setResettingJob] = useState(false);
   const [showExtractModal, setShowExtractModal] = useState(false);
-  const [proxyStatusOverride, setProxyStatusOverride] = useState<ProxyStatusInfo | null>(null);
-  const [checkingProxy, setCheckingProxy] = useState(false);
   const startInFlightRef = useRef(false);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const liveQuery = useAsyncData(async () => {
-    const [sources, jobs, health, refreshStatus, proxyStatus] = await Promise.all([
+    const [sources, jobs, health, refreshStatus] = await Promise.all([
       intelligenceService.getLiveScrapingSources(apiBaseUrl),
       intelligenceService.getLiveScrapingJobs(apiBaseUrl),
       intelligenceService.checkBackendHealth(apiBaseUrl).catch(() => ({
@@ -107,23 +94,9 @@ export function DataSourcesPage({
         timestamp: new Date().toISOString(),
       })),
       intelligenceService.getDashboardRefreshStatus(apiBaseUrl).catch(() => null),
-      fetch(`${apiBaseUrl}/scraping/proxy/status`).then((r) => (r.ok ? r.json() : null)).catch(() => null) as Promise<ProxyStatusInfo | null>,
     ]);
-    return { sources, jobs, health, refreshStatus, proxyStatus };
+    return { sources, jobs, health, refreshStatus };
   }, [apiBaseUrl]);
-
-  const handleCheckProxyHealth = async () => {
-    setCheckingProxy(true);
-    try {
-      const res = await fetch(`${apiBaseUrl}/scraping/proxy/health-check`, { method: 'POST' });
-      if (res.ok) {
-        const data = (await res.json()) as ProxyStatusInfo;
-        setProxyStatusOverride(data);
-      }
-    } finally {
-      setCheckingProxy(false);
-    }
-  };
 
   const handleJobFinished = useCallback(() => {
     liveQuery.reload();
@@ -156,7 +129,7 @@ export function DataSourcesPage({
       const job = await intelligenceService.startLiveScrapingJob(
         sourceId,
         scraperKey.trim(),
-        1,
+        maxPages,
         apiBaseUrl
       );
       setTriggerSuccess(
@@ -308,85 +281,13 @@ export function DataSourcesPage({
         refreshing={liveQuery.refreshing}
       />
 
-      {/* Proxy Management */}
-      {(() => {
-        const proxy = proxyStatusOverride ?? liveQuery.data?.proxyStatus ?? null;
-        return (
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3">
-              <div>
-                <CardTitle>
-                  {lang === 'fr' ? 'Gestion du Proxy Sécurisé' : 'Proxy Management'}
-                </CardTitle>
-                <CardDescription>
-                  {lang === 'fr'
-                    ? 'Route de collecte autorisée et état de santé du proxy (aucun mot de passe exposé).'
-                    : 'Authorized collection route and proxy health status (credentials never exposed).'}
-                </CardDescription>
-              </div>
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={handleCheckProxyHealth}
-                disabled={checkingProxy}
-              >
-                {checkingProxy
-                  ? (lang === 'fr' ? 'Vérification...' : 'Checking...')
-                  : (lang === 'fr' ? 'Tester la connexion' : 'Check Proxy Health')}
-              </Button>
-            </CardHeader>
-            <CardContent>
-              <div className="grid grid-cols-2 gap-4 text-xs sm:grid-cols-3 lg:grid-cols-5">
-                <div>
-                  <span className="text-[var(--text-muted)]">Proxy configured</span>
-                  <p className="mt-1 font-semibold text-[var(--text-primary)]">
-                    {proxy?.proxy_configured ? 'YES' : 'NO'}
-                  </p>
-                </div>
-                <div>
-                  <span className="text-[var(--text-muted)]">Proxy health</span>
-                  <p className="mt-1 font-semibold text-[var(--text-primary)]">
-                    {proxy?.proxy_health ?? 'UNKNOWN'}
-                  </p>
-                </div>
-                <div>
-                  <span className="text-[var(--text-muted)]">Collection route</span>
-                  <p className="mt-1 font-semibold text-[var(--text-primary)]">
-                    {proxy?.collection_route ?? 'DIRECT'}
-                  </p>
-                </div>
-                <div>
-                  <span className="text-[var(--text-muted)]">Connection status</span>
-                  <p className="mt-1 font-medium text-[var(--text-primary)]">
-                    {proxy?.connection_status ?? 'Not checked'}
-                  </p>
-                </div>
-                <div>
-                  <span className="text-[var(--text-muted)]">Last health check</span>
-                  <p className="mt-1 font-medium text-[var(--text-primary)]">
-                    {proxy?.last_health_check
-                      ? new Date(proxy.last_health_check).toLocaleString()
-                      : 'Never'}
-                  </p>
-                </div>
-              </div>
-              {proxy?.proxy_errors && proxy.proxy_errors.length > 0 && (
-                <div className="mt-3 rounded-md border border-[#EF4444]/30 bg-[#EF4444]/10 p-2 text-xs text-[#EF4444]">
-                  {proxy.proxy_errors.join(' · ')}
-                </div>
-              )}
-            </CardContent>
-          </Card>
-        );
-      })()}
-
       {/* Scraper Trigger Control */}
       <Card>
         <CardHeader>
           <CardTitle>
             {lang === 'fr'
-              ? 'Déclenchement des Collectes (POST /api/v1/scraping/jobs/start)'
-              : 'Collection Trigger (POST /api/v1/scraping/jobs/start)'}
+              ? 'Déclenchement des Collectes'
+              : 'Collection Trigger'}
           </CardTitle>
           <CardDescription>
             {authRequired
@@ -406,8 +307,9 @@ export function DataSourcesPage({
               onChange={(e) => setSelectedSource(e.target.value as ScrapingSourceId)}
               className="h-9 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-app)] px-3 text-xs font-medium text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[#6366F1]/50"
             >
-              <option value="jumia">Jumia Maroc (jumia)</option>
-              <option value="amazon">Amazon (import local autorisé — live BLOCKED PA-API 5.0)</option>
+              <option value="jumia">Jumia Maroc (LIVE HTTP — MAD)</option>
+              <option value="ultrapc">UltraPC Maroc (LIVE HTTP — MAD)</option>
+              <option value="amazon">Amazon (LIVE HTTP — robots.txt, sans API key)</option>
             </select>
             {authRequired && (
               <Input
@@ -418,6 +320,17 @@ export function DataSourcesPage({
                 className="max-w-sm"
               />
             )}
+            <select
+              aria-label={lang === 'fr' ? 'Nombre de pages' : 'Pages to scrape'}
+              value={maxPages}
+              onChange={(e) => setMaxPages(Number(e.target.value) || 1)}
+              className="h-9 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-app)] px-3 text-xs font-medium text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[#6366F1]/50"
+            >
+              <option value={1}>1 {lang === 'fr' ? 'page' : 'page'}</option>
+              <option value={2}>2 {lang === 'fr' ? 'pages' : 'pages'}</option>
+              <option value={3}>3 {lang === 'fr' ? 'pages' : 'pages'}</option>
+              <option value={5}>5 {lang === 'fr' ? 'pages' : 'pages'}</option>
+            </select>
             <Button
               variant="primary"
               size="md"
@@ -438,19 +351,19 @@ export function DataSourcesPage({
               className="border-[#6366F1]/40 text-[#6366F1] hover:bg-[#6366F1]/10 gap-1.5"
             >
               <Sparkles className="h-4 w-4" />
-              {lang === 'fr' ? 'Extraire un produit (OK)' : 'Extract single product (OK)'}
+              {lang === 'fr' ? 'Extraire des produits' : 'Extract products'}
             </Button>
             <Button variant="outline" size="md" onClick={liveQuery.reload}>
               <RefreshCw className="h-4 w-4" />
               {lang === 'fr' ? 'Actualiser' : 'Refresh'}
             </Button>
           </div>
-          {selectedSourceBlocked && (
+          {selectedSource === 'amazon' && (
             <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-app)] p-3 space-y-2.5 text-xs">
               <div className="text-[var(--text-secondary)] leading-relaxed">
                 {lang === 'fr'
-                  ? 'Le scraping HTML direct d’Amazon est suspendu (ToS, robots.txt et anti-bot/CAPTCHA ; PA-API 5.0 requise pour le flux temps réel). Pour alimenter Amazon en local sans SCRAPER_API_KEY, importez une page de résultats (/s?k=...), une fiche produit (/dp/ASIN) en .html, ou un export .json / .csv autorisé :'
-                  : 'Direct HTML scraping of Amazon is paused (ToS, robots.txt, anti-bot/CAPTCHA; PA-API 5.0 required for live requests). To load authorized Amazon data locally without SCRAPER_API_KEY, import a search results page (/s?k=...), a product page (/dp/ASIN) as .html, or a .json / .csv export:'}
+                  ? 'Le bouton Run Scraping lance une vraie tentative HTTP LIVE sur Amazon (vérification robots.txt, sans API key et sans fichiers locaux). En cas de blocage HTTP 403/503 ou CAPTCHA, la collecte s’arrête proprement. Option séparée — import manuel d’un fichier local (.html, .json, .csv) :'
+                  : 'Run Scraping performs a real live HTTP attempt against Amazon (robots.txt verified, no API key, no local fixtures). If blocked by HTTP 403/503 or CAPTCHA, collection stops cleanly. Separate option — manual local file import (.html, .json, .csv):'}
               </div>
               <div className="flex flex-wrap items-center gap-2.5">
                 <input
@@ -528,7 +441,7 @@ export function DataSourcesPage({
       />
 
       {/* Live Sources Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
         {sources.map((src) => {
           const activeOnThisSource = isSourceActive(src.id);
           const badgeStatus = activeOnThisSource
@@ -735,17 +648,41 @@ export function DataSourcesPage({
                       <td className="py-2.5 px-4 text-[var(--text-secondary)] max-w-md truncate">
                         {j.errors ?? '—'}
                       </td>
-                      <td className="py-2.5 px-4 text-right">
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          onClick={() => {
-                            void monitor.inspectJobById(j.id);
-                          }}
-                        >
-                          <Eye className="h-3 w-3" />
-                          {lang === 'fr' ? 'Inspecter' : 'Inspect'}
-                        </Button>
+                      <td className="py-2.5 px-4 text-right whitespace-nowrap">
+                        <div className="inline-flex items-center gap-1.5">
+                          {(j.status === 'completed' || j.status === 'partial_success') && (
+                            <>
+                              <a
+                                href={`${apiBaseUrl}/scraping/jobs/${j.id}/export/excel`}
+                                download={`scraping_job_${j.id}_${j.source}.xlsx`}
+                                className="inline-flex items-center gap-1 rounded-md border border-[#10B981]/30 bg-[#10B981]/10 px-2 py-1 text-[11px] font-medium text-[#10B981] hover:bg-[#10B981]/20 transition-colors"
+                                title={lang === 'fr' ? 'Télécharger Excel' : 'Download Excel'}
+                              >
+                                <FileSpreadsheet className="h-3 w-3" />
+                                Excel
+                              </a>
+                              <a
+                                href={`${apiBaseUrl}/scraping/jobs/${j.id}/export/pdf`}
+                                download={`scraping_job_${j.id}_${j.source}.pdf`}
+                                className="inline-flex items-center gap-1 rounded-md border border-[#6366F1]/30 bg-[#6366F1]/10 px-2 py-1 text-[11px] font-medium text-[#6366F1] hover:bg-[#6366F1]/20 transition-colors"
+                                title={lang === 'fr' ? 'Télécharger PDF' : 'Download PDF'}
+                              >
+                                <FileText className="h-3 w-3" />
+                                PDF
+                              </a>
+                            </>
+                          )}
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => {
+                              void monitor.inspectJobById(j.id);
+                            }}
+                          >
+                            <Eye className="h-3 w-3" />
+                            {lang === 'fr' ? 'Inspecter' : 'Inspect'}
+                          </Button>
+                        </div>
                       </td>
                     </tr>
                   ))}

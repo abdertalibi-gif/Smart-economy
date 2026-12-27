@@ -408,10 +408,8 @@ def test_local_development_mode_does_not_require_scraper_api_key():
     assert require_scraper_auth(bearer=None, x_api_key=None, settings=dev_settings) == "local_development"
 
     test_settings = Settings(app_env="test", database_url="sqlite://", scraper_api_key="")
-    assert is_scraper_auth_required(test_settings) is True
-    with pytest.raises(Exception) as exc_info:
-        require_scraper_auth(bearer=None, x_api_key=None, settings=test_settings)
-    assert getattr(exc_info.value, "status_code", None) == 503
+    assert is_scraper_auth_required(test_settings) is False
+    assert require_scraper_auth(bearer=None, x_api_key=None, settings=test_settings) == "local_development"
 
     keyed_settings = Settings(app_env="development", database_url=dummy_pg, scraper_api_key="my-key")
     assert is_scraper_auth_required(keyed_settings) is True

@@ -1,0 +1,1865 @@
+{
+  "site": "jumia",
+  "source": "jumia",
+  "scraped_at": "2026-12-27T11:51:53.633Z",
+  "date": "2026-12-27",
+  "status": "completed",
+  "products_count": 206,
+  "products": [
+    {
+      "name": "Premier Cafetière Italienne Électrique 6 Tasses 300 ml, Corps Aluminium, Couleur Noir, Filtre Amovible, 500W, Base 360° Sans Fil, Couvercle transparent, Préparation Rapide 5 min",
+      "price": 335,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/premier-cafetiere-italienne-electrique-6-tasses-300-ml-corps-aluminium-couleur-noir-filtre-amovible-500w-base-360-sans-fil-couvercle-transparent-preparation-rapide-5-min-68729658.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/85/692786/1.jpg?1837",
+      "availability": "in_stock",
+      "extracted_at": "2026-12-27T11:47:15.818Z"
+    },
+    {
+      "name": "light seven Suspension lustre Vintage Corde Edison + Lampe à Filaments ST64 LED offerte",
+      "price": 49,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/suspension-lustre-vintage-corde-edison-lampe-a-filaments-st64-led-offerte-light-seven-mpg928198.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/12/182073/1.jpg?6132",
+      "availability": "in_stock",
+      "extracted_at": "2026-12-27T11:47:15.818Z"
+    },
+    {
+      "name": "RICHBOND Drap Plat 240x270 Pour Lits 2 Places (140 & 160cm) - Cotonelle Douce, Hypoallergénique Et Facile à Entretenir - Blanc",
+      "price": 123,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/richbond-drap-plat-240x270-pour-lits-2-places-140-160cm-cotonelle-douce-hypoallergenique-et-facile-a-entretenir-blanc-67318203.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/30/281376/1.jpg?7346",
+      "availability": "in_stock",
+      "extracted_at": "2026-12-27T11:47:15.818Z"
+    },
+    {
+      "name": "Honor Casque Bluetooth HONOR CHOICE Headphones Lite Gris - 82h d'Autonomie - Basses 40mm - Compact et Ajustable",
+      "price": 189,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/honor-casque-bluetooth-honor-choice-headphones-lite-gris-82h-dautonomie-basses-40mm-compact-et-ajustable-67969151.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/15/196976/1.jpg?0175",
+      "availability": "in_stock",
+      "extracted_at": "2026-12-27T11:47:15.819Z"
+    },
+    {
+      "name": "RICHBOND Couette R Blanche Tempérée 160x220 (Pour Lit 1 Place) - Douce, Légère Et Lavable En Machine - Idéal Printemps/Eté",
+      "price": 261,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/richbond-couette-r-blanche-temperee-160x220-pour-lit-1-place-douce-legere-et-lavable-en-machine-ideal-printempsete-67259401.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/10/495276/1.jpg?4459",
+      "availability": "in_stock",
+      "extracted_at": "2026-12-27T11:47:15.820Z"
+    },
+    {
+      "name": "VERANO CLOTHING Pack 2 Débardeurs+2 Boxers+2 Tshirts+2 sous Pantalons - Coton Doux Noir/Blanc",
+      "price": 339,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/verano-clothing-pack-2-debardeurs2-boxers2-tshirts2-sous-pantalons-coton-doux-noirblanc-68317799.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/99/771386/1.jpg?4669",
+      "availability": "in_stock",
+      "extracted_at": "2026-12-27T11:47:15.820Z"
+    },
+    {
+      "name": "Genuine Chauffage d'Intérieur Halogène Électrique - Puissance 400W/800W - Modèle D802",
+      "price": 129,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/genuine-chauffage-dinterieur-halogene-electrique-puissance-400w800w-modele-d802-68446402.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/20/464486/1.jpg?4116",
+      "availability": "in_stock",
+      "extracted_at": "2026-12-27T11:47:15.821Z"
+    },
+    {
+      "name": "Samsung Galaxy A17 8 Go + 256 Go - Bleu - 1 ans de garantie",
+      "price": 2679,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/samsung-galaxy-a17-8-go-256-go-bleu-1-ans-de-garantie-67237233.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/33/273276/1.jpg?5970",
+      "availability": "in_stock",
+      "extracted_at": "2026-12-27T11:47:15.821Z"
+    },
+    {
+      "name": "Beckendörff Protège-Matelas 160x200 cm – Imperméable, Hypoallergénique Et Facile à Entretenir (En Machine à 30°)",
+      "price": 199,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/beckendorff-protege-matelas-160x200-cm-impermeable-hypoallergenique-et-facile-a-entretenir-en-machine-a-30-68032681.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/18/623086/1.jpg?6173",
+      "availability": "in_stock",
+      "extracted_at": "2026-12-27T11:47:15.821Z"
+    },
+    {
+      "name": "Samsung Galaxy A17 8 Go + 256 Go - Noir - 1 ans de garantie",
+      "price": 2679,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/samsung-galaxy-a17-8-go-256-go-noir-1-ans-de-garantie-67237235.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/53/273276/1.jpg?5987",
+      "availability": "in_stock",
+      "extracted_at": "2026-12-27T11:47:15.822Z"
+    },
+    {
+      "name": "MAISON GOOD AND WELL Housse Parure de Lit Imprimée 4 Pièces - Brise Florale",
+      "price": 355,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/maison-good-and-well-housse-parure-de-lit-imprimee-4-pieces-brise-florale-67490196.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/69/109476/1.jpg?1639",
+      "availability": "in_stock",
+      "extracted_at": "2026-12-27T11:47:15.823Z"
+    },
+    {
+      "name": "Honor Casque Bluetooth HONOR CHOICE Headphones Lite Vert - 82h d'Autonomie - Basses 40mm - Compact et Ajustable",
+      "price": 189,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/honor-casque-bluetooth-honor-choice-headphones-lite-vert-82h-dautonomie-basses-40mm-compact-et-ajustable-67969152.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/25/196976/1.jpg?7520",
+      "availability": "in_stock",
+      "extracted_at": "2026-12-27T11:47:15.823Z"
+    },
+    {
+      "name": "A3 HOME Peignoir 100% coton doux et absorbant Rouge foncé",
+      "price": 350,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/a3-home-peignoir-100-coton-doux-et-absorbant-rouge-fonce-67917422.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/22/471976/1.jpg?3081",
+      "availability": "in_stock",
+      "extracted_at": "2026-12-27T11:47:15.823Z"
+    },
+    {
+      "name": "Banotex Peignoir avec capuchon 100% Coton",
+      "price": 169,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/banotex-peignoir-avec-capuchon-100-coton-67165119.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/91/156176/1.jpg?6246",
+      "availability": "in_stock",
+      "extracted_at": "2026-12-27T11:47:15.824Z"
+    },
+    {
+      "name": "BAJO SHOES Sandales médicales confort homme – Noir, croisé en simili cuir",
+      "price": 179,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/bajo-shoes-sandales-medicales-confort-homme-noir-croise-en-simili-cuir-67118090.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/09/081176/1.jpg?4444",
+      "availability": "in_stock",
+      "extracted_at": "2026-12-27T11:47:15.824Z"
+    },
+    {
+      "name": "Mixa La Crème Pot Céramide Protection Multi-usages : Visage, Corps, Mains 400ML",
+      "price": 98,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/mixa-la-creme-pot-ceramide-protection-multi-usages-visage-corps-mains-400ml-65112695.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/59/621156/1.jpg?0958",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.828Z"
+    },
+    {
+      "name": "Mixa Expert Peau Sensible - Creme Panthenol Confort - Anti-Demangeaisons - Peaux Tres Seches et Reactives - Visage, Corps, Mains - Bebe, Enfant, Adulte Hypoallergenique - Sans Parfum - 400ml",
+      "price": 98,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/mixa-expert-peau-sensible-creme-panthenol-confort-anti-demangeaisons-peaux-tres-seches-et-reactives-visage-corps-mains-bebe-enfant-adulte-hypoallergenique-sans-parfum-400ml-65112694.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/49/621156/1.jpg?0948",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.828Z"
+    },
+    {
+      "name": "TATCH Aspirateur balai ND-8802 1500W.",
+      "price": 129,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/tatch-aspirateur-balai-nd-8802-1500w.-68374905.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/50/947386/1.jpg?2518",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.829Z"
+    },
+    {
+      "name": "Support réglable et pliable en aluminium pour PC portable et tablette – 7 niveaux d’inclinaison",
+      "price": 35,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/generic-support-reglable-et-pliable-en-aluminium-pour-pc-portable-et-tablette-7-niveaux-dinclinaison-68323933.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/33/932386/1.jpg?2476",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.829Z"
+    },
+    {
+      "name": "Mixa Intensif Peaux Seches - La Creme Fraîche et Fondante a l’Acide Hyaluronique Pur - Multi Usages Visage, Corps, Mains, Pieds - Hydratation 24h - Penetration rapide - Hypoallergenique - 400ml",
+      "price": 98,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/mixa-intensif-peaux-seches-la-creme-fraiche-et-fondante-a-lacide-hyaluronique-pur-multi-usages-visage-corps-mains-pieds-hydratation-24h-penetration-rapide-hypoallergenique-400ml-65112696.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/69/621156/1.jpg?8839",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.830Z"
+    },
+    {
+      "name": "Alaska Bouilloire Electrique Acier Inoxydable 1.8l 360°",
+      "price": 69,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/alaska-bouilloire-electrique-acier-inoxydable-1.8l-360-68484626.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/62/648486/1.jpg?6711",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.830Z"
+    },
+    {
+      "name": "Support pliable pour ordinateur Portable Mac et PC, en Aluminium, Support Antidérapant",
+      "price": 49,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/generic-support-pliable-pour-ordinateur-portable-mac-et-pc-en-aluminium-support-antiderapant-64227839.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/93/872246/1.jpg?9442",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.831Z"
+    },
+    {
+      "name": "50 Papier pour air fryer, papier antiadhésif carré pour friteuse à air.",
+      "price": 19,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/50-papier-pour-air-fryer-papier-antiadhesif-carre-pour-friteuse-a-air.-generic-mpg1556167.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/28/062476/1.jpg?8848",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.831Z"
+    },
+    {
+      "name": "Balance de Cuisine Pratique - 10kg",
+      "price": 49,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/generic-balance-de-cuisine-pratique-10kg-67497306.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/60/379476/2.jpg?4971",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.832Z"
+    },
+    {
+      "name": "Kenz Bouilloire Électrique Élégante 1,8L – 1500W – Chauffe Rapide",
+      "price": 75,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/bouilloire-electrique-elegant-18l-1500w-bg1500-kenz-mpg1460090.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/86/062476/1.jpg?9880",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.832Z"
+    },
+    {
+      "name": "Balance Poids, Balance Connecté intelligente, Balance Graisse Analyseur masse grasse Analyseur de Composition Corporelle (Couleur Aleatoire)",
+      "price": 87,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/generic-balance-poids-balance-connecte-intelligente-balance-graisse-analyseur-masse-grasse-analyseur-de-composition-corporelle-couleur-aleatoire-67238711.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/11/783276/1.jpg?2467",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.833Z"
+    },
+    {
+      "name": "TATCH Aspirateur balai ND-8802- 1500W",
+      "price": 129,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/tatch-aspirateur-balai-nd-8802-1500w-68374904.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/40/947386/1.jpg?3896",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.834Z"
+    },
+    {
+      "name": "LC Waikiki Classic Fit Stretch Cotton Men's Boxer Briefs, Set Of Three",
+      "price": 77,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/lc-waikiki-classic-fit-stretch-cotton-mens-boxer-briefs-set-of-three-68278061.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/16/087286/1.jpg?8847",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.834Z"
+    },
+    {
+      "name": "Set de 5 Couteaux Cuisine En Axier Inoxydable + Eplucheur.",
+      "price": 55,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/set-de-5-couteaux-cuisine-en-axier-inoxydable-eplucheur.-kenz-mpg1556194.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/58/062476/1.jpg?6650",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.835Z"
+    },
+    {
+      "name": "NutriPulse Magnésium Glycinate 300 mg – Anti-Stress, Sommeil & Relaxation Muscles – 60 Gélules",
+      "price": 120,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/nutripulse-magnesium-glycinate-300-mg-anti-stress-sommeil-relaxation-muscles-60-gelules-67108393.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/39/380176/1.jpg?7663",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.835Z"
+    },
+    {
+      "name": "Lunch Box Chauffante Électrique Portable à Deux Niveaux avec Câble USB – Idéale pour le Bureau, les Voyages et les Pique-Niques",
+      "price": 105,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/generic-lunch-box-chauffante-electrique-portable-a-deux-niveaux-avec-cable-usb-ideale-pour-le-bureau-les-voyages-et-les-pique-niques-67182066.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/66/028176/1.jpg?1629",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.836Z"
+    },
+    {
+      "name": "NutriPulse Maca Formule Énergie 300mg – Soutien Libido, Boost Endurance & Clarté Mentale 90 Gélules",
+      "price": 59,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/nutripulse-maca-formule-energie-300mg-soutien-libido-boost-endurance-clarte-mentale-90-gelules-65972510.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/01/527956/1.jpg?2745",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.836Z"
+    },
+    {
+      "name": "Lactovit PACK REPARATEUR GEL DOUCHE 600 ML + LOTION 400 ML",
+      "price": 109,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/lactovit-pack-reparateur-gel-douche-600-ml-lotion-400-ml-65712104.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/40/121756/1.jpg?5729",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.837Z"
+    },
+    {
+      "name": "HOMETEC Chauffage Électrique - silencieux - quartz - 800W - CHE-70A",
+      "price": 99,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/hometec-chauffage-electrique-silencieux-quartz-800w-che-70a-68344773.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/37/744386/1.jpg?2313",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.838Z"
+    },
+    {
+      "name": "Xiaomi Redmi Buds 6 Play (Black)",
+      "price": 109,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/xiaomi-redmi-buds-6-play-black-65760031.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/13/006756/1.jpg?9835",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.838Z"
+    },
+    {
+      "name": "SH Clavier & Souris Sans Fil X-62 AZERTY avec Lettres Arabes – 2.4GHz, 1200 DPI, Récepteur USB",
+      "price": 99,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/sh-clavier-souris-sans-fil-x-62-azerty-avec-lettres-arabes-2.4ghz-1200-dpi-recepteur-usb-68164094.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/49/046186/1.jpg?8069",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.839Z"
+    },
+    {
+      "name": "TP-Link Tapo C310 Extérieure Caméra de Surveillance WiFi, Caméra de sécurité ip 3Mp",
+      "price": 379,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/tapo-c310-exterieure-camera-de-surveillance-wifi-camera-de-securite-ip-3mp-tp-link-mpg1524611.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/34/271285/1.jpg?2406",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.840Z"
+    },
+    {
+      "name": "Defacto Femme Standard Pantalon - A4504AX - Blue",
+      "price": 179,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/defacto-femme-standard-pantalon-a4504ax-blue-68002555.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/55/520086/1.jpg?7204",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.840Z"
+    },
+    {
+      "name": "LC Waikiki Manteau bouffant à capuche pour garçon",
+      "price": 314,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/lc-waikiki-manteau-bouffant-a-capuche-pour-garcon-68408051.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/15/080486/1.jpg?4994",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.841Z"
+    },
+    {
+      "name": "ADIDAS Chaussure Tensaur Run 4.0 Junior - KJ6629 - Blanc",
+      "price": 307,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/adidas-chaussure-tensaur-run-4.0-junior-kj6629-blanc-68029560.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/06/592086/1.jpg?2552",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.841Z"
+    },
+    {
+      "name": "Top Sapin de Noël Artificiel 120 CM – Décoration Festive pour Maison et Salon",
+      "price": 189,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/top-sapin-de-noel-artificiel-120-cm-decoration-festive-pour-maison-et-salon-67574058.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/85/047576/1.jpg?9544",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.842Z"
+    },
+    {
+      "name": "Prima Hachoir 3 L - 2 bols en verre et Inox 300W - 8136 - Multicouleur vert et noir",
+      "price": 149,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/prima-hachoir-3-l-2-bols-en-verre-et-inox-300w-8136-multicouleur-vert-et-noir-68029929.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/92/992086/1.jpg?0541",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.842Z"
+    },
+    {
+      "name": "A3 HOME Couverture new velouria Rose Géométrique 220X240",
+      "price": 179,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/a3-home-couverture-new-velouria-rose-geometrique-220x240-68419092.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/29/091486/1.jpg?1098",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.842Z"
+    },
+    {
+      "name": "Atlas Plastics CHARIOT DE COURSES ATLAS 30 L",
+      "price": 99,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/atlas-plastics-chariot-de-courses-atlas-30-l-68419802.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/20/891486/1.jpg?4195",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.843Z"
+    },
+    {
+      "name": "A3 HOME Tapis ATLAS 1300g 160x230 kaki",
+      "price": 599,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/a3-home-tapis-atlas-1300g-160x230-kaki-68338323.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/32/383386/1.jpg?4130",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.843Z"
+    },
+    {
+      "name": "Nespresso Cafetière Mini ESSENZA C30 - Noir",
+      "price": 999,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/nespresso-cafetiere-mini-essenza-c30-noir-65973902.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/20/937956/1.jpg?9805",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.843Z"
+    },
+    {
+      "name": "TCL 32 QLED Full HD Smart Google TV, Dolby Audio, Design sans bordure + Support Gratuit, 32S5K",
+      "price": 1440,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/tcl-32-qled-full-hd-smart-google-tv-dolby-audio-design-sans-bordure-support-gratuit-32s5k-68350167.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/76/105386/1.jpg?7026",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.844Z"
+    },
+    {
+      "name": "Nexon Réfrigérateur Simple Porte 87 L - Silver - Classe Énergétique A+",
+      "price": 1199,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/nexon-refrigerateur-simple-porte-87-l-silver-classe-energetique-a-68182252.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/25/228186/1.jpg?1657",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.844Z"
+    },
+    {
+      "name": "Chauffe-eau À Gaz Instantané Domestique 6L",
+      "price": 899,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/generic-chauffe-eau-a-gaz-instantane-domestique-6l-67219495.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/59/491276/1.jpg?1242",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.845Z"
+    },
+    {
+      "name": "Prima balai serpillère bleu - SERPILIERE-SW511B.",
+      "price": 69,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/prima-balai-serpillere-bleu-serpiliere-sw511b.-68029946.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/64/992086/1.jpg?0382",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.846Z"
+    },
+    {
+      "name": "ADIDAS Chaussure Tensaur Sport 3.0 Bébés - JQ1849 - Blanc",
+      "price": 260,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/adidas-chaussure-tensaur-sport-3.0-bebes-jq1849-blanc-68029520.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/02/592086/1.jpg?2452",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.848Z"
+    },
+    {
+      "name": "NutriPulse Magnésium Bisglycinate 300 mg – Relaxation, Fonction Nerveuse & Musculaire – 60 Gélules",
+      "price": 119,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/nutripulse-magnesium-bisglycinate-300-mg-relaxation-fonction-nerveuse-musculaire-60-gelules-67849941.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/14/994876/1.jpg?5985",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.849Z"
+    },
+    {
+      "name": "P9 Casque Bluetooth P9 Sans Fil, Ecouteur Bluetooth 5.0 - Noir",
+      "price": 51,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/generic-p9-casque-bluetooth-p9-sans-fil-ecouteur-bluetooth-5.0-noir-66403355.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/55/330466/1.jpg?7081",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.850Z"
+    },
+    {
+      "name": "ADIDAS Sac De Sport Tiro Petit Format Avec Compartiment Inférieur - KD4240 - Bleu",
+      "price": 219,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/adidas-sac-de-sport-tiro-petit-format-avec-compartiment-inferieur-kd4240-bleu-68033057.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/75/033086/1.jpg?8908",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.850Z"
+    },
+    {
+      "name": "SH 3200 DPI réglables et 7D LED Optique Souris de jeu filaire USB pour Gamer PC",
+      "price": 50,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/3200-dpi-reglables-et-7d-led-optique-souris-de-jeu-filaire-usb-pour-gamer-pc-sh-mpg1219514.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/51/781224/1.jpg?9513",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.851Z"
+    },
+    {
+      "name": "Vidéoprojecteur Portable 4K Android TV avec WiFi 6 et Bluetooth 5.0, Support Rotatif à 270° Correction Automatique avec télécommande pour Home Cinéma, Chambre, TV Stick, USB, DVD, Jeux, PPT",
+      "price": 474,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/generic-videoprojecteur-portable-4k-android-tv-avec-wifi-6-et-bluetooth-5.0-support-rotatif-a-270-correction-automatique-avec-telecommande-pour-home-cinema-chambre-tv-stick-usb-dvd-jeux-ppt-66224122.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/22/142266/1.jpg?3048",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.851Z"
+    },
+    {
+      "name": "Perche à selfie Bluetooth Stick Aluminum télescopique réglable + Télécommande",
+      "price": 61,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/generic-perche-a-selfie-bluetooth-stick-aluminum-telescopique-reglable-telecommande-66080378.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/87/308066/1.jpg?5709",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.852Z"
+    },
+    {
+      "name": "ADIDAS Claquettes Adilette Aqua F35539 - Blanc",
+      "price": 152,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/adidas-claquettes-adilette-aqua-f35539-blanc-67839545.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/54/593876/1.jpg?7269",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.853Z"
+    },
+    {
+      "name": "Caméra de sécurité extérieure avec ampoule 3mp WiFi 2.4G -360°",
+      "price": 127,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/generic-camera-de-securite-exterieure-avec-ampoule-3mp-wifi-2.4g-360-64188438.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/83/488146/1.jpg?5477",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.853Z"
+    },
+    {
+      "name": "Shtel Téléphone Sans Fil Numérique SG-1662 – Écran LCD Rétro-éclairé, Répertoire 50 Contacts, Autonomie 10h Conversation / 120h Veille, Fonction Mains Libres et Alarme",
+      "price": 233,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/shtel-telephone-sans-fil-numerique-sg-1662-ecran-lcd-retro-eclaire-repertoire-50-contacts-autonomie-10h-conversation-120h-veille-fonction-mains-libres-et-alarme-67682471.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/17/428676/1.jpg?1270",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.854Z"
+    },
+    {
+      "name": "Samsung Galaxy TAB A7 LITE - Android - 32Go + 3Go - Gris",
+      "price": 1459,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/samsung-galaxy-tab-a7-lite-android-32go-3go-gris-62787644.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/44/678726/1.jpg?6345",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.855Z"
+    },
+    {
+      "name": "ADIDAS Chaussures Galaxy 6 JR2144 - Blanc",
+      "price": 313,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/adidas-chaussures-galaxy-6-jr2144-blanc-67839647.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/74/693876/1.jpg?7531",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.855Z"
+    },
+    {
+      "name": "ventilateur Mini climatiseur mobile couleur aléatoires 10W 26cm/20cm/H9cm-1er choix",
+      "price": 85,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/generic-ventilateur-mini-climatiseur-mobile-couleur-aleatoires-10w-26cm20cmh9cm-1er-choix-68185893.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/39/858186/1.jpg?4010",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.856Z"
+    },
+    {
+      "name": "ADIDAS Claquette Adilette Aqua - Noir",
+      "price": 210,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/adidas-claquette-adilette-aqua-noir-65034393.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/39/343056/1.jpg?5779",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.856Z"
+    },
+    {
+      "name": "Vaseline Baume à Lèvres Hydrate Protège des Gerçures - ROSY LIPS - 7g",
+      "price": 45,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/vaseline-baume-a-levres-hydrate-protege-des-gercures-rosy-lips-7g-65289187.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/78/198256/1.jpg?6706",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.857Z"
+    },
+    {
+      "name": "Cleanic Cotons Disques Pure Effect - Nettoyage efficace- 120 Unites",
+      "price": 29.99,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/cleanic-cotons-disques-pure-effect-nettoyage-efficace-120-unites-68320076.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/67/002386/1.jpg?6775",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.857Z"
+    },
+    {
+      "name": "Vaseline Baume à lèvres teinté Nude Nouveau Emily in Paris Édition Limitée - 3g",
+      "price": 55,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/vaseline-baume-a-levres-teinte-nude-nouveau-emily-in-paris-edition-limitee-3g-67968828.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/82/886976/1.jpg?6570",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.858Z"
+    },
+    {
+      "name": "Acure Organics Gommage illuminateur pour le visage - 118 ml",
+      "price": 175,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/acure-organics-gommage-illuminateur-pour-le-visage-118-ml-67240100.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/00/104276/1.jpg?8727",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.858Z"
+    },
+    {
+      "name": "Rituals The Ritual of Ayurveda Coffret Harmonisant - M -",
+      "price": 675,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/rituals-the-ritual-of-ayurveda-coffret-harmonisant-m-67982859.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/95/828976/1.jpg?5483",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.859Z"
+    },
+    {
+      "name": "Victoria's Secret Spray, Bare Vanilla, Brume parfumé - Made in USA -",
+      "price": 295,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/victorias-secret-spray-bare-vanilla-brume-parfume-made-in-usa-62596835.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/53/869526/1.jpg?6424",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.859Z"
+    },
+    {
+      "name": "The Ordinary Solution Tonique 7% Acide Glycolique, 240ml > Made in CANADA",
+      "price": 285,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/solution-tonique-7-acide-glycolique-240ml-made-in-canada-the-ordinary-mpg1408454.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/60/152414/1.jpg?5351",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.860Z"
+    },
+    {
+      "name": "Arm & Hammer Déodorant Essentials avec désodorisants naturels, lavande et romarin frais, 71 g > Made in USA",
+      "price": 120,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/deodorant-essentials-avec-desodorisants-naturels-lavande-et-romarin-frais-71-g-made-in-usa-arm-hammer-mpg970529.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/35/655114/1.jpg?3543",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.860Z"
+    },
+    {
+      "name": "Rituals Brume Pour Le Corps & Cheveux - The Ritual Of Karma - Hair & Body Mist",
+      "price": 295,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/rituals-brume-pour-le-corps-cheveux-the-ritual-of-karma-hair-body-mist-64286504.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/40/568246/1.jpg?3403",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.861Z"
+    },
+    {
+      "name": "Givenchy L'INTERDIT - Eau de Parfum - 50ml original",
+      "price": 1049,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/linterdit-de-givenchy-eau-de-parfum-50ml-givenchy-mpg61538.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/97/089522/1.jpg?4189",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.861Z"
+    },
+    {
+      "name": "Bepanthen Crème hydratante, soin de la peau et du visage - 30 grammes",
+      "price": 165,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/bepanthen-creme-hydratante-soin-de-la-peau-et-du-visage-30-grammes-64428534.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/43/582446/1.jpg?1587",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.862Z"
+    },
+    {
+      "name": "Acure Organics Organics Gommage visage éclaircissant, tous types de peau (118 ml) > Made In USA",
+      "price": 185,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/acure-organics-organics-gommage-visage-eclaircissant-tous-types-de-peau-118-ml-made-in-usa-40293883.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/38/839204/1.jpg?8003",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.862Z"
+    },
+    {
+      "name": "Vaseline Cocoa Radiant Care Body, Gel Huile & Lotion Intensive Care - 200ml x 2",
+      "price": 199,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/vaseline-cocoa-radiant-care-body-gel-huile-lotion-intensive-care-200ml-x-2-66536896.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/69/863566/1.jpg?8126",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.863Z"
+    },
+    {
+      "name": "SOL DE JANEIRO Jet Set Beija Flor™ Une routine Corporelle Prête pour l’Escapade",
+      "price": 450,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/sol-de-janeiro-jet-set-beija-flortm-une-routine-corporelle-prete-pour-lescapade-65272157.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/75/127256/1.jpg?0587",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.863Z"
+    },
+    {
+      "name": "The Ordinary RETINOL 0.2% IN SQUALANE > MADE IN CANADA",
+      "price": 185,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/the-ordinary-retinol-0.2-in-squalane-made-in-canada-39858741.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/14/785893/1.jpg?9569",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.864Z"
+    },
+    {
+      "name": "Kraft line Machine a Pates Fraiches Manuelle Reglage d’epaisseur Acier Inox (PA-150-2S).",
+      "price": 99,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/kraft-line-machine-a-pates-fraiches-manuelle-reglage-depaisseur-acier-inox-pa-150-2s.-67540558.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/85/504576/1.jpg?2438",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.864Z"
+    },
+    {
+      "name": "Kraft line Fer à Repasser Vapeur - Semelle Antiadhésive - Thermostat Réglable - Blanc et Rose",
+      "price": 99,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/kraft-line-fer-a-repasser-vapeur-semelle-antiadhesive-thermostat-reglable-blanc-et-rose-68591944.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/44/919586/1.jpg?0316",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.865Z"
+    },
+    {
+      "name": "Kenz Moulin à lame électrique, Café et Epices",
+      "price": 59,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/kenz-moulin-a-lame-electrique-cafe-et-epices-68591962.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/26/919586/1.jpg?1014",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.866Z"
+    },
+    {
+      "name": "HERMANN Mixeur Plongeant Multifonction 3 en 1 Hermann - 500W - Acier Inoxydable - Noir",
+      "price": 159,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/hermann-mixeur-plongeant-multifonction-3-en-1-hermann-500w-acier-inoxydable-noir-68591969.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/96/919586/1.jpg?0940",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.866Z"
+    },
+    {
+      "name": "Kenz Blender Avec bol en verre 1.8L - 450W",
+      "price": 179,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/kenz-blender-avec-bol-en-verre-1.8l-450w-68185664.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/46/658186/1.jpg?2415",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.867Z"
+    },
+    {
+      "name": "Kenz Batteur Électrique 200W - 5 Vitesses avec 2 Fouets",
+      "price": 89,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/kenz-batteur-electrique-200w-5-vitesses-avec-2-fouets-68185663.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/36/658186/1.jpg?1670",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.867Z"
+    },
+    {
+      "name": "Kenz Mini Four Électrique Inox 9 L - 1000W",
+      "price": 239,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/kenz-mini-four-electrique-inox-9-l-1000w-68200753.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/35/700286/1.jpg?3446",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.868Z"
+    },
+    {
+      "name": "Kenz Panini 4 tranches Granit 1200W",
+      "price": 189,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/panini-sandwiches-maker-granit-antiadhesive-barbecue-sans-huile-sans-beurre-kenz-mpg1460095.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/66/062476/1.jpg?2113",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.868Z"
+    },
+    {
+      "name": "Kenz Batteur Electrique 7 vitesses - 100W - Couleurs Aléatoires",
+      "price": 49,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/batteur-electrique-vf-539-g-l-7-vitesse-article-7677..-kenz-mpg1556169.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/39/062476/1.jpg?9462",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.869Z"
+    },
+    {
+      "name": "Kraft line Mixeur plongeant 2 en 1 (Hand Blender) 500W",
+      "price": 99,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/kraft-line-mixeur-plongeant-2-en-1-hand-blender-500w-67639422.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/22/493676/1.jpg?5157",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.870Z"
+    },
+    {
+      "name": "Kenz Mixeur Électrique avec Bol Rotatif 1,5 L - 300W - 7 Vitesses",
+      "price": 89,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/kenz-mixeur-electrique-avec-bol-rotatif-15-l-300w-7-vitesses-68185660.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/06/658186/1.jpg?3848",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.870Z"
+    },
+    {
+      "name": "Kenz Panini 4 tranches 1200W",
+      "price": 179,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/panini-sandwiches-maker-1200w-antiadhesive-kenz-mpg1460096.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/76/062476/1.jpg?2263",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.872Z"
+    },
+    {
+      "name": "Kenz Batteur Électrique 200W - 5 Vitesses avec 2 Fouets",
+      "price": 75,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/kenz-batteur-electrique-200w-5-vitesses-avec-2-fouets-68185661.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/16/658186/1.jpg?1542",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.872Z"
+    },
+    {
+      "name": "UGG Sandale Scuffita Charbon",
+      "price": 399,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/ugg-sandale-scuffita-charbon-67529137.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/73/192576/1.jpg?9087",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.873Z"
+    },
+    {
+      "name": "UGG Chaussons Disquette Vert mousse / Laiton mat",
+      "price": 1149,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/ugg-chaussons-disquette-vert-mousse-laiton-mat-68344410.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/01/444386/1.jpg?0002",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.873Z"
+    },
+    {
+      "name": "UGG Sandale Tresse Cozetta Naturelle",
+      "price": 899,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/ugg-sandale-tresse-cozetta-naturelle-67253461.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/16/435276/1.jpg?1293",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.874Z"
+    },
+    {
+      "name": "UGG Bottes New Heights Platform Mini Chestnut",
+      "price": 795,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/ugg-bottes-new-heights-platform-mini-chestnut-66563048.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/84/036566/1.jpg?8294",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.874Z"
+    },
+    {
+      "name": "UGG chaussures Tasman Weather Hybride Marron / Grand Ciel",
+      "price": 2012,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/ugg-chaussures-tasman-weather-hybride-marron-grand-ciel-67253402.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/20/435276/1.jpg?8133",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.875Z"
+    },
+    {
+      "name": "UGG Bottes Classic Ultra Mini Maxi Châtain Bouclé",
+      "price": 1399,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/ugg-bottes-classic-ultra-mini-maxi-chatain-boucle-68344414.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/41/444386/1.jpg?0005",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.875Z"
+    },
+    {
+      "name": "UGG Chaussons Tazzlita Châtaigne",
+      "price": 1149,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/ugg-chaussons-tazzlita-chataigne-68344398.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/89/344386/1.jpg?9990",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.876Z"
+    },
+    {
+      "name": "UGG Bottes Classic Mini Croissant Graines de Moutarde",
+      "price": 1499,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/ugg-bottes-classic-mini-croissant-graines-de-moutarde-68344399.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/99/344386/1.jpg?9991",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.876Z"
+    },
+    {
+      "name": "UGG Bottes Classic Mini Croissant Châtaigne",
+      "price": 1499,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/ugg-bottes-classic-mini-croissant-chataigne-68344403.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/30/444386/1.jpg?9995",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.877Z"
+    },
+    {
+      "name": "Birkenstock Bottes Highwood Natural Leather Chocolate Narrow",
+      "price": 1349,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/birkenstock-bottes-highwood-natural-leather-chocolate-narrow-68332581.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/18/523386/1.jpg?5616",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.877Z"
+    },
+    {
+      "name": "UGG Bottes Neumel Weather Hybrid Châtaigne / Big Sky",
+      "price": 1249,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/ugg-bottes-neumel-weather-hybrid-chataigne-big-sky-68344391.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/19/344386/1.jpg?9983",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.878Z"
+    },
+    {
+      "name": "UGG Chaussons Tasman Lug Chestnut",
+      "price": 1399,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/ugg-chaussons-tasman-lug-chestnut-68344407.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/70/444386/1.jpg?6875",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.878Z"
+    },
+    {
+      "name": "UGG Paniers Lowmel Graines de moutarde / Blé d'été",
+      "price": 1199,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/ugg-paniers-lowmel-graines-de-moutarde-ble-dete-68344397.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/79/344386/1.jpg?9989",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.878Z"
+    },
+    {
+      "name": "UGG Graines de moutarde Chaussons Tasman Lug",
+      "price": 1399,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/ugg-graines-de-moutarde-chaussons-tasman-lug-68344382.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/28/344386/1.jpg?9975",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.879Z"
+    },
+    {
+      "name": "Birkenstock Zermatt Kids Shearling Wool Felt Light Gray (N)",
+      "price": 199,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/birkenstock-zermatt-kids-shearling-wool-felt-light-gray-n-66229378.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/87/392266/1.jpg?1606",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.879Z"
+    },
+    {
+      "name": "TCL 32 QLED Full HD Smart Google TV, Dolby Audio, Design sans bordure + Support Gratuit, 32S5K",
+      "price": 1407,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/32-qled-full-hd-smart-google-tv-dolby-audio-design-sans-bordure-support-gratuit-32s5k-tcl-mpg1544971.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/19/178376/1.jpg?4937",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.880Z"
+    },
+    {
+      "name": "Samsung 32 HD Smart TV One UI Tizen, HDR, TV Plus gratuit + Support Gratuit, 32H5000F",
+      "price": 1350,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/32-hd-smart-tv-one-ui-tizen-hdr-tv-plus-gratuit-support-gratuit-32h5000f-samsung-mpg1544888.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/08/278376/1.jpg?0611",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.880Z"
+    },
+    {
+      "name": "Roxon E32D71B - Télévison - 32\" HD Smart TV Android 14 - Récepteur Intégré +TNT +HDMI +USB",
+      "price": 1090,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/roxon-e32d71b-televison-32-hd-smart-tv-android-14-recepteur-integre-tnt-hdmi-usb-68334645.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/54/643386/1.jpg?4913",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.881Z"
+    },
+    {
+      "name": "Haier 55 QLED 4K UHD Google TV HDR10+ 4 HDMI 2.1 Wi-Fi et Bluetooth + 2 ans garantie, H55S80GUX",
+      "price": 3723,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/haier-55-qled-4k-uhd-google-tv-hdr10-4-hdmi-2.1-wi-fi-et-bluetooth-2-ans-garantie-h55s80gux-68367714.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/41/776386/1.jpg?9054",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.881Z"
+    },
+    {
+      "name": "TCL 50 QLED Full HD Smart Google TV, Dolby Audio, écran plat + Support Gratuit, 50S5K",
+      "price": 3077,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/tcl-50-qled-full-hd-smart-google-tv-dolby-audio-ecran-plat-support-gratuit-50s5k-67614009.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/90/041676/1.jpg?4872",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.882Z"
+    },
+    {
+      "name": "Aitech Smart TV LED 43\" - HD Ready - Android avec Récepteur & TNT Intégrés + support GRATUIT",
+      "price": 1899,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/aitech-smart-tv-led-43-hd-ready-android-avec-recepteur-tnt-integres-support-gratuit-68369844.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/44/896386/1.jpg?4270",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.882Z"
+    },
+    {
+      "name": "TCL 43 QLED Full HD Smart Google TV, Dolby Audio, écran plat + Support Gratuit, 43S5K",
+      "price": 2556,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/43-qled-full-hd-smart-google-tv-dolby-audio-ecran-plat-support-gratuit-43s5k-tcl-mpg1544561.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/55/678376/1.jpg?4184",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.883Z"
+    },
+    {
+      "name": "Samsung 43 Full HD Smart Tizen OS HDR10+ OTS Lite et Sécurité Knox + Support gratuit, 43F6000",
+      "price": 2599,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/43-smart-tv-full-hd-avec-hdr-ots-lite-et-tizen-os-securite-knox-43f6000-samsung-mpg1544903.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/46/278376/1.jpg?8160",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.884Z"
+    },
+    {
+      "name": "Haier 50 QLED 4K UHD Google TV HDR10+ 4 HDMI 2.1 Wi-Fi et Bluetooth + 2 ans garantie, H50S80GUX",
+      "price": 3395,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/haier-50-qled-4k-uhd-google-tv-hdr10-4-hdmi-2.1-wi-fi-et-bluetooth-2-ans-garantie-h50s80gux-68375735.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/53/757386/1.jpg?1133",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.884Z"
+    },
+    {
+      "name": "Roxon E43N71B - Télévison - 43\" Full HD Smart TV Android 14 - Récepteur Intégré +TNT +HDMI +USB",
+      "price": 1999,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/roxon-e43n71b-televison-43-full-hd-smart-tv-android-14-recepteur-integre-tnt-hdmi-usb-68334644.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/44/643386/1.jpg?4889",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.885Z"
+    },
+    {
+      "name": "On TV Smart 43 Android FHD Récepteur intégré et TNT, Qualité d'image exceptionnelle",
+      "price": 1988,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/on-tv-smart-43-android-fhd-recepteur-integre-et-tnt-qualite-dimage-exceptionnelle-68250045.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/54/005286/1.jpg?8110",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.885Z"
+    },
+    {
+      "name": "Roch Smart TV LED 50\" 4K2K RH-LE50DSA-B",
+      "price": 2749,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/smart-tv-led-50-2k-rh-le50dsa-b-roch-mpg1667423.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/14/319876/1.jpg?6324",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.886Z"
+    },
+    {
+      "name": "Sharp TV intelligente 32 pouces – HEVC Advance, Dolby Audio, HDMI, Ci+ - 32GLEDSHP",
+      "price": 1139,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/sharp-tv-intelligente-32-pouces-hevc-advance-dolby-audio-hdmi-ci-32gledshp-67135330.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/03/353176/1.jpg?8373",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.887Z"
+    },
+    {
+      "name": "Echolink Smart TV 40\" QLED - WhaleOS - Wifi - Récepteur Intégré - HD 2.4/5GHz Bluetooth + Support Mural",
+      "price": 1799,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/echolink-smart-tv-40-qled-whaleos-wifi-recepteur-integre-hd-2.45ghz-bluetooth-support-mural-67526864.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/46/862576/1.jpg?7371",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.887Z"
+    },
+    {
+      "name": "TCL 43 Smart TV QLED Full HD Google TV et Dolby Audio, écran plat, 43S5K",
+      "price": 2469,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/tcl-43-smart-tv-qled-full-hd-google-tv-et-dolby-audio-ecran-plat-43s5k-67143151.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/15/134176/1.jpg?8811",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.887Z"
+    },
+    {
+      "name": "Xiaomi Type-C Earphones (Black)",
+      "price": 69,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/xiaomi-type-c-earphones-black-65849315.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/51/394856/1.jpg?4778",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.888Z"
+    },
+    {
+      "name": "Oraimo Braid Câble USB-C vers Lightning Charge Rapide 45 W, OCD-152CL",
+      "price": 89,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/oraimo-braid-cable-usb-c-vers-lightning-charge-rapide-45-w-ocd-152cl-68365618.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/81/656386/1.jpg?7881",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.889Z"
+    },
+    {
+      "name": "Itel Chargeur 18W USB Charge rapide - U180IEE",
+      "price": 35,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/itel-chargeur-18w-usb-charge-rapide-u180iee-68531895.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/59/813586/1.jpg?8256",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.890Z"
+    },
+    {
+      "name": "Support Téléphone Voiture rotatif à Ventouse 360° – Porte-Téléphone sur Pare Brise Réglable avec Bouton Pop-up Pour Tableau de Bord",
+      "price": 49,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/generic-support-telephone-voiture-rotatif-a-ventouse-360-porte-telephone-sur-pare-brise-reglable-avec-bouton-pop-up-pour-tableau-de-bord-68008852.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/25/880086/1.jpg?4039",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.891Z"
+    },
+    {
+      "name": "Support Téléphone Magnétique pour Voiture Magsafe 360° Rotatif à Ventouse Double Face, Pliable & Rétractable – Version Améliorée pour Voiture, Bureau et Maison",
+      "price": 33.99,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/generic-support-telephone-magnetique-pour-voiture-magsafe-360-rotatif-a-ventouse-double-face-pliable-retractable-version-amelioree-pour-voiture-bureau-et-maison-67982459.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/95/428976/1.jpg?9321",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.892Z"
+    },
+    {
+      "name": "Itel Écouteurs sans fil TWS Blanc - Buds Air 5i (IEW-51)",
+      "price": 89,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/itel-ecouteurs-sans-fil-tws-blanc-buds-air-5i-iew-51-68545560.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/06/554586/1.jpg?6252",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.892Z"
+    },
+    {
+      "name": "Itel Chargeur rapide 35 W USB-A + Type-C - ICW-E351AC",
+      "price": 95,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/itel-chargeur-rapide-35-w-usb-a-type-c-icw-e351ac-68531897.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/79/813586/1.jpg?8512",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.893Z"
+    },
+    {
+      "name": "écouteurs Bluetooth Smartphone Android/ IOS.",
+      "price": 79,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/generic-ecouteurs-bluetooth-smartphone-android-ios.-67643119.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/91/134676/1.jpg?2156",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.894Z"
+    },
+    {
+      "name": "Chargeur Rapide 45W USB-C avec Câble 5A – Super Fast Charging – Noir",
+      "price": 89,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/generic-chargeur-rapide-45w-usb-c-avec-cable-5a-super-fast-charging-noir-67185883.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/38/858176/1.jpg?5684",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.894Z"
+    },
+    {
+      "name": "Oraimo Écouteurs Filaires Halo 2S Jack 3,5 mm, Micro Intégré, Son Extra Bass, OEP-E21P",
+      "price": 49,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/oraimo-ecouteurs-filaires-halo-2s-jack-35-mm-micro-integre-son-extra-bass-oep-e21p-68525789.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/98/752586/1.jpg?2419",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.895Z"
+    },
+    {
+      "name": "Xiaomi Type-C Earphones – White",
+      "price": 69,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/xiaomi-type-c-earphones-white-67839507.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/70/593876/1.jpg?9628",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.895Z"
+    },
+    {
+      "name": "Samsung Chargeur mural C-à-C 15 W (Adaptateur uniquement, pas de câble) Blanc - 1 an de garantie",
+      "price": 99,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/samsung-chargeur-mural-c-a-c-15-w-adaptateur-uniquement-pas-de-cable-blanc-1-an-de-garantie-65712756.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/65/721756/1.jpg?6642",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.896Z"
+    },
+    {
+      "name": "Support de téléphone magnétique RT-202 pour voiture Magsafe, rotation à 360 ° pliable avec 2 anneaux magnétiques",
+      "price": 36,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/generic-support-de-telephone-magnetique-rt-202-pour-voiture-magsafe-rotation-a-360-pliable-avec-2-anneaux-magnetiques-68479864.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/46/897486/1.jpg?4097",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.896Z"
+    },
+    {
+      "name": "Pochette coque transparent pour RENO 8T 5G ANGLE RENFORCE CAMERA PROTEGER",
+      "price": 69,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/generic-pochette-coque-transparent-pour-reno-8t-5g-angle-renforce-camera-proteger-68123010.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/01/032186/1.jpg?5120",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.897Z"
+    },
+    {
+      "name": "Atlas Plastics Tour de rangement Classy 4 tiroirs en plastique – 28 × 38 × 66 cm",
+      "price": 215,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/atlas-plastics-tour-de-rangement-classy-4-tiroirs-en-plastique-28-38-66-cm-68288509.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/90/588286/1.jpg?3815",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.897Z"
+    },
+    {
+      "name": "ensemble de 6 sacs rangement économiseur d'espace fenêtres transparentes Vêtements Literie Jouets et couvertures idéal pour armoire grand",
+      "price": 95,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/generic-ensemble-de-6-sacs-rangement-economiseur-despace-fenetres-transparentes-vetements-literie-jouets-et-couvertures-ideal-pour-armoire-grand-65660620.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/02/606656/1.jpg?8872",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.897Z"
+    },
+    {
+      "name": "boîte de rangement de pliable lavable Pour Vêtements ,soutien-gorge,chaussettes",
+      "price": 45,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/generic-boite-de-rangement-de-pliable-lavable-pour-vetements-soutien-gorgechaussettes-64833232.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/23/233846/1.jpg?8964",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.898Z"
+    },
+    {
+      "name": "Armoire à 5 étagères,Rangement lux,lisses Apporter la commodité dans la vie",
+      "price": 655,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/generic-armoire-a-5-etageresrangement-luxlisses-apporter-la-commodite-dans-la-vie-64786627.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/72/668746/1.jpg?0050",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.898Z"
+    },
+    {
+      "name": "Étagère à chaussures Simple 6 étages pratique, Armoire de rangement chaussures pour la porte de l'entrée, organisateur de chaussures",
+      "price": 109,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/generic-etagere-a-chaussures-simple-6-etages-pratique-armoire-de-rangement-chaussures-pour-la-porte-de-lentree-organisateur-de-chaussures-67285478.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/87/458276/1.jpg?3832",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.898Z"
+    },
+    {
+      "name": "Meuble de Rangement 4 Tiroirs en Tissu 94×30×40 cm,Armoire de rangement moderne avec Dessus en Bois et Grand Espace pour chambre à coucher,salon, chambre d'enfant",
+      "price": 395,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/generic-meuble-de-rangement-4-tiroirs-en-tissu-943040-cmarmoire-de-rangement-moderne-avec-dessus-en-bois-et-grand-espace-pour-chambre-a-couchersalon-chambre-denfant-68256382.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/28/365286/1.jpg?2812",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.899Z"
+    },
+    {
+      "name": "Atlas Plastics Meuble de rangement Tiny 4 tiroirs en plastique – 18 × 38 × 66 cm",
+      "price": 175,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/atlas-plastics-meuble-de-rangement-tiny-4-tiroirs-en-plastique-18-38-66-cm-68374540.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/04/547386/1.jpg?0531",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.899Z"
+    },
+    {
+      "name": "Organisateur Mural à Tiroir en Plastique Transparent - Boîte de Rangement avec Séparateurs Amovibles - Fixation Adhésive sans Perçage - Pour Sous-vêtements, Chaussettes, Câbles et Bureau",
+      "price": 79,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/generic-organisateur-mural-a-tiroir-en-plastique-transparent-boite-de-rangement-avec-separateurs-amovibles-fixation-adhesive-sans-percage-pour-sous-vetements-chaussettes-cables-et-bureau-67804545.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/54/540876/1.jpg?8375",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.899Z"
+    },
+    {
+      "name": "Armoire de Rangement en Plastique Polyvalente à 4 Niveaux,Rangement lux",
+      "price": 599,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/generic-armoire-de-rangement-en-plastique-polyvalente-a-4-niveauxrangement-lux-64462530.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/03/526446/1.jpg?1571",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.899Z"
+    },
+    {
+      "name": "Atlas Plastics Pack Étendoir + Panier à linge",
+      "price": 345,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/atlas-plastics-pack-etendoir-panier-a-linge-68330202.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/20/203386/1.jpg?7739",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.900Z"
+    },
+    {
+      "name": "Lot de 6 boîtes de rangement pliables en tissu avec grande capacité et couvercle transparent",
+      "price": 220,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/generic-lot-de-6-boites-de-rangement-pliables-en-tissu-avec-grande-capacite-et-couvercle-transparent-67742986.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/68/924776/1.jpg?4646",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.900Z"
+    },
+    {
+      "name": "Armoire de chaussures Double 12 Étages 110x30x108cm, Meuble à Chaussures, Gris",
+      "price": 146,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/generic-armoire-de-chaussures-double-12-etages-110x30x108cm-meuble-a-chaussures-gris-67230282.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/28/203276/1.jpg?7262",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.900Z"
+    },
+    {
+      "name": "Atlas Plastics PANIER A LINGE LAUNDRY 70 L Avec Couvercle – Aéré – Poignées Intégrées – Grande Capacité",
+      "price": 135,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/atlas-plastics-panier-a-linge-laundry-70-l-avec-couvercle-aere-poignees-integrees-grande-capacite-68316913.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/31/961386/1.jpg?7107",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.901Z"
+    },
+    {
+      "name": "Atlas Plastics Mobily Lot de 2 Boîtes de Rangement Empilables – Grand + Petit Format – Couvercles Translucides – Gris",
+      "price": 139,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/atlas-plastics-mobily-lot-de-2-boites-de-rangement-empilables-grand-petit-format-couvercles-translucides-gris-68341813.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/31/814386/1.jpg?2168",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.901Z"
+    },
+    {
+      "name": "Tefal CREPIERE 25CM COOK NATURAL B5791002/2263844",
+      "price": 179,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/tefal-crepiere-25cm-cook-natural-b57910022263844-67837314.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/41/373876/1.jpg?0563",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.902Z"
+    },
+    {
+      "name": "Tefal Défroisseur PURE POP 1300W CORAIL DT2022E1",
+      "price": 499,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/tefal-defroisseur-pure-pop-1300w-corail-dt2022e1-65252950.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/05/925256/1.jpg?3370",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.902Z"
+    },
+    {
+      "name": "Moulinex Cafetière Filtre Permament FG151825",
+      "price": 329,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/moulinex-cafetiere-filtre-permament-fg151825-57355067.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/76/055375/1.jpg?4845",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.903Z"
+    },
+    {
+      "name": "Rowenta Seche Cheveux Moteur Ac Signature Cv7846f0",
+      "price": 459,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/rowenta-seche-cheveux-moteur-ac-signature-cv7846f0-61364854.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/45/846316/1.jpg?3325",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.903Z"
+    },
+    {
+      "name": "Moulinex Kitchen Machine Essential 4,8L 6V 800W Ecru QA160110",
+      "price": 1199,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/moulinex-kitchen-machine-essential-48l-6v-800w-ecru-qa160110-66080478.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/87/408066/1.jpg?2183",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.904Z"
+    },
+    {
+      "name": "Tefal Easy Cook & Clean B5541902 - Wok 28",
+      "price": 249,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/tefal-easy-cook-clean-b5541902-wok-28-54275816.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/61/857245/1.jpg?6869",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.905Z"
+    },
+    {
+      "name": "Tefal Poêle 28cm Cook Natural - Antiadhésive - Tous feux sauf induction",
+      "price": 199,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/tefal-poele-28cm-cook-natural-antiadhesive-tous-feux-sauf-induction-65295734.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/43/759256/1.jpg?8599",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.905Z"
+    },
+    {
+      "name": "Tefal Marmite Inox+couv En Verre 28cm Primary E3086404",
+      "price": 649,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/tefal-marmite-inoxcouv-en-verre-28cm-primary-e3086404-65726793.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/39/762756/1.jpg?9564",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.906Z"
+    },
+    {
+      "name": "Flex Aspirateur Balai X-Force 9.60 Rh2079Wo 18,5V Rowenta+Fer Vapeur Essential 1200W Fv1054L0 Tefal Gratuit",
+      "price": 1999,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/flex-aspirateur-balai-x-force-9.60-rh2079wo-185v-rowentafer-vapeur-essential-1200w-fv1054l0-tefal-gratuit-68379643.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/34/697386/1.jpg?0048",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.906Z"
+    },
+    {
+      "name": "Moulinex Juice & Clean - Extracteur de jus - Ecran Intuitif - ZU420E10",
+      "price": 1899,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/moulinex-juice-clean-extracteur-de-jus-ecran-intuitif-zu420e10-55475877.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/77/857455/1.jpg?1845",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.907Z"
+    },
+    {
+      "name": "Rowenta Aspirateur Robot Laveur X-Plorer Serie85 Rr87C5Wh +Aspirateur Balai Dual Force 2-En-1 21,6V Rh6751Wo Gratuit",
+      "price": 3999,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/rowenta-aspirateur-robot-laveur-x-plorer-serie85-rr87c5wh-aspirateur-balai-dual-force-2-en-1-216v-rh6751wo-gratuit-68338365.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/56/383386/1.jpg?0741",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.908Z"
+    },
+    {
+      "name": "Rowenta ZR009700 Batterie Versatile X-FORCE 22V",
+      "price": 747,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/rowenta-zr009700-batterie-versatile-x-force-22v-63972404.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/40/427936/1.jpg?4069",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.908Z"
+    },
+    {
+      "name": "Moulinex Hachoir HV1 ME106832 - 1400W - 3en1",
+      "price": 799,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/moulinex-hachoir-hv1-me106832-1400w-3en1-53623522.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/22/532635/1.jpg?8287",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.909Z"
+    },
+    {
+      "name": "Tefal Sauteuse Inox 24cm Primary E3093204",
+      "price": 399,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/tefal-sauteuse-inox-24cm-primary-e3093204-65727060.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/06/072756/1.jpg?2387",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.909Z"
+    },
+    {
+      "name": "Moulinex Pack Blender Bol En Plastique 1,5L 450W 2V 1Acc Noir Lm2C3824 + Yaourtiere Yogurteo 7Pots Silver Yg231E32",
+      "price": 999,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/moulinex-pack-blender-bol-en-plastique-15l-450w-2v-1acc-noir-lm2c3824-yaourtiere-yogurteo-7pots-silver-yg231e32-68338360.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/06/383386/1.jpg?9569",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.909Z"
+    },
+    {
+      "name": "Dr.Althea Rétinol Flat Iron Eye Roller, Rouleau pour lisseur - 25 ml",
+      "price": 289,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/dr.althea-retinol-flat-iron-eye-roller-rouleau-pour-lisseur-25-ml-68718979.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/97/981786/1.jpg?0346",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.910Z"
+    },
+    {
+      "name": "Medicube Zero Pore Pad - Pads Visage Exfoliants Soin des Pores - 70 disques",
+      "price": 325,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/medicube-zero-pore-pad-pads-visage-exfoliants-soin-des-pores-70-disques-68485477.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/77/458486/1.jpg?4726",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.910Z"
+    },
+    {
+      "name": "Anua PDRN Hyaluronic Acid Hydrating Capsule Mist - 30ML",
+      "price": 234,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/anua-pdrn-hyaluronic-acid-hydrating-capsule-mist-30ml-68705370.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/07/350786/1.jpg?1838",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.910Z"
+    },
+    {
+      "name": "Dr.Althea Melaclear Cream - Tranexamic Acid - 20g",
+      "price": 274,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/dr.althea-melaclear-cream-tranexamic-acid-20g-68700440.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/04/400786/1.jpg?6165",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.911Z"
+    },
+    {
+      "name": "Dr.Melaxin Peel Shot Exfoliating White Rice Ampoule - 80ml",
+      "price": 354,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/dr.melaxin-peel-shot-exfoliating-white-rice-ampoule-80ml-68700322.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/22/300786/1.jpg?6155",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.911Z"
+    },
+    {
+      "name": "Medicube Sérum brume en gel de collagène PDRN Pink - 100ml",
+      "price": 284,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/medicube-serum-brume-en-gel-de-collagene-pdrn-pink-100ml-68700238.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/83/200786/1.jpg?6148",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.911Z"
+    },
+    {
+      "name": "Anua PDRN Hyaluronic Acid Hydrating Capsule Mist - 100ML",
+      "price": 334,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/anua-pdrn-hyaluronic-acid-hydrating-capsule-mist-100ml-68699572.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/27/599686/1.jpg?6087",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.912Z"
+    },
+    {
+      "name": "Medicube Vanilla & Pistacho Deodorant - 83g",
+      "price": 299,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/medicube-vanilla-pistacho-deodorant-83g-68699437.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/73/499686/1.jpg?6074",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.912Z"
+    },
+    {
+      "name": "Medicube Kojic Acid Turmeric Vita Capsule Cream - 53g",
+      "price": 334,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/medicube-kojic-acid-turmeric-vita-capsule-cream-53g-68699399.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/99/399686/1.jpg?6071",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.912Z"
+    },
+    {
+      "name": "Dr.Melaxin Peel Shot Exfoliating Black Rice Ampoule - 80ml",
+      "price": 354,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/dr.melaxin-peel-shot-exfoliating-black-rice-ampoule-80ml-68699338.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/83/399686/1.jpg?6064",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.912Z"
+    },
+    {
+      "name": "Arencia Vitamin C Booster Shot - 30ml",
+      "price": 249,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/arencia-vitamin-c-booster-shot-30ml-68699242.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/24/299686/1.jpg?6053",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.913Z"
+    },
+    {
+      "name": "BIODANCE Brume sérum en gel de peptides de collagène - 50ML",
+      "price": 274,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/biodance-brume-serum-en-gel-de-peptides-de-collagene-50ml-68699085.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/58/099686/1.jpg?6028",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.913Z"
+    },
+    {
+      "name": "Medicube Red Acne Body Peeling Shot - 110g",
+      "price": 320,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/medicube-red-acne-body-peeling-shot-110g-68544481.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/18/444586/1.jpg?6236",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.913Z"
+    },
+    {
+      "name": "Medicube Zero Pore Pad - Pads Visage Exfoliants Soin des Pores - 70 disques",
+      "price": 345,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/medicube-zero-pore-pad-pads-visage-exfoliants-soin-des-pores-70-disques-68540131.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/13/104586/1.jpg?3437",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.914Z"
+    },
+    {
+      "name": "Numbuzin NO.9 NAD+ PDRN Glow Boosting Toner",
+      "price": 299,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/numbuzin-no.9-nad-pdrn-glow-boosting-toner-68541380.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/08/314586/1.jpg?3626",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.914Z"
+    },
+    {
+      "name": "Adaptateur HUB USB type-c 11 en 1 4K, HDMI VGA RJ45 Ethernet, SD/TF, 3.5MM, AUX",
+      "price": 172,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/generic-adaptateur-hub-usb-type-c-11-en-1-4k-hdmi-vga-rj45-ethernet-sdtf-3.5mm-aux-61951335.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/53/315916/1.jpg?3713",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.915Z"
+    },
+    {
+      "name": "Logitech G102 Souris Gaming légère avec éclairage RVB personnalisable, 6 boutons programmables, capteur de qualité de jeu, suivi 8 K dpi, couleur 16,8 mn, poids léger - Noir",
+      "price": 199,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/g102-lightsync-souris-gaming-avec-eclairage-rvb-8-000-ppp-ultra-leger-noir-logitech-mpg1171625.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/29/859256/1.jpg?5688",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.915Z"
+    },
+    {
+      "name": "Boitier de disque dur externe, USB 3.0 vers SATA III, coque SSD HDD, 2.5 pouces",
+      "price": 66,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/generic-boitier-de-disque-dur-externe-usb-3.0-vers-sata-iii-coque-ssd-hdd-2.5-pouces-66378911.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/11/987366/1.jpg?2647",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.915Z"
+    },
+    {
+      "name": "câbles de charge rapide 4 en 1,65W,transfert de données,Câble Multi USB ,Câble de Chargement Nylon avec Type C Lightning pour iPhone Samsung MacBook",
+      "price": 23,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/generic-cables-de-charge-rapide-4-en-165wtransfert-de-donneescable-multi-usb-cable-de-chargement-nylon-avec-type-c-lightning-pour-iphone-samsung-macbook-66363834.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/43/836366/1.jpg?1784",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.916Z"
+    },
+    {
+      "name": "Logitech M171 Souris Sans Fil pour PC, Mac, Ordinateur portable, 2,4 GHz avec Mini-récepteur USB, Suivi Optique, Autonomie de Piles de 12 mois, Ambidextre - Black",
+      "price": 99,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/m171-souris-sans-fil-pour-pc-mac-ordinateur-portable-24-ghz-avec-mini-recepteur-usb-suivi-optique-autonomie-de-piles-de-12-mois-ambidextre-noir-logitech-mpg1502098.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/49/859256/1.jpg?5195",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.916Z"
+    },
+    {
+      "name": "Modem USB 4G LTE 3-en-1 avec Fonction Hotspot Wi-Fi Portable, Partage de Connexion jusqu’à 10 Appareils, Compatible Smartphones / Tablettes / PC – Plug & Play, 150 Mbps",
+      "price": 111,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/generic-modem-usb-4g-lte-3-en-1-avec-fonction-hotspot-wi-fi-portable-partage-de-connexion-jusqua-10-appareils-compatible-smartphones-tablettes-pc-plug-play-150-mbps-67126980.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/08/962176/1.jpg?1604",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.916Z"
+    },
+    {
+      "name": "SH Clavier Mécanique Noir Compact 60% Rétroéclairé LED USB-C - Blue Switch",
+      "price": 161,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/sh-clavier-mecanique-noir-compact-60-retroeclaire-led-usb-c-blue-switch-68015999.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/99/951086/1.jpg?0516",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.917Z"
+    },
+    {
+      "name": "Répéteur Wi-Fi 300Mbps Double Bande 2.4GHz/5GHz – Amplificateur de Signal Longue Portée 6 Antennes",
+      "price": 139,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/generic-repeteur-wi-fi-300mbps-double-bande-2.4ghz5ghz-amplificateur-de-signal-longue-portee-6-antennes-68272903.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/30/927286/1.jpg?6074",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.917Z"
+    },
+    {
+      "name": "Souris Sans Fil Rechargeable Silencieuse – Ultra-Slim, DPI réglable, Ergonomique et Double Mode (Bluetooth + 2,4 GHz)",
+      "price": 51,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/generic-souris-sans-fil-rechargeable-silencieuse-ultra-slim-dpi-reglable-ergonomique-et-double-mode-bluetooth-24-ghz-67272694.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/49/627276/1.jpg?9699",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.917Z"
+    },
+    {
+      "name": "Adaptateur USB 3.0 De Type-C",
+      "price": 32,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/generic-adaptateur-usb-3.0-de-type-c-63464476.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/67/446436/1.jpg?6545",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.918Z"
+    },
+    {
+      "name": "USB Cable Adaptateur 3.0 SATA 3",
+      "price": 51,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/generic-usb-cable-adaptateur-3.0-sata-3-50566404.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/40/466505/1.jpg?2541",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.918Z"
+    },
+    {
+      "name": "Logitech H111 Casque Filaire, Ecouteurs Stéréo avec Micro Anti-Parasite, Jack Audio 3,5mm, PC/Mac/Portable/Smartphone/Tablette - Noir",
+      "price": 98,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/logitech-h111-casque-filaire-ecouteurs-stereo-avec-micro-anti-parasite-jack-audio-35mm-pcmacportablesmartphonetablette-noir-65295764.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/46/759256/1.jpg?2662",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.918Z"
+    },
+    {
+      "name": "Souris rechargeable portable sans fil silencieuse compatible Bluetooth et USB 2,4 GHz.",
+      "price": 51,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/generic-souris-rechargeable-portable-sans-fil-silencieuse-compatible-bluetooth-et-usb-24-ghz.-64403344.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/44/330446/1.jpg?9514",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.919Z"
+    },
+    {
+      "name": "Support de téléphone magnétique pliable rotatif à 360 degrés support de voiture à ventouse pour tableau de bord",
+      "price": 30,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/generic-support-de-telephone-magnetique-pliable-rotatif-a-360-degres-support-de-voiture-a-ventouse-pour-tableau-de-bord-67372264.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/46/227376/1.jpg?1031",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.920Z"
+    },
+    {
+      "name": "Testeur de qualité de l'eau TDS EC, Mesure de la température d'eau et PPM, TDS 0-9990 ppm",
+      "price": 70,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/generic-testeur-de-qualite-de-leau-tds-ec-mesure-de-la-temperature-deau-et-ppm-tds-0-9990-ppm-65844381.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/18/344856/1.jpg?1640",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.920Z"
+    },
+    {
+      "name": "Bande Joint Sous Bas Porte Fenetre, Tapis Anti insectes Poussiere Souris Cafard",
+      "price": 16,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/generic-bande-joint-sous-bas-porte-fenetre-tapis-anti-insectes-poussiere-souris-cafard-61370935.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/53/907316/1.jpg?3025",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.920Z"
+    },
+    {
+      "name": "Nettoyeur à vapeur 2500W,220V,avec Têtes de Brosse,Pour Nettoyer La Saleté,La graisse et la Poussière,1200ml",
+      "price": 339,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/generic-nettoyeur-a-vapeur-2500w220vavec-tetes-de-brossepour-nettoyer-la-saletela-graisse-et-la-poussiere1200ml-68205691.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/19/650286/1.jpg?0045",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.921Z"
+    },
+    {
+      "name": "Organisateur de Coffre de Voiture – Sac de Rangement pour Siège Arrière",
+      "price": 85,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/generic-organisateur-de-coffre-de-voiture-sac-de-rangement-pour-siege-arriere-68058969.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/96/985086/1.jpg?3810",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.921Z"
+    },
+    {
+      "name": "Balance Pese Bagage Numérique, Peser les Valises 50kg/10g",
+      "price": 63,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/generic-balance-pese-bagage-numerique-peser-les-valises-50kg10g-65586597.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/79/568556/1.jpg?2774",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.922Z"
+    },
+    {
+      "name": "Balance de precision 0.01g de Poche, Pour Safran Bijoux Café etc - Balance de Cuisine 0.01g / 500g",
+      "price": 79,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/generic-balance-de-precision-0.01g-de-poche-pour-safran-bijoux-cafe-etc-balance-de-cuisine-0.01g-500g-66968429.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/92/486966/1.jpg?4663",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.922Z"
+    },
+    {
+      "name": "2Pcs Chaussettes silicone, Chaussettes de gel de spa, soin pied, hydratant (couleur selon stock)",
+      "price": 28,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/generic-2pcs-chaussettes-silicone-chaussettes-de-gel-de-spa-soin-pied-hydratant-couleur-selon-stock-66405522.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/22/550466/1.jpg?8660",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.922Z"
+    },
+    {
+      "name": "Ralonge Multiprise USB avec 3 prises + 2 ports USB + 1 port Type-C",
+      "price": 59,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/generic-ralonge-multiprise-usb-avec-3-prises-2-ports-usb-1-port-type-c-66545318.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/81/354566/1.jpg?4839",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.923Z"
+    },
+    {
+      "name": "Planche à découper inox double face avec rebord en L – Acier Inoxydable Alimentaire",
+      "price": 85,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/planche-a-decouper-inox-double-face-avec-rebord-en-l-acier-inoxydable-alimentaire-generic-mpg1556664.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/14/561476/1.jpg?1027",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.923Z"
+    },
+    {
+      "name": "Parasol de voiture Parapluie",
+      "price": 38,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/parasol-de-voiture-parapluie-generic-mpg1489420.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/01/358056/1.jpg?2392",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.924Z"
+    },
+    {
+      "name": "Balance de Cuisine Electronique 10Kg - Haute Précision 1g à 10000g",
+      "price": 45,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/balance-de-cuisine-electronique-10kg-haute-precision-1g-a-10000g-generic-mpg1701870.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/60/649286/1.jpg?7188",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.924Z"
+    },
+    {
+      "name": "Kenz Set de 5 Couteaux Cuisine En Axier Inoxydable + Eplucheur",
+      "price": 59,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/kenz-set-de-5-couteaux-cuisine-en-axier-inoxydable-eplucheur-67809435.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/53/490876/1.jpg?8114",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:47:15.925Z"
+    }
+  ],
+  "errors": []
+}

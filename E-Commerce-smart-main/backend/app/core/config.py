@@ -121,9 +121,9 @@ class Settings(BaseSettings):
                 raise ValueError(
                     "Wildcard CORS ('*') is forbidden in production. Configure explicit origins."
                 )
-            if len(self.scraper_api_key.strip()) < 16:
+            if self.scraper_api_key.strip() and len(self.scraper_api_key.strip()) < 16:
                 raise ValueError(
-                    "SCRAPER_API_KEY (min 16 characters) is required in production."
+                    "SCRAPER_API_KEY, when configured, must contain at least 16 characters."
                 )
 
         # SQLite is only allowed inside the isolated test suite.

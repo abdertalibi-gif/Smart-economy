@@ -11,7 +11,7 @@ export const PAGE_META: Record<
     fr: {
       title: 'Vue d’ensemble',
       subtitle: 'Synthèse exécutive des prix, vendeurs et avis réels stockés dans Neon PostgreSQL',
-      navLabel: 'Overview',
+      navLabel: 'Vue d’ensemble'
     },
     en: {
       title: 'Dashboard Overview',
@@ -22,12 +22,12 @@ export const PAGE_META: Record<
   products: {
     fr: {
       title: 'Product Intelligence',
-      subtitle: 'Catalogue normalisé des références collectées sur Amazon, Jumia et partenaires',
-      navLabel: 'Products',
+      subtitle: 'Catalogue normalisé des références collectées sur Jumia, UltraPC Maroc et Amazon',
+      navLabel: 'Produits'
     },
     en: {
       title: 'Product Intelligence',
-      subtitle: 'Normalized catalog of tracked SKUs across Amazon, Jumia, and authorized sources',
+      subtitle: 'Normalized catalog of tracked SKUs across Jumia, UltraPC Morocco, and Amazon',
       navLabel: 'Products',
     },
   },
@@ -35,7 +35,7 @@ export const PAGE_META: Record<
     fr: {
       title: 'Comparaison des Prix',
       subtitle: 'Comparaison stricte à référence et caractéristiques techniques équivalentes',
-      navLabel: 'Price Comparison',
+      navLabel: 'Comparaison des prix'
     },
     en: {
       title: 'Price Comparison',
@@ -47,7 +47,7 @@ export const PAGE_META: Record<
     fr: {
       title: 'Analyse Concurrentielle',
       subtitle: 'Positionnement prix, notes moyennes et couverture catégorielle des vendeurs',
-      navLabel: 'Competitors',
+      navLabel: 'Concurrents'
     },
     en: {
       title: 'Competitor Analysis',
@@ -59,7 +59,7 @@ export const PAGE_META: Record<
     fr: {
       title: 'Tendances du Marché',
       subtitle: 'Dynamique temporelle des prix, intérêt produit et volatilité par catégorie',
-      navLabel: 'Market Intelligence',
+      navLabel: 'Veille du marché'
     },
     en: {
       title: 'Market Trends',
@@ -71,7 +71,7 @@ export const PAGE_META: Record<
     fr: {
       title: 'Avis Clients',
       subtitle: 'Exploration multi-plateforme des retours vérifiés et filtrage par note',
-      navLabel: 'Customer Reviews',
+      navLabel: 'Avis clients'
     },
     en: {
       title: 'Customer Reviews',
@@ -83,7 +83,7 @@ export const PAGE_META: Record<
     fr: {
       title: 'Analyse des Sentiments',
       subtitle: 'Distribution de polarité NLP (TF-IDF + Logistic Regression) sur les avis réels',
-      navLabel: 'Sentiment Analysis',
+      navLabel: 'Analyse des sentiments'
     },
     en: {
       title: 'Sentiment Analysis',
@@ -93,9 +93,9 @@ export const PAGE_META: Record<
   },
   'ai-insights': {
     fr: {
-      title: 'AI Insights & Modèles ML',
+      title: 'Analyses IA & Modèles ML',
       subtitle: 'Prévisions, anomalies, clustering et recommandations exécutés sur données SQL vérifiées',
-      navLabel: 'AI Insights',
+      navLabel: 'Analyses IA',
     },
     en: {
       title: 'AI Insights & ML Models',
@@ -107,7 +107,7 @@ export const PAGE_META: Record<
     fr: {
       title: 'Suivi & Alertes Prix',
       subtitle: 'Règles de surveillance tarifaire, seuils de variation et historique des alertes',
-      navLabel: 'Price Monitoring',
+      navLabel: 'Suivi des prix'
     },
     en: {
       title: 'Price Monitoring',
@@ -118,12 +118,12 @@ export const PAGE_META: Record<
   sources: {
     fr: {
       title: 'Sources de Données',
-      subtitle: 'État des connecteurs Amazon, Jumia et plateformes autorisées (Partie 2)',
-      navLabel: 'Data Sources',
+      subtitle: 'État des connecteurs Jumia Maroc, UltraPC Maroc et Amazon',
+      navLabel: 'Sources de données'
     },
     en: {
       title: 'Data Sources',
-      subtitle: 'Connector readiness for Amazon, Jumia, and authorized sources (Part 2)',
+      subtitle: 'Connector readiness for Jumia Morocco, UltraPC Morocco, and Amazon',
       navLabel: 'Data Sources',
     },
   },
@@ -131,7 +131,7 @@ export const PAGE_META: Record<
     fr: {
       title: 'Qualité & Provenance des Données',
       subtitle: 'Score d’intégrité, fraîcheur par source, doublons, devises et statut de vérification',
-      navLabel: 'Qualité Données',
+      navLabel: 'Qualité des données'
     },
     en: {
       title: 'Data Quality & Provenance',
@@ -143,7 +143,7 @@ export const PAGE_META: Record<
     fr: {
       title: 'Rapports & Export',
       subtitle: 'Génération de synthèses analytiques et exportation structurée CSV / JSON',
-      navLabel: 'Reports',
+      navLabel: 'Rapports'
     },
     en: {
       title: 'Reports & Export',
@@ -155,7 +155,7 @@ export const PAGE_META: Record<
     fr: {
       title: 'Paramètres Plateforme',
       subtitle: 'Configuration de l’interface, devise d’affichage et endpoint backend Python',
-      navLabel: 'Settings',
+      navLabel: 'Paramètres'
     },
     en: {
       title: 'Platform Settings',

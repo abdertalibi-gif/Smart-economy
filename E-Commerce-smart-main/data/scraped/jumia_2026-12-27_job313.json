@@ -1,0 +1,884 @@
+{
+  "site": "jumia",
+  "source": "jumia",
+  "scraped_at": "2026-12-27T09:47:20.180Z",
+  "date": "2026-12-27",
+  "status": "completed",
+  "products_count": 97,
+  "products": [
+    {
+      "name": "Vision Smart Tv Led 50\" Android + Abonnement Chaine 12 Mois",
+      "price": 3049,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/vision-smart-tv-led-50-android-abonnement-chaine-12-mois-67315508.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/80/551376/1.jpg?6270",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:34.088Z"
+    },
+    {
+      "name": "Echolink Smart TV 50\" LED 4K UHD - Google Tv - Wifi - Récepteur Intégré - UHD 2.5/5GHz Bluetooth",
+      "price": 3089,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/echolink-smart-tv-50-led-4k-uhd-google-tv-wifi-recepteur-integre-uhd-2.55ghz-bluetooth-67756136.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/63/165776/1.jpg?2422",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:34.089Z"
+    },
+    {
+      "name": "MORSAT Smart TV 50\" Android 14 4K UHD - Récepteur Intégré + TNT + HDMI + USB - Nouveau modèle",
+      "price": 2803,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/morsat-smart-tv-50-android-14-4k-uhd-recepteur-integre-tnt-hdmi-usb-nouveau-modele-65762000.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/00/026756/1.jpg?7469",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:34.091Z"
+    },
+    {
+      "name": "IP STATION WIFI-6 SMART TV BOX 2026 Exclusivement Android 15 + 64 GB",
+      "price": 399,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/ip-station-wifi-6-smart-tv-box-2026-exclusivement-android-15-64-gb-67261325.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/52/316276/1.jpg?6469",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:34.091Z"
+    },
+    {
+      "name": "Revolution Support mural TV LED Galaxy N°470, 26 à 60 pouces, 40 kg, VESA",
+      "price": 230,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/support-mural-tv-led-galaxy-n470-26-a-60-pouces-40-kg-vesa-revolution-mpg1544713.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/16/478376/1.jpg?0745",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:34.092Z"
+    },
+    {
+      "name": "Support TV sur Pied Roulant de 32\" à 70\" mobile adaptable haute qualité",
+      "price": 1799,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/generic-support-tv-sur-pied-roulant-de-32-a-70-mobile-adaptable-haute-qualite-65714055.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/55/041756/1.jpg?4230",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:34.093Z"
+    },
+    {
+      "name": "beIN SPORTS TV Box",
+      "price": 1519,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/bein-sports-tv-box-67624805.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/50/842676/1.jpg?8030",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:34.093Z"
+    },
+    {
+      "name": "cable hdmi to displayport adapter DP Male To HDMI Male Converter 1,8m",
+      "price": 62,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/generic-cable-hdmi-to-displayport-adapter-dp-male-to-hdmi-male-converter-18m-66151066.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/66/015166/1.jpg?5325",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:34.094Z"
+    },
+    {
+      "name": "Adaptateur HDMI vers VGA 1080P, Convertisseur HDMI Mâle à VGA",
+      "price": 38,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/generic-adaptateur-hdmi-vers-vga-1080p-convertisseur-hdmi-male-a-vga-51679309.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/90/397615/1.jpg?9518",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:34.095Z"
+    },
+    {
+      "name": "beIN SPORTS 4K Media Server",
+      "price": 1939,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/bein-sports-4k-media-server-67624806.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/60/842676/1.jpg?8030",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:34.096Z"
+    },
+    {
+      "name": "Support Tv Mural Pivotant Rotatif 26 à 55° - حامل التلفاز المتحرك",
+      "price": 199,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/support-tv-mural-pivotant-rotatif-26-a-55-generic-mpg1486227.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/34/464423/1.jpg?0927",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:34.097Z"
+    },
+    {
+      "name": "Mini Projecteur Portable YG300 HDMI USB Cinéma Full HD1080P",
+      "price": 231.57,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/generic-mini-projecteur-portable-yg300-hdmi-usb-cinema-full-hd1080p-66573153.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/35/137566/1.jpg?5001",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:34.098Z"
+    },
+    {
+      "name": "Smag Mini Smart Projecteur",
+      "price": 733.77,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/smag-mini-smart-projecteur-67568374.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/47/386576/1.jpg?6453",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:34.099Z"
+    },
+    {
+      "name": "Owlenz SD550 WIFI Android 12 Projecteur 4000 Lumens Auto Focus Upgrade",
+      "price": 2499,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/owlenz-sd550-wifi-android-12-projecteur-4000-lumens-auto-focus-upgrade-66968494.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/49/486966/1.jpg?0364",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:34.100Z"
+    },
+    {
+      "name": "Xiaomi Mi Smart Projector 2 - White",
+      "price": 5999,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/xiaomi-mi-smart-projector-2-white-48689609.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/90/698684/1.jpg?1103",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:34.100Z"
+    },
+    {
+      "name": "Mini Led Projector Projecteur DLP P11 Android 4K 3D 4GB RAM 32GB ROM",
+      "price": 3199,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/mini-led-projector-projecteur-dlp-p11-android-4k-3d-4gb-ram-32gb-rom-66363959.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/95/936366/1.jpg?5263",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:34.101Z"
+    },
+    {
+      "name": "Owlenz SD500 WIFI Android 9.0 Projecteur Avec Support Plafonnier Free",
+      "price": 1390,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/owlenz-sd500-wifi-android-9.0-projecteur-avec-support-plafonnier-free-65387939.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/93/978356/1.jpg?6124",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:34.101Z"
+    },
+    {
+      "name": "Epson Video Projecteur Professionnel SVGA Technologie 3LCD 3200 HDMI/VGA/USB - Datashow EB-E01",
+      "price": 6900,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/epson-video-projecteur-professionnel-svga-technologie-3lcd-3200-hdmivgausb-datashow-eb-e01-53907189.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/98/170935/1.jpg?7771",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:34.102Z"
+    },
+    {
+      "name": "TCL 32 QLED Full HD Smart Google TV, Dolby Audio, Design sans bordure + Support Gratuit, 32S5K",
+      "price": 1407,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/32-qled-full-hd-smart-google-tv-dolby-audio-design-sans-bordure-support-gratuit-32s5k-tcl-mpg1544971.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/19/178376/1.jpg?4937",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:34.103Z"
+    },
+    {
+      "name": "TP-Link Caméra Surveillance WiFi,Tapo C200 camera ip 1080P sans Fil avec Vision Nocturne",
+      "price": 274,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/tp-link-camera-surveillance-wifitapo-c200-camera-ip-1080p-sans-fil-avec-vision-nocturne-37097641.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/14/679073/1.jpg?6290",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:34.103Z"
+    },
+    {
+      "name": "Roxon E32D71B - Télévison - 32\" HD Smart TV Android 14 - Récepteur Intégré +TNT +HDMI +USB",
+      "price": 1090,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/roxon-e32d71b-televison-32-hd-smart-tv-android-14-recepteur-integre-tnt-hdmi-usb-68334645.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/54/643386/1.jpg?4913",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:34.104Z"
+    },
+    {
+      "name": "Haier 55 QLED 4K UHD Google TV HDR10+ 4 HDMI 2.1 Wi-Fi et Bluetooth + 2 ans garantie, H55S80GUX",
+      "price": 3723,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/haier-55-qled-4k-uhd-google-tv-hdr10-4-hdmi-2.1-wi-fi-et-bluetooth-2-ans-garantie-h55s80gux-68367714.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/41/776386/1.jpg?9054",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:34.104Z"
+    },
+    {
+      "name": "KRÖHLER TV LED 32\"HD Récepteur intégré + TNT + HDMI + USB",
+      "price": 899,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/krohler-tv-led-32hd-recepteur-integre-tnt-hdmi-usb-68369845.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/54/896386/1.jpg?5861",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:34.105Z"
+    },
+    {
+      "name": "Samsung 32 HD Smart TV One UI Tizen, HDR, TV Plus gratuit + Support Gratuit, 32H5000F",
+      "price": 1350,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/32-hd-smart-tv-one-ui-tizen-hdr-tv-plus-gratuit-support-gratuit-32h5000f-samsung-mpg1544888.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/08/278376/1.jpg?0611",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:34.106Z"
+    },
+    {
+      "name": "Aitech Smart TV LED 43\" - HD Ready - Android avec Récepteur & TNT Intégrés + support GRATUIT",
+      "price": 1899,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/aitech-smart-tv-led-43-hd-ready-android-avec-recepteur-tnt-integres-support-gratuit-68369844.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/44/896386/1.jpg?4270",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:34.106Z"
+    },
+    {
+      "name": "Jedel Haut Parleur Gamer RGB, Baffes Haut-Parleurs Gaming USB Pour PC Portable Ordinateur",
+      "price": 63,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/jedel-haut-parleur-gamer-rgb-baffes-haut-parleurs-gaming-usb-pour-pc-portable-ordinateur-64867762.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/26/776846/1.jpg?3123",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:34.107Z"
+    },
+    {
+      "name": "TP-Link Camera de Surveillance WiFi 360° 2K 3MP sans Fil audio micro TAPO C210",
+      "price": 289,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/camera-de-surveillance-wifi-360-2k-3mp-sans-fil-audio-micro-tapo-c210-tp-link-mpg1524612.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/87/871466/1.jpg?0366",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:34.108Z"
+    },
+    {
+      "name": "2 en 1 Adaptateur CarPlay et Android Auto sans fil pour téléphone universel",
+      "price": 163,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/generic-2-en-1-adaptateur-carplay-et-android-auto-sans-fil-pour-telephone-universel-67637942.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/24/973676/1.jpg?4432",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:34.108Z"
+    },
+    {
+      "name": "Support pour GoPro hero 12, GoPro hero 11, GoPro hero 10, GoPro hero 9, 8, 7, 6, 5, 4 + Ceinture Sangle de poitrine de Telephone",
+      "price": 59,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/generic-support-pour-gopro-hero-12-gopro-hero-11-gopro-hero-10-gopro-hero-9-8-7-6-5-4-ceinture-sangle-de-poitrine-de-telephone-65635983.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/38/953656/1.jpg?3365",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:34.109Z"
+    },
+    {
+      "name": "TCL 55 Premium QD-Mini LED 4K Smart Google TV 144Hz, HDR10+ Dolby Vision & ONKYO + Support Gratuit, 55P8L",
+      "price": 5132,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/tcl-55-premium-qd-mini-led-4k-smart-google-tv-144hz-hdr10-dolby-vision-onkyo-support-gratuit-55p8l-68011177.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/77/111086/1.jpg?4620",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:34.110Z"
+    },
+    {
+      "name": "Ring Light LED 33cm avec Trepied et Support Telephone, Selfie RingLight pour Live Video/Maquillage/Vlog",
+      "price": 119,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/generic-ring-light-led-33cm-avec-trepied-et-support-telephone-selfie-ringlight-pour-live-videomaquillagevlog-40800725.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/52/700804/1.jpg?0532",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:34.110Z"
+    },
+    {
+      "name": "Echolink Support TV Mural 32 – 55 Inclinable, Réglable et Compact 22 kg, X-400",
+      "price": 76,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/echolink-support-tv-mural-32-55-inclinable-reglable-et-compact-22-kg-x-400-67750004.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/40/005776/1.jpg?0365",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:34.111Z"
+    },
+    {
+      "name": "Câble USB Type-C vers HDMI 4K UHD 2M – Sortie Vidéo Audio Haute Vitesse Plug & Play",
+      "price": 86,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/cable-usb-type-c-vers-hdmi-4k-uhd-2m-sortie-video-audio-haute-vitesse-plug-play-generic-mpg1653576.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/76/625186/1.jpg?2159",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:34.112Z"
+    },
+    {
+      "name": "Roxon E43N71B - Télévison - 43\" Full HD Smart TV Android 14 - Récepteur Intégré +TNT +HDMI +USB",
+      "price": 1999,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/roxon-e43n71b-televison-43-full-hd-smart-tv-android-14-recepteur-integre-tnt-hdmi-usb-68334644.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/44/643386/1.jpg?4889",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:34.112Z"
+    },
+    {
+      "name": "Boya Kit de 2 Microphones Cravate BY.V10 Sans Fil 3 en 1 Récepteur Jack 3,5 mm, Type.C et Lightning Portée 20 m",
+      "price": 167,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/boya-kit-de-2-microphones-cravate-by.v10-sans-fil-3-en-1-recepteur-jack-35-mm-type.c-et-lightning-portee-20-m-68179614.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/41/697186/1.jpg?2227",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:34.113Z"
+    },
+    {
+      "name": "TCL 43 Premium QLED 4K UHD Smart Google TV Dolby Vision HDR10+, Mince & Corps Uni + Support gratuit, 43P7L",
+      "price": 3241,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/tcl-43-premium-qled-4k-uhd-smart-google-tv-dolby-vision-hdr10-mince-corps-uni-support-gratuit-43p7l-67956931.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/13/965976/1.jpg?5933",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:34.114Z"
+    },
+    {
+      "name": "Telecommande universelle pour Samsung HD Samsung Smart LED TV Samsung QLED 2020–2023 - Smart Remote Control Super Version For Samsung",
+      "price": 20,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/generic-telecommande-universelle-pour-samsung-hd-samsung-smart-led-tv-samsung-qled-20202023-smart-remote-control-super-version-for-samsung-67114363.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/36/341176/1.jpg?1764",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:34.114Z"
+    },
+    {
+      "name": "Soda Lot 10 Piles LR44 / AG13 / G13A / 357 voltage 1.5V",
+      "price": 66,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/soda-lot-10-piles-lr44-ag13-g13a-357-voltage-1.5v-64509293.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/39/290546/1.jpg?5029",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:34.115Z"
+    },
+    {
+      "name": "WDLINK Imprimante thermique Ticket 80mm (Réseau+USB) (WD8260)",
+      "price": 459,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/wdlink-imprimante-thermique-ticket-80mm-reseauusb-wd8260-67615671.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/17/651676/1.jpg?1150",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:34.115Z"
+    },
+    {
+      "name": "Roch Smart TV 43\" Full HD Android 15 Frameless Wi-Fi",
+      "price": 1999,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/smart-tv-43-full-hd-android-15-frameless-wi-fi-roch-mpg1667554.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/60/328186/1.jpg?3258",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:34.116Z"
+    },
+    {
+      "name": "Air Tracker Tag pour Android, Localisateur de Tag Intelligent Compatible avec Android, Localisateur d'Objets, Porte-clés Alimenté par Pile avec Alarme de Perte, Traqueur Portable pour Animaux, Clés, Bagages & Objets de Valeur,",
+      "price": 129,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/generic-air-tracker-tag-pour-android-localisateur-de-tag-intelligent-compatible-avec-android-localisateur-dobjets-porte-cles-alimente-par-pile-avec-alarme-de-perte-traqueur-portable-pour-animaux-cles-bagages-objets-de-valeur-68181845.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/54/818186/1.jpg?9571",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:34.117Z"
+    },
+    {
+      "name": "beIN SPORTS STREAM TV Box avec 3 Mois d’abonnement",
+      "price": 369,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/bein-sports-stream-tv-box-avec-3-mois-dabonnement-67624804.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/40/842676/1.jpg?2524",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:34.117Z"
+    },
+    {
+      "name": "Roch Smart TV LED 55\" 4K2K UHD RH-LE55DSA-B",
+      "price": 3199,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/smart-tv-led-55-4k-uhd-rh-le55dsa-b-roch-mpg1667410.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/24/319876/1.jpg?5567",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:34.118Z"
+    },
+    {
+      "name": "TP-Link Caméra Surveillance WiFi, Tapo C220 camera ip WiFi Panoramique / Inclinable 2K QHD sans Fil avec Vision Nocturne",
+      "price": 355,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/tp-link-camera-surveillance-wifi-tapo-c220-camera-ip-wifi-panoramique-inclinable-2k-qhd-sans-fil-avec-vision-nocturne-67425220.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/02/252476/1.jpg?9753",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:34.119Z"
+    },
+    {
+      "name": "Oraimo Écouteurs Bluetooth Necklace 5 Sans Fil ANC 30 dB, Autonomie 40H et Alertes Vibrantes, OEB-611",
+      "price": 259,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/oraimo-ecouteurs-bluetooth-necklace-5-sans-fil-anc-30-db-autonomie-40h-et-alertes-vibrantes-oeb-611-68526818.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/81/862586/1.jpg?2491",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:34.120Z"
+    },
+    {
+      "name": "Ampoule Caméra WiFi 360° à Double Objectif – Caméra de Surveillance Intelligente Sans Fil avec Suivi Automatique, Vision Nocturne Couleur et Audio Bidirectionnel",
+      "price": 169,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/generic-ampoule-camera-wifi-360-a-double-objectif-camera-de-surveillance-intelligente-sans-fil-avec-suivi-automatique-vision-nocturne-couleur-et-audio-bidirectionnel-67294561.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/16/549276/1.jpg?4730",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:34.121Z"
+    },
+    {
+      "name": "Stabilisateur Telephone Support Trépied perche Selfie K28 +Telecommande Sans Fil",
+      "price": 149,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/generic-stabilisateur-telephone-support-trepied-perche-selfie-k28-telecommande-sans-fil-64752895.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/59/825746/1.jpg?1616",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:34.122Z"
+    },
+    {
+      "name": "Carte de Capture Vidéo HDMI vers USB-C 4K 30Hz – Adaptateur d'Acquisition Full HD 1080P 60FPS Type-C, Plug & Play, Compatible OBS, Windows, Mac et Android pour Streaming, Gaming et Enregistrement Vidéo",
+      "price": 118,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/generic-carte-de-capture-video-hdmi-vers-usb-c-4k-30hz-adaptateur-dacquisition-full-hd-1080p-60fps-type-c-plug-play-compatible-obs-windows-mac-et-android-pour-streaming-gaming-et-enregistrement-video-68414076.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/67/041486/1.jpg?1212",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:34.123Z"
+    },
+    {
+      "name": "Roch Smart TV LED 50\" 4K2K RH-LE50DSA-B",
+      "price": 2749,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/smart-tv-led-50-2k-rh-le50dsa-b-roch-mpg1667423.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/14/319876/1.jpg?6324",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:34.124Z"
+    },
+    {
+      "name": "TCL 50 Premium QLED 4K UHD Smart Google TV Dolby Vision HDR10+, Mince & Corps Uni + Support gratuit, 50P7L",
+      "price": 3936,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/tcl-50-premium-qled-4k-uhd-smart-google-tv-dolby-vision-hdr10-mince-corps-uni-support-gratuit-50p7l-67957114.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/41/175976/1.jpg?6060",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:34.125Z"
+    },
+    {
+      "name": "Télécommande Bluetooth et Commande vocale pour Xiaomi Mi Stick, Mi Box, MI TV",
+      "price": 58,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/generic-telecommande-bluetooth-et-commande-vocale-pour-xiaomi-mi-stick-mi-box-mi-tv-64922783.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/38/722946/1.jpg?6165",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:34.125Z"
+    },
+    {
+      "name": "Caméra solaire compatible avec SIM 4G tracker de mouvement zoom 10x V380",
+      "price": 449,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/generic-camera-solaire-compatible-avec-sim-4g-tracker-de-mouvement-zoom-10x-v380-64470505.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/50/507446/1.jpg?7363",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:34.126Z"
+    },
+    {
+      "name": "Samsung 43 4K UHD Crystal Smart TV Tizen One UI HDR10+, Design MetalStream + Support gratuit, 43U8020F",
+      "price": 2990,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/samsung-43-4k-uhd-crystal-smart-tv-tizen-one-ui-hdr10-design-metalstream-support-gratuit-43u8020f-67407833.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/33/870476/1.jpg?4112",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:34.127Z"
+    },
+    {
+      "name": "Kit HDMI Sans Fil Full HD 1080p – Émetteur TX et Récepteur RX – Transmission Audio et Vidéo",
+      "price": 499,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/generic-kit-hdmi-sans-fil-full-hd-1080p-emetteur-tx-et-recepteur-rx-transmission-audio-et-video-68463636.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/63/636486/1.jpg?8355",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:34.128Z"
+    },
+    {
+      "name": "Capture vidéo HDMI 4k USB Type C, Carte de Capture Vidéo",
+      "price": 149,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/generic-capture-video-hdmi-4k-usb-type-c-carte-de-capture-video-65425166.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/66/152456/1.jpg?0805",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:34.128Z"
+    },
+    {
+      "name": "Vision Support TV Mural Réglable 26 – 55, Inclinable, Extensible et Robuste 35 kg, HT-814",
+      "price": 101,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/vision-support-tv-mural-reglable-26-55-inclinable-extensible-et-robuste-35-kg-ht-814-67749911.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/11/994776/1.jpg?5385",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:34.129Z"
+    },
+    {
+      "name": "TCL 55 Premium QLED 4K UHD Smart Google TV Dolby Vision HDR10+, Mince & Corps Uni + Support gratuit, 55P7L",
+      "price": 4380,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/tcl-55-premium-qled-4k-uhd-smart-google-tv-dolby-vision-hdr10-mince-corps-uni-support-gratuit-55p7l-67957316.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/61/375976/1.jpg?6240",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:34.130Z"
+    },
+    {
+      "name": "Xiaomi TV Led - A 2026 Fhd L43Mb-Afme",
+      "price": 2449,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/xiaomi-tv-led-a-2026-fhd-l43mb-afme-67969307.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/70/396976/1.jpg?6415",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:38.740Z"
+    },
+    {
+      "name": "Chargeur de Piles / Batterie avec 4 emplacements, au lithium - Chargeur USB",
+      "price": 54,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/generic-chargeur-de-piles-batterie-avec-4-emplacements-au-lithium-chargeur-usb-47893582.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/28/539874/1.jpg?3592",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:38.742Z"
+    },
+    {
+      "name": "TECHVISION 43 QLED FHD Smart Android Tv Frameless WiFi Bluetooth et 3 HDMI, Google Assistant + Support Gratuit",
+      "price": 2015,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/techvision-43-qled-fhd-smart-android-tv-frameless-wifi-bluetooth-et-3-hdmi-google-assistant-support-gratuit-68279084.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/48/097286/1.jpg?6781",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:38.742Z"
+    },
+    {
+      "name": "Trépied Tripod Support 2M Pour Telephone Selfie Camera Ring Light Appareil photo",
+      "price": 37,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/trepied-tripod-support-2m-pour-telephone-selfie-camera-ring-light-appareil-photo-generic-mpg895890.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/87/120863/1.jpg?3633",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:38.743Z"
+    },
+    {
+      "name": "Xiaomi TV 32\" A 2026 - L32Mb-Ame",
+      "price": 1349,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/xiaomi-tv-32-a-2026-l32mb-ame-67538011.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/11/083576/1.jpg?1114",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:38.743Z"
+    },
+    {
+      "name": "trépied professionnel multifonction extensible jusqu’à 2 mètres rotation à 360° en acier au carbone Base renforcée + Mode Selfie",
+      "price": 178,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/generic-trepied-professionnel-multifonction-extensible-jusqua-2-metres-rotation-a-360-en-acier-au-carbone-base-renforcee-mode-selfie-66278633.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/33/687266/1.jpg?3747",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:38.744Z"
+    },
+    {
+      "name": "Roxon E50D71B - Télévison - 50\" Full HD Smart TV Android 14 - Récepteur Intégré +TNT +HDMI +USB",
+      "price": 2899,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/roxon-e50d71b-televison-50-full-hd-smart-tv-android-14-recepteur-integre-tnt-hdmi-usb-68334643.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/34/643386/1.jpg?4858",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:38.745Z"
+    },
+    {
+      "name": "ZTE Répéteur / Point d’accès Mesh Routeur Mesh Wi-Fi 6 AX3000 Dual-Band ZXHN H3601P – Jusqu’à 3000 Mbps, EasyMesh, 160 MHz, MU-MIMO, OFDMA, Gigabit Ethernet",
+      "price": 250,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/zte-repeteur-point-dacces-mesh-routeur-mesh-wi-fi-6-ax3000-dual-band-zxhn-h3601p-jusqua-3000-mbps-easymesh-160-mhz-mu-mimo-ofdma-gigabit-ethernet-68314237.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/73/241386/1.jpg?1137",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:38.745Z"
+    },
+    {
+      "name": "Xiaomi TV - A 2026 L55Mb-Ame",
+      "price": 3899,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/xiaomi-tv-a-2026-l55mb-ame-67165617.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/71/656176/1.jpg?0737",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:38.746Z"
+    },
+    {
+      "name": "Microphone cravate Type C Micro cravate Sans fil K8 , Plug Play, Transmission sans fil de 20m, à Pince à Revers",
+      "price": 74,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/generic-microphone-cravate-type-c-micro-cravate-sans-fil-k8-plug-play-transmission-sans-fil-de-20m-a-pince-a-revers-67240324.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/42/304276/1.jpg?4019",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:38.747Z"
+    },
+    {
+      "name": "Roxon Q65D71B - Télévison - 65\" QLed Smart TV Android 14 - Récepteur Intégré +TNT +HDMI +USB",
+      "price": 4799,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/roxon-q65d71b-televison-65-qled-smart-tv-android-14-recepteur-integre-tnt-hdmi-usb-68334646.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/64/643386/1.jpg?4943",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:38.748Z"
+    },
+    {
+      "name": "Joc Radio Coran Entier, nombreux récitants, Sira nabawia, Rokiya charia, Adkar",
+      "price": 95,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/joc-radio-coran-entier-nombreux-recitants-sira-nabawia-rokiya-charia-adkar-62059982.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/28/995026/1.jpg?2684",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:38.749Z"
+    },
+    {
+      "name": "ZK Teco Lecteur code à barres sans fil + câble USB (ZKB103)",
+      "price": 259,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/zk-teco-lecteur-code-a-barres-sans-fil-cable-usb-zkb103-67186582.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/28/568176/1.jpg?4482",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:38.749Z"
+    },
+    {
+      "name": "Daiko 32 HD Smart Google Tv HDR10 Frameless Dolby Audio, Contrôle Vocal, 2 ans garantie + Support gratuit",
+      "price": 1272,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/32-smart-tv-hd-google-tv-sans-cadre-bluetooth-dolby-audio-hdr-2-ans-garantie-support-daiko-mpg1544895.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/37/278376/1.jpg?7366",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:38.750Z"
+    },
+    {
+      "name": "Enregistreur vidéo de voiture à Triple objectifs Full HD 1080P, caméra Vision nocturne avant / arrière / intérieure",
+      "price": 259,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/generic-enregistreur-video-de-voiture-a-triple-objectifs-full-hd-1080p-camera-vision-nocturne-avant-arriere-interieure-66040116.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/61/104066/1.jpg?5405",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:38.750Z"
+    },
+    {
+      "name": "Caméra de Surveillance Solaire 4G 15 MP – Triple Vue, PTZ 360°, Zoom Optique 10X, Détection PIR et IP66",
+      "price": 696,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/generic-camera-de-surveillance-solaire-4g-15-mp-triple-vue-ptz-360-zoom-optique-10x-detection-pir-et-ip66-67363940.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/04/936376/1.jpg?1835",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:38.751Z"
+    },
+    {
+      "name": "LP Smart TV 32\" - Android 14.0 - Résolution 1366×768 - 2 HDMI + 1 USB - Compatible DVB-T2/S2 - WiFi",
+      "price": 1220,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/lp-smart-tv-32-android-14.0-resolution-1366768-2-hdmi-1-usb-compatible-dvb-t2s2-wifi-67295877.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/77/859276/1.jpg?4030",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:38.752Z"
+    },
+    {
+      "name": "K9 Microphone sans fil K 9 double micro avec récepteur Type-C, réduction de bruit et portée jusqu’à 20 m",
+      "price": 79,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/k9-microphone-sans-fil-k-9-double-micro-avec-recepteur-type-c-reduction-de-bruit-et-portee-jusqua-20-m-68280142.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/24/108286/1.jpg?7136",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:38.753Z"
+    },
+    {
+      "name": "Softbox d’éclairage 50x70CM Professional avec trépied 2m - Noir",
+      "price": 258,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/generic-softbox-declairage-50x70cm-professional-avec-trepied-2m-noir-44161665.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/56/616144/1.jpg?1553",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:38.755Z"
+    },
+    {
+      "name": "Logitech Z313 Système de Haut-Parleurs 2.1 avec Subwoofer, Son Riche, 50W en Puissance, Basses Puissantes, Entrée Audio 3,5 mm, Prise EU/France, PC/PS4/Xbox/TV/Smartphone/Tablette/Lecteur Noir",
+      "price": 498,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/logitech-z313-systeme-de-haut-parleurs-2.1-avec-subwoofer-son-riche-50w-en-puissance-basses-puissantes-entree-audio-35-mm-prise-eufrance-pcps4xboxtvsmartphonetablettelecteur-noir-65752528.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/82/525756/1.jpg?5742",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:38.755Z"
+    },
+    {
+      "name": "Bague Bluetooth Scrolling Ring – Télécommande Tactile pour TikTok, Contrôle Musique & Vidéo, Défilement de Pages – iOS / Android Compatible",
+      "price": 71,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/generic-bague-bluetooth-scrolling-ring-telecommande-tactile-pour-tiktok-controle-musique-video-defilement-de-pages-ios-android-compatible-67060080.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/08/006076/1.jpg?9477",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:38.756Z"
+    },
+    {
+      "name": "Télécommande Bluetooth de remplacement pour Xiaomi TV & TV Box – Google Assistant, Netflix, Prime Video – Compatible P1, Q1, Smart TV Android",
+      "price": 99,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/generic-telecommande-bluetooth-de-remplacement-pour-xiaomi-tv-tv-box-google-assistant-netflix-prime-video-compatible-p1-q1-smart-tv-android-68289568.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/86/598286/1.jpg?2127",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:38.757Z"
+    },
+    {
+      "name": "Cable Adaptateur jack 3.5 mm Audio Mic Microphone Casque en Y répartiteur - pour PS5, PS4, Xbox, NS Nintendo Switch",
+      "price": 27,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/generic-cable-adaptateur-jack-3.5-mm-audio-mic-microphone-casque-en-y-repartiteur-pour-ps5-ps4-xbox-ns-nintendo-switch-67285157.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/75/158276/1.jpg?3593",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:38.758Z"
+    },
+    {
+      "name": "Kit Microphone Sans Fil UHF 2.4G Double Canal avec Micro Dynamique Rechargeable, Récepteur Plug & Play, Portée 50 m, pour Karaoké, Mariage, Conférence, Animation et Sonorisation",
+      "price": 303,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/generic-kit-microphone-sans-fil-uhf-2.4g-double-canal-avec-micro-dynamique-rechargeable-recepteur-plug-play-portee-50-m-pour-karaoke-mariage-conference-animation-et-sonorisation-68099882.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/28/899086/1.jpg?9305",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:38.759Z"
+    },
+    {
+      "name": "530 Gaines thermorétractables Tubes rétractables , Gaine thermorétractable pour cablage réparation de cables protection isolation",
+      "price": 44,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/generic-530-gaines-thermoretractables-tubes-retractables-gaine-thermoretractable-pour-cablage-reparation-de-cables-protection-isolation-66405599.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/99/550466/1.jpg?3873",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:38.760Z"
+    },
+    {
+      "name": "Caméra de Surveillance Solaire 4G AI 20 MP à 4 Objectifs – 3 Objectifs PTZ 360° + 1 Objectif Fixe – Détection Humaine – Vision Nocturne Couleur – Batterie Intégrée – Carte MicroSD jusqu'à 256 Go (Sans Wi-Fi)",
+      "price": 940,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/generic-camera-de-surveillance-solaire-4g-ai-20-mp-a-4-objectifs-3-objectifs-ptz-360-1-objectif-fixe-detection-humaine-vision-nocturne-couleur-batterie-integree-carte-microsd-jusqua-256-go-sans-wi-fi-68045016.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/61/054086/1.jpg?9676",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:38.761Z"
+    },
+    {
+      "name": "Câble Audio USB-C Type-C vers Jack AUX 3,5 mm Mâle – Adaptateur Audio DAC 16 Bits 48 kHz pour iPhone USB-C, Samsung Galaxy, Xiaomi, Redmi, iPad, Autoradio et Enceinte – Câble PVC Souple 1 Mètre",
+      "price": 42,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/generic-cable-audio-usb-c-type-c-vers-jack-aux-35-mm-male-adaptateur-audio-dac-16-bits-48-khz-pour-iphone-usb-c-samsung-galaxy-xiaomi-redmi-ipad-autoradio-et-enceinte-cable-pvc-souple-1-metre-68393709.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/90/739386/1.jpg?5292",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:38.762Z"
+    },
+    {
+      "name": "Echolink Support Mural Tv Mobile 17\" à 42\", VESA 200x200 mm, 22 kg, X-200",
+      "price": 59,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/support-mural-tv-mobile-17-a-42-vesa-200x200-mm-22-kg-x-200-echolink-mpg1544606.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/17/578376/1.jpg?0836",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:38.763Z"
+    },
+    {
+      "name": "Chargeur de voiture pour téléphone à charge rapide 100W, adaptateur ultra-mini rapide en métal PD3.0 de type C, accessoire de voiture pour iPhone de type C 12V",
+      "price": 79,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/generic-chargeur-de-voiture-pour-telephone-a-charge-rapide-100w-adaptateur-ultra-mini-rapide-en-metal-pd3.0-de-type-c-accessoire-de-voiture-pour-iphone-de-type-c-12v-67899417.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/71/499876/1.jpg?8232",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:38.764Z"
+    },
+    {
+      "name": "TCL Barre de Son 2.1 Dolby Atmos 220 W Bluetooth avec Caisson de Basses Sans Fil et Télécommande, S55H",
+      "price": 1427,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/tcl-barre-de-son-2.1-dolby-atmos-220-w-bluetooth-avec-caisson-de-basses-sans-fil-et-telecommande-s55h-68270197.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/79/107286/1.jpg?5695",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:38.765Z"
+    },
+    {
+      "name": "Microphone Filaire Dynamique Professionnel avec Câble XLR vers Jack 6.35 mm – Son Clair pour Karaoké, Conférences et Animation",
+      "price": 96,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/generic-microphone-filaire-dynamique-professionnel-avec-cable-xlr-vers-jack-6.35-mm-son-clair-pour-karaoke-conferences-et-animation-68047693.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/39/674086/1.jpg?7680",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:38.766Z"
+    },
+    {
+      "name": "Fujifilm INSTAX MINI film instantané sans boîte",
+      "price": 139,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/fujifilm-instax-mini-film-instantane-sans-boite-67885368.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/86/358876/1.jpg?8373",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:38.767Z"
+    },
+    {
+      "name": "Pack Microphone de Studio avec carte son V8 et son Support Flexible",
+      "price": 238,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/generic-pack-microphone-de-studio-avec-carte-son-v8-et-son-support-flexible-39794851.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/15/849793/1.jpg?9516",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:38.768Z"
+    },
+    {
+      "name": "Astro Lighting Ring Light pour Makeup Artist YouTuber Live Video Photography 26 cm + trépied 2m",
+      "price": 105,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/astro-lighting-ring-light-pour-makeup-artist-youtuber-live-video-photography-26-cm-trepied-2m-39666935.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/53/966693/1.jpg?9482",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:38.769Z"
+    },
+    {
+      "name": "Mini Caméra Sport 4K Ultra HD – Action Cam Magnétique Étanche 30m, Clip 360°, Autonomie 150min, Wi-Fi, H.265, Ultra Légère et Portable pour Vlogging, Cyclisme, Plongée et POV Hands-Free",
+      "price": 760,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/generic-mini-camera-sport-4k-ultra-hd-action-cam-magnetique-etanche-30m-clip-360-autonomie-150min-wi-fi-h.265-ultra-legere-et-portable-pour-vlogging-cyclisme-plongee-et-pov-hands-free-67377524.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/42/577376/1.jpg?5943",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:38.778Z"
+    },
+    {
+      "name": "Microphone Cravate Filaire Jack 3,5 mm AUX – Câble 1 m – Micro Clip-On pour Smartphone, PC Portable et Appareil Photo – Enregistrement Audio Clair",
+      "price": 38,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/generic-microphone-cravate-filaire-jack-35-mm-aux-cable-1-m-micro-clip-on-pour-smartphone-pc-portable-et-appareil-photo-enregistrement-audio-clair-67878413.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/31/487876/1.jpg?3340",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:38.779Z"
+    },
+    {
+      "name": "TECHVISION 32 QLED FHD Smart Android Tv Frameless WiFi Bluetooth et 3 HDMI + Support Gratuit",
+      "price": 1139,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/techvision-32-qled-fhd-smart-android-tv-frameless-wifi-bluetooth-et-3-hdmi-support-gratuit-68279336.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/63/397286/1.jpg?6868",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:38.780Z"
+    },
+    {
+      "name": "Boya Microphone Lavalier Numérique BY M3 OP pour DJIOSMO Pocket Jack 3,5 mm, Omnidirectionnel, 24 bits 96 kHz, Câble 2m",
+      "price": 32,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/boya-microphone-lavalier-numerique-by-m3-op-pour-djiosmo-pocket-jack-35-mm-omnidirectionnel-24-bits-96-khz-cable-2m-68197758.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/85/779186/1.jpg?1324",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:38.780Z"
+    },
+    {
+      "name": "Microphone professionnel All In One M8, condensateur, cardioïde, avec support et antichoc + anti-pop + Contrôle de volume et Lumière RGB pour gaming, streaming, studio, podcast",
+      "price": 388,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/generic-microphone-professionnel-all-in-one-m8-condensateur-cardioide-avec-support-et-antichoc-anti-pop-controle-de-volume-et-lumiere-rgb-pour-gaming-streaming-studio-podcast-66596462.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/26/469566/1.jpg?2847",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:38.781Z"
+    },
+    {
+      "name": "Logitech Z150 Haut-Parleurs Stéréo - Noir",
+      "price": 279,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/z150-haut-parleurs-stereo-noir-logitech-mpg1515691.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/01/869256/1.jpg?0909",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T09:44:38.782Z"
+    }
+  ],
+  "errors": []
+}

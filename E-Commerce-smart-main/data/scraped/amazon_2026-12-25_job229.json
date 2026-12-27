@@ -1,0 +1,20 @@
+{
+  "site": "amazon",
+  "source": "amazon",
+  "scraped_at": "2026-12-25T16:58:44.668Z",
+  "date": "2026-12-25",
+  "status": "completed",
+  "products_count": 1,
+  "products": [
+    {
+      "name": "Exemple de Produit Amazon",
+      "price": 29.99,
+      "currency": "USD",
+      "url": "https://www.amazon.com/dp/B0BSHF7WHW",
+      "image": "https://images-na.ssl-images-amazon.com/images/I/placeholder.jpg",
+      "availability": "in_stock",
+      "extracted_at": "2026-12-20T14:40:47.424Z"
+    }
+  ],
+  "errors": []
+}

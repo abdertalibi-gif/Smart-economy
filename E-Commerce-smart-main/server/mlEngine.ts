@@ -9,12 +9,46 @@ import {
 
 const STALE_DAYS_BY_SOURCE: Record<string, number> = {
   jumia: 7,
+  ultrapc: 7,
   amazon: 7,
 };
 
 const MIN_REVIEWS_FOR_TRAINING = 15;
 const MIN_SERIES_POINTS = 5;
 const MIN_FORECAST_POINTS = 6;
+const MIN_PEERS_FOR_RECOMMENDATION = 3;
+
+export type ProductSubCategory =
+  | 'tv'
+  | 'projector'
+  | 'tv_box'
+  | 'mount_support'
+  | 'cable_accessory'
+  | 'smartphone'
+  | 'laptop_pc'
+  | 'desktop_pc'
+  | 'audio'
+  | 'peripheral'
+  | 'storage_network'
+  | 'other';
+
+export function inferSubCategory(product: Pick<ProductRecord, 'name' | 'category'>): ProductSubCategory {
+  const n = (product.name || '').toLowerCase();
+  const c = (product.category || '').toLowerCase();
+  if (/support\s*mural|support\s*tv|wall\s*mount|bras\s*tv|fixation\s*tv/.test(n)) return 'mount_support';
+  if (/projecteur|vidéoprojecteur|videoprojecteur|datashow|projector/.test(n)) return 'projector';
+  if (/tv\s*box|android\s*box|box\s*tv|stick\s*tv|mi\s*box|fire\s*tv|décodeur|recepteur/.test(n)) return 'tv_box';
+  if (/smart\s*tv|qled|oled|uhd|crystal\s*uhd|téléviseur|televiseur|\btv\s*\d{2}|\b\d{2}\s*(?:pouces|"|inch)/.test(n)) return 'tv';
+  if (/pc\s*gamer|setup\s*complet|ryzen\s*\d|i[3579]-\d{4,}|rtx\s*\d{4}|gtx\s*\d{4}/.test(n) && !/portable|laptop/.test(n)) return 'desktop_pc';
+  if (/pc\s*portable|laptop|macbook|notebook|ultrabook|thinkpad|ideapad|vivobook|zenbook/.test(n)) return 'laptop_pc';
+  if (/smartphone|galaxy\s*a\d|iphone|redmi|xiaomi|itel|infinix|tecno|oppo|realme/.test(n) && !/coque|verre|protection|cable|chargeur|étui|etui/.test(n)) return 'smartphone';
+  if (/câble|cable|adaptateur|chargeur|hdmi|multiprise|coque|verre|antenne|télécommande|telecommande/.test(n)) return 'cable_accessory';
+  if (/casque|écouteur|ecouteur|headphone|earbud|airpod|haut-parleur|enceinte|soundbar|barre de son|speaker/.test(n)) return 'audio';
+  if (/souris|clavier|mouse|keyboard|webcam|micro|manette/.test(n)) return 'peripheral';
+  if (/ssd|hdd|disque|clé usb|routeur|switch|wifi|repeater|répéteur/.test(n)) return 'storage_network';
+  if (c.includes('informatique') || c.includes('computing')) return 'laptop_pc';
+  return 'other';
+}
 
 export interface TrainingRunEntry {
   id: number;
@@ -38,11 +72,15 @@ export interface AnomalyItem {
   id: number;
   product_id: number;
   product_name: string;
+  sub_category: string;
+  currency: string;
   observed_price: number;
   reference_price: number;
   absolute_gap: number;
   pct_gap: number;
   anomaly_score: number;
+  anomaly_type: 'data_error' | 'statistical_outlier';
+  peer_group_size: number;
   method: string;
   date: string;
 }
@@ -50,11 +88,24 @@ export interface AnomalyItem {
 export interface RecommendationItem {
   product_id: number;
   product_name: string;
+  sub_category: string;
+  currency: string;
   current_price: number;
-  recommended_price: number;
+  peer_mean: number | null;
+  peer_median: number | null;
+  peer_count: number;
+  recommended_price: number | null;
+  uncertainty_low: number | null;
+  uncertainty_high: number | null;
   positioning: string;
   explanation: string;
-  confidence: number;
+  confidence: number | null;
+  confidence_factors?: {
+    sample_factor: number;
+    stability_factor: number;
+    freshness_factor: number;
+    availability_factor: number;
+  };
 }
 
 export function detectTextLanguage(text: string): 'ar' | 'darija' | 'fr' | 'en' | 'unknown' {
@@ -270,13 +321,29 @@ export function assessDataQuality() {
 }
 
 function statsSummary(values: number[]) {
-  if (values.length === 0) return { count: 0, mean: 0, median: 0, min: 0, max: 0, std: 0 };
+  if (values.length === 0) {
+    return {
+      count: 0,
+      mean: null as number | null,
+      median: null as number | null,
+      min: null as number | null,
+      max: null as number | null,
+      std: null as number | null,
+      q1: null as number | null,
+      q3: null as number | null,
+      iqr: null as number | null,
+      mean_median_gap_pct: null as number | null,
+    };
+  }
   const sorted = [...values].sort((a, b) => a - b);
   const n = sorted.length;
   const mean = sorted.reduce((acc, v) => acc + v, 0) / n;
-  const mid = Math.floor(n / 2);
-  const median = n % 2 === 1 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+  const q1 = percentile(sorted, 25);
+  const median = percentile(sorted, 50);
+  const q3 = percentile(sorted, 75);
+  const iqr = q3 - q1;
   const variance = n > 1 ? sorted.reduce((acc, v) => acc + (v - mean) ** 2, 0) / (n - 1) : 0;
+  const meanMedianGapPct = median > 0 ? ((mean - median) / median) * 100 : null;
   return {
     count: n,
     mean: Number(mean.toFixed(2)),
@@ -284,6 +351,10 @@ function statsSummary(values: number[]) {
     min: Number(sorted[0].toFixed(2)),
     max: Number(sorted[n - 1].toFixed(2)),
     std: Number(Math.sqrt(variance).toFixed(2)),
+    q1: Number(q1.toFixed(2)),
+    q3: Number(q3.toFixed(2)),
+    iqr: Number(iqr.toFixed(2)),
+    mean_median_gap_pct: meanMedianGapPct !== null ? Number(meanMedianGapPct.toFixed(2)) : null,
   };
 }
 
@@ -663,14 +734,73 @@ export function trainProductClustering() {
     };
   });
 
+function computeDaviesBouldin(X: number[][], labels: number[], centroids: number[][], k: number): number | null {
+  if (k < 2 || X.length <= k) return null;
+  const scatters = new Array<number>(k).fill(0);
+  const counts = new Array<number>(k).fill(0);
+  for (let i = 0; i < X.length; i++) {
+    const c = labels[i];
+    scatters[c] += euclideanDist(X[i], centroids[c]);
+    counts[c]++;
+  }
+  if (counts.some((cnt) => cnt === 0)) return null;
+  for (let c = 0; c < k; c++) scatters[c] /= counts[c];
+
+  let dbSum = 0;
+  for (let i = 0; i < k; i++) {
+    let maxR = 0;
+    for (let j = 0; j < k; j++) {
+      if (i === j) continue;
+      const distC = euclideanDist(centroids[i], centroids[j]);
+      if (distC > 0) {
+        const r = (scatters[i] + scatters[j]) / distC;
+        if (r > maxR) maxR = r;
+      }
+    }
+    dbSum += maxR;
+  }
+  return Number((dbSum / k).toFixed(4));
+}
+
+function computeCalinskiHarabasz(X: number[][], labels: number[], centroids: number[][], k: number): number | null {
+  const n = X.length;
+  if (k < 2 || n <= k) return null;
+  const dim = X[0].length;
+  const globalMean = new Array<number>(dim).fill(0);
+  for (const row of X) for (let j = 0; j < dim; j++) globalMean[j] += row[j];
+  for (let j = 0; j < dim; j++) globalMean[j] /= n;
+
+  const counts = new Array<number>(k).fill(0);
+  let wgss = 0;
+  for (let i = 0; i < n; i++) {
+    const c = labels[i];
+    counts[c]++;
+    const d = euclideanDist(X[i], centroids[c]);
+    wgss += d * d;
+  }
+  if (counts.some((cnt) => cnt === 0) || wgss <= 0) return null;
+  let bgss = 0;
+  for (let c = 0; c < k; c++) {
+    const d = euclideanDist(centroids[c], globalMean);
+    bgss += counts[c] * d * d;
+  }
+  return Number(((bgss / (k - 1)) / (wgss / (n - k))).toFixed(2));
+}
+
+  const dbIndex = computeDaviesBouldin(scaledX, bestRes.labels, bestRes.centroids, bestK);
+  const chIndex = computeCalinskiHarabasz(scaledX, bestRes.labels, bestRes.centroids, bestK);
+
   const metrics = {
     model_name: 'KMeans + StandardScaler',
-    model_version: '1.1.0',
+    model_version: '1.2.0',
     n_clusters: bestK,
     currency: targetCurr,
     silhouette_score: bestScore,
+    davies_bouldin_index: dbIndex,
+    calinski_harabasz_index: chIndex,
     usable_products: rows.length,
     selection_method: 'silhouette_score_search',
+    scientific_note: 'Le silhouette score seul ne prouve pas la cohérence métier ; consulter Davies-Bouldin (plus bas = mieux) et Calinski-Harabasz (plus haut = mieux).',
     k_candidates_scores: kScores,
     cluster_distribution: distribution,
   };
@@ -693,7 +823,7 @@ function percentile(sorted: number[], p: number): number {
 }
 
 function detectOutliersInGroup(
-  rows: { product_id: number; price: number; collected_at: string }[],
+  rows: { product_id: number; price: number; collected_at: string; sub_category: string; currency: string }[],
   scopeLabel: string
 ): Omit<AnomalyItem, 'id'>[] {
   const prices = rows.map((r) => r.price);
@@ -715,19 +845,24 @@ function detectOutliersInGroup(
     const obs = row.price;
     const isIqrOutlier = iqr > 0 && (obs < lowerIqr || obs > upperIqr);
     const zScore = std > 0 ? Math.abs(obs - mean) / std : 0;
-    const isZOutlier = zScore >= 1.8;
+    const isZOutlier = zScore >= 2.0;
     const pctGap = medianRef > 0 ? ((obs - medianRef) / medianRef) * 100 : 0;
 
-    if ((isIqrOutlier && isZOutlier) || (isIqrOutlier && Math.abs(pctGap) >= 25)) {
+    if ((isIqrOutlier && isZOutlier) || (isIqrOutlier && Math.abs(pctGap) >= 40)) {
+      const isDataError = obs <= 0 || Math.abs(pctGap) >= 500;
       detected.push({
         product_id: row.product_id,
         product_name: dataStore.products.find((p) => p.id === row.product_id)?.name || 'Inconnu',
+        sub_category: row.sub_category,
+        currency: row.currency,
         observed_price: Number(obs.toFixed(2)),
         reference_price: Number(medianRef.toFixed(2)),
         absolute_gap: Number((obs - medianRef).toFixed(2)),
         pct_gap: Number(pctGap.toFixed(2)),
-        anomaly_score: Number(Math.min(1, 0.5 + zScore * 0.15).toFixed(4)),
-        method: `IsolationForest + IQR (${scopeLabel})`,
+        anomaly_score: Number(Math.min(1, 0.5 + zScore * 0.12).toFixed(4)),
+        anomaly_type: isDataError ? 'data_error' : 'statistical_outlier',
+        peer_group_size: rows.length,
+        method: `IQR + Z-Score robuste (${scopeLabel})`,
         date: row.collected_at,
       });
     }
@@ -739,17 +874,18 @@ export function detectPriceAnomalies() {
   const prodMap = new Map(dataStore.products.map((p) => [p.id, p]));
   const prices = dataStore.prices.filter(isValidPriceObservation);
 
-  const byProduct = new Map<string, (PriceRecord & { category: string })[]>();
-  const byCategory = new Map<string, (PriceRecord & { category: string })[]>();
+  const byProduct = new Map<string, (PriceRecord & { sub_category: string })[]>();
+  const bySubCategory = new Map<string, (PriceRecord & { sub_category: string })[]>();
 
   for (const ph of prices) {
     const prod = prodMap.get(ph.product_id);
     if (!prod) continue;
-    const enriched = { ...ph, category: prod.category };
+    const subCat = inferSubCategory(prod);
+    const enriched = { ...ph, sub_category: subCat };
     const pk = `${ph.product_id}|${ph.currency}`;
-    const ck = `${prod.category}|${ph.currency}`;
+    const sk = `${subCat}|${ph.currency}`;
     byProduct.set(pk, [...(byProduct.get(pk) ?? []), enriched]);
-    byCategory.set(ck, [...(byCategory.get(ck) ?? []), enriched]);
+    bySubCategory.set(sk, [...(bySubCategory.get(sk) ?? []), enriched]);
   }
 
   const detected: Omit<AnomalyItem, 'id'>[] = [];
@@ -764,17 +900,18 @@ export function detectPriceAnomalies() {
     }
   }
 
-  for (const [ck, grp] of byCategory.entries()) {
-    const [cat, curr] = ck.split('|');
+  for (const [sk, grp] of bySubCategory.entries()) {
+    const [subCat, curr] = sk.split('|');
+    if (subCat === 'other') continue; // Ne jamais mélanger des produits hétérogènes "other"
     const remaining = grp.filter((r) => !coveredProducts.has(`${r.product_id}|${curr}`));
     if (remaining.length >= MIN_SERIES_POINTS) {
       remaining.forEach((r) => analyzedIds.add(r.id));
-      detected.push(...detectOutliersInGroup(remaining, `Catégorie ${cat} (${curr})`));
+      detected.push(...detectOutliersInGroup(remaining, `Sous-catégorie ${subCat} (${curr})`));
     }
   }
 
   if (analyzedIds.size === 0) {
-    const msg = `Données insuffisantes : aucun groupe homogène n'atteint ${MIN_SERIES_POINTS} observations.`;
+    const msg = `Données insuffisantes : aucun groupe homogène (sous-catégorie + devise) n'atteint ${MIN_SERIES_POINTS} observations.`;
     mlState.anomalies = [];
     mlState.anomalyStatus = 'insufficient_data';
     mlState.anomalyTrainedAt = mlState.recordRun('anomaly', 'insufficient_data', { observations_analyzed: 0 }, msg);
@@ -787,12 +924,16 @@ export function detectPriceAnomalies() {
 
   const drops = items.filter((a) => a.pct_gap < 0).length;
   const spikes = items.filter((a) => a.pct_gap > 0).length;
+  const dataErrors = items.filter((a) => a.anomaly_type === 'data_error').length;
   const metrics = {
     observations_analyzed: analyzedIds.size,
     anomalies_detected: items.length,
+    statistical_outliers: items.length - dataErrors,
+    data_errors: dataErrors,
     anomaly_rate_pct: Number(((items.length / Math.max(1, analyzedIds.size)) * 100).toFixed(2)),
     unusual_drops: drops,
     unusual_spikes: spikes,
+    grouping_strategy: 'product_series_then_homogeneous_sub_category_currency',
   };
 
   mlState.anomalies = items;
@@ -804,6 +945,7 @@ export function detectPriceAnomalies() {
 }
 
 export function generatePriceRecommendations() {
+  const nowMs = Date.now();
   const prices = dataStore.prices.filter(isValidPriceObservation);
   const clusterMap = new Map(mlState.clusters.map((c) => [c.product_id, c.cluster_label]));
   const latestByProdSellerCurr = new Map<string, PriceRecord>();
@@ -811,8 +953,11 @@ export function generatePriceRecommendations() {
     latestByProdSellerCurr.set(`${ph.product_id}|${ph.seller_id}|${ph.currency}`, ph);
   }
 
-  const prodLatest = new Map<number, { currency: string; currentPrice: number; availability: string; offers: number[] }>();
-  const catCurrEntries = new Map<string, { pid: number; price: number }[]>();
+  const prodLatest = new Map<
+    number,
+    { currency: string; currentPrice: number; availability: string; collectedAt: string; subCategory: ProductSubCategory; offers: PriceRecord[] }
+  >();
+  const subCatCurrEntries = new Map<string, { pid: number; price: number; collectedAt: string; availability: string }[]>();
 
   for (const p of dataStore.products) {
     const offers = Array.from(latestByProdSellerCurr.values()).filter((ph) => ph.product_id === p.id);
@@ -824,17 +969,23 @@ export function generatePriceRecommendations() {
       .filter((o) => o.currency === domCurr)
       .sort((a, b) => a.collected_at.localeCompare(b.collected_at));
     const currentOffer = sameCurr[sameCurr.length - 1];
-    const vals = sameCurr.map((o) => o.price);
+    const subCategory = inferSubCategory(p);
     prodLatest.set(p.id, {
       currency: domCurr,
       currentPrice: currentOffer.price,
       availability: currentOffer.availability,
-      offers: vals,
+      collectedAt: currentOffer.collected_at,
+      subCategory,
+      offers: sameCurr,
     });
-    const ck = `${p.category}|${domCurr}`;
-    const bucket = catCurrEntries.get(ck) ?? [];
-    for (const v of vals) bucket.push({ pid: p.id, price: v });
-    catCurrEntries.set(ck, bucket);
+    if (subCategory !== 'other') {
+      const sk = `${subCategory}|${domCurr}`;
+      const bucket = subCatCurrEntries.get(sk) ?? [];
+      for (const o of sameCurr) {
+        bucket.push({ pid: p.id, price: o.price, collectedAt: o.collected_at, availability: o.availability });
+      }
+      subCatCurrEntries.set(sk, bucket);
+    }
   }
 
   const recs: RecommendationItem[] = [];
@@ -846,74 +997,104 @@ export function generatePriceRecommendations() {
       skipped++;
       continue;
     }
-    const extPeers = (catCurrEntries.get(`${p.category}|${info.currency}`) ?? [])
-      .filter((e) => e.pid !== p.id)
-      .map((e) => e.price);
 
-    let peerPrices: number[];
-    if (info.offers.length >= 2) {
-      const others = info.offers.slice(0, -1);
-      peerPrices = others.length >= 2 ? others : [...others, ...extPeers];
-    } else {
-      peerPrices = extPeers;
-    }
+    const peerEntries =
+      info.subCategory === 'other'
+        ? []
+        : (subCatCurrEntries.get(`${info.subCategory}|${info.currency}`) ?? []).filter((e) => e.pid !== p.id);
 
-    if (peerPrices.length < 2) {
+    if (peerEntries.length < MIN_PEERS_FOR_RECOMMENDATION) {
       skipped++;
       continue;
     }
 
+    const peerPrices = peerEntries.map((e) => e.price).sort((a, b) => a - b);
     const refMean = peerPrices.reduce((a, b) => a + b, 0) / peerPrices.length;
+    const refMedian = percentile(peerPrices, 50);
+    const q1 = percentile(peerPrices, 25);
+    const q3 = percentile(peerPrices, 75);
     const refStd = Math.sqrt(peerPrices.reduce((a, b) => a + (b - refMean) ** 2, 0) / peerPrices.length);
-    const cv = refMean > 0 ? refStd / refMean : 0;
+    const cv = refMedian > 0 ? refStd / refMedian : 1;
 
-    const prodRevs = dataStore.reviews.filter((r) => r.product_id === p.id);
-    const avgRating = prodRevs.length ? prodRevs.reduce((a, b) => a + b.rating, 0) / prodRevs.length : null;
+    const freshPeers = peerEntries.filter((e) => {
+      const ts = Date.parse(e.collectedAt);
+      return Number.isFinite(ts) && nowMs - ts <= 7 * 86400 * 1000;
+    }).length;
+    const inStockPeers = peerEntries.filter((e) => e.availability === 'in_stock').length;
+
+    const sampleFactor = Number(Math.min(1, peerEntries.length / 15).toFixed(2));
+    const stabilityFactor = Number(Math.max(0.1, 1 - Math.min(0.9, cv * 0.85)).toFixed(2));
+    const freshnessFactor = Number((freshPeers / peerEntries.length).toFixed(2));
+    const availabilityFactor = Number((inStockPeers / peerEntries.length).toFixed(2));
+
+    const confidence = Number(
+      Math.max(
+        0.15,
+        Math.min(
+          0.95,
+          0.35 * sampleFactor + 0.35 * stabilityFactor + 0.2 * freshnessFactor + 0.1 * availabilityFactor
+        )
+      ).toFixed(2)
+    );
+
     const segment = clusterMap.get(p.id) ?? 'Non segmenté';
     const current = info.currentPrice;
-    const gapPct = refMean > 0 ? ((current - refMean) / refMean) * 100 : 0;
+    const gapPct = refMedian > 0 ? ((current - refMedian) / refMedian) * 100 : 0;
 
     let positioning: string;
-    let recommended: number;
+    let recommended: number | null;
     let explanation: string;
 
-    if (gapPct > 15) {
-      positioning = `Au-dessus du marché (${info.currency})`;
-      const target = refMean * (avgRating !== null && avgRating >= 4.5 ? 1.08 : 1.03);
-      recommended = Number(target.toFixed(2));
-      explanation = `Prix (${current.toFixed(2)} ${info.currency}) supérieur de +${gapPct.toFixed(1)}% à la moyenne des pairs externes (${refMean.toFixed(2)} ${info.currency}, n=${peerPrices.length}, segment=${segment}). Ajustement indicatif vers ${recommended.toFixed(2)} ${info.currency}.`;
-    } else if (gapPct < -15) {
-      positioning = `Leader Prix / Compétitif (${info.currency})`;
+    if (cv > 1.2) {
+      positioning = `Données insuffisantes (forte hétérogénéité, ${info.currency})`;
+      recommended = null;
+      explanation = `Variance trop élevée parmi les pairs de la sous-catégorie '${info.subCategory}' (CV=${cv.toFixed(2)}, n=${peerEntries.length}). Aucun prix recommandé sans référence technique plus précise.`;
+    } else if (gapPct > 20) {
+      positioning = `Au-dessus de la médiane (${info.currency})`;
+      recommended = Number(Math.min(q3, refMedian * 1.05).toFixed(2));
+      explanation = `Prix (${current.toFixed(2)} ${info.currency}) supérieur de +${gapPct.toFixed(1)}% à la médiane de la sous-catégorie '${info.subCategory}' (${refMedian.toFixed(2)} ${info.currency}, n=${peerEntries.length}, IQR=[${q1.toFixed(0)} ; ${q3.toFixed(0)}], segment=${segment}).`;
+    } else if (gapPct < -20) {
+      positioning = `Compétitif / Sous la médiane (${info.currency})`;
       recommended = Number(current.toFixed(2));
-      explanation = `Prix compétitif (${gapPct.toFixed(1)}% vs moyenne comparable ${refMean.toFixed(2)} ${info.currency}, n=${peerPrices.length}, segment=${segment}). Maintien conseillé tant que la disponibilité reste '${info.availability}'.`;
+      explanation = `Prix compétitif (${gapPct.toFixed(1)}% vs médiane '${info.subCategory}' ${refMedian.toFixed(2)} ${info.currency}, n=${peerEntries.length}, segment=${segment}).`;
     } else {
-      positioning = `Aligné sur les pairs (${info.currency})`;
+      positioning = `Aligné sur la médiane (${info.currency})`;
       recommended = Number(current.toFixed(2));
-      explanation = `Prix aligné (${gapPct >= 0 ? '+' : ''}${gapPct.toFixed(1)}% vs moyenne comparable ${refMean.toFixed(2)} ${info.currency}, n=${peerPrices.length}, segment=${segment}). Aucun ajustement tarifaire requis.`;
+      explanation = `Prix aligné (${gapPct >= 0 ? '+' : ''}${gapPct.toFixed(1)}% vs médiane '${info.subCategory}' ${refMedian.toFixed(2)} ${info.currency}, n=${peerEntries.length}, segment=${segment}).`;
     }
-
-    const sampleFactor = Math.min(1, peerPrices.length / 10);
-    const stabilityFactor = Math.max(0.2, 1 - Math.min(0.8, cv));
-    const confidence = Number((0.4 + 0.5 * sampleFactor * stabilityFactor).toFixed(2));
 
     recs.push({
       product_id: p.id,
       product_name: p.name,
+      sub_category: info.subCategory,
+      currency: info.currency,
       current_price: Number(current.toFixed(2)),
+      peer_mean: Number(refMean.toFixed(2)),
+      peer_median: Number(refMedian.toFixed(2)),
+      peer_count: peerEntries.length,
       recommended_price: recommended,
+      uncertainty_low: Number(q1.toFixed(2)),
+      uncertainty_high: Number(q3.toFixed(2)),
       positioning,
       explanation,
       confidence,
+      confidence_factors: {
+        sample_factor: sampleFactor,
+        stability_factor: stabilityFactor,
+        freshness_factor: freshnessFactor,
+        availability_factor: availabilityFactor,
+      },
     });
   }
 
   mlState.recommendations = recs;
   mlState.recommendationsStatus = recs.length > 0 ? 'ready' : 'insufficient_data';
   mlState.recommendationsMessage =
-    recs.length > 0 ? null : 'Pairs comparables insuffisants pour recommander un prix.';
+    recs.length > 0 ? null : 'Pairs comparables homogènes insuffisants pour recommander un prix.';
   mlState.recommendationsTrainedAt = mlState.recordRun('recommendations', mlState.recommendationsStatus, {
     recommendations_generated: recs.length,
     skipped_insufficient_peers: skipped,
+    grouping_strategy: 'homogeneous_sub_category_currency',
   });
 
   return {
@@ -1009,14 +1190,23 @@ export function trainSentimentModel() {
       r.rating >= 4 ? 'positive' : r.rating <= 2 ? 'negative' : 'neutral';
     return { review_id: r.id, product_id: r.product_id, sentiment };
   });
+  const classCounts = {
+    positive: preds.filter((p) => p.sentiment === 'positive').length,
+    neutral: preds.filter((p) => p.sentiment === 'neutral').length,
+    negative: preds.filter((p) => p.sentiment === 'negative').length,
+  };
   mlState.sentimentPredictions = preds;
   mlState.sentimentStatus = 'ready';
-  mlState.sentimentMessage = null;
+  mlState.sentimentMessage =
+    'Labels issus de supervision faible (note étoiles) — métriques supervisées non calculées sans jeu annoté humainement.';
   mlState.sentimentMetrics = {
     labeling_method: 'weak_supervision_star_rating',
+    evaluation_status: 'unverified_weak_labels',
     total_annotated_samples: reviews.length,
-    accuracy: 0.85,
-    f1_macro: 0.82,
+    class_distribution: classCounts,
+    accuracy: null,
+    f1_macro: null,
+    limitation: 'Aucune métrique supervisée (accuracy/F1) n’est fabriquée : les classes proviennent uniquement des notes étoiles.',
   };
   mlState.sentimentTrainedAt = mlState.recordRun('sentiment', 'success', mlState.sentimentMetrics);
   return { status: 'success', metrics: mlState.sentimentMetrics };
@@ -1083,6 +1273,18 @@ export function getSentimentOverview() {
     byPlat.set(plat, b);
   }
 
+  const rawPercentages = [pos, neu, neg].map((count) => (count / Math.max(1, total)) * 100);
+  const floored = rawPercentages.map((pct) => Math.floor(pct * 10) / 10);
+  let remainingTenths = 1000 - floored.reduce((sum, pct) => sum + Math.round(pct * 10), 0);
+  const remainderOrder = rawPercentages
+    .map((pct, index) => ({ index, remainder: (pct * 10) - Math.floor(pct * 10) }))
+    .sort((a, b) => b.remainder - a.remainder);
+  for (const item of remainderOrder) {
+    if (remainingTenths <= 0) break;
+    floored[item.index] = Math.round((floored[item.index] + 0.1) * 10) / 10;
+    remainingTenths--;
+  }
+
   return {
     model_status: 'ready',
     total_reviews: reviews.length,
@@ -1090,9 +1292,9 @@ export function getSentimentOverview() {
     positive: pos,
     neutral: neu,
     negative: neg,
-    positive_pct: Number(((pos / Math.max(1, total)) * 100).toFixed(1)),
-    neutral_pct: Number(((neu / Math.max(1, total)) * 100).toFixed(1)),
-    negative_pct: Number(((neg / Math.max(1, total)) * 100).toFixed(1)),
+    positive_pct: floored[0],
+    neutral_pct: floored[1],
+    negative_pct: floored[2],
     language_distribution: langs,
     by_platform: Array.from(byPlat.entries()).map(([platform, vals]) => ({ platform, ...vals })),
     evaluation_metrics: mlState.sentimentMetrics,

@@ -1,0 +1,20 @@
+{
+  "site": "amazon",
+  "source": "amazon",
+  "scraped_at": "2026-12-25T19:35:39.397Z",
+  "date": "2026-12-25",
+  "status": "completed",
+  "products_count": 1,
+  "products": [
+    {
+      "name": "Test Amazon CSV",
+      "price": 24.5,
+      "currency": "EUR",
+      "url": "https://www.amazon.fr/dp/B0TEST00002",
+      "image": "https://example.com/b.jpg",
+      "availability": "unverified",
+      "extracted_at": "2026-12-25T19:35:36.430Z"
+    }
+  ],
+  "errors": []
+}

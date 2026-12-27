@@ -1,0 +1,20 @@
+{
+  "site": "jumia",
+  "source": "jumia",
+  "scraped_at": "2026-12-26T19:01:29.017Z",
+  "date": "2026-12-26",
+  "status": "completed",
+  "products_count": 1,
+  "products": [
+    {
+      "name": "Apple Iphone 17 Pro 256GB Silver",
+      "price": 14300,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/apple-iphone-17-pro-256gb-silver-67917496.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/69/471976/1.jpg?3359",
+      "availability": "in_stock",
+      "extracted_at": "2026-12-26T19:01:27.121Z"
+    }
+  ],
+  "errors": []
+}

@@ -66,18 +66,17 @@ def isolated_client():
     Base.metadata.drop_all(bind=engine)
 
 
-def test_settings_reject_sqlite_and_missing_prod_key():
+def test_settings_reject_sqlite_but_allow_optional_prod_key():
     with pytest.raises(ValueError, match="SQLite is not supported"):
         Settings(app_env="development", database_url="sqlite:///local.db")
 
-    with pytest.raises(ValueError, match="SCRAPER_API_KEY"):
-        Settings(
-            app_env="production",
-            database_url="postgresql://user:pass@ep-test.neon.tech/neondb",
-            cors_origins="https://app.example.com",
-            scraper_api_key="",
-        )
-
+    prod_settings = Settings(
+        app_env="production",
+        database_url="postgresql://user:pass@ep-test.neon.tech/neondb",
+        cors_origins="https://app.example.com",
+        scraper_api_key="",
+    )
+    assert prod_settings.scraper_api_key == ""
 
 def test_auth_503_x_api_key_and_non_ascii_header(isolated_client):
     client, _, test_settings = isolated_client
@@ -138,7 +137,7 @@ def test_auth_503_x_api_key_and_non_ascii_header(isolated_client):
     )
     assert r_non_ascii.status_code == 401
 
-    # Unconfigured SCRAPER_API_KEY -> 503
+    # Unconfigured SCRAPER_API_KEY is allowed for local/test operations.
     no_key_settings = Settings(
         app_env="test",
         database_url="sqlite://",
@@ -146,9 +145,8 @@ def test_auth_503_x_api_key_and_non_ascii_header(isolated_client):
         scheduler_enabled=False,
     )
     app.dependency_overrides[get_settings] = lambda: no_key_settings
-    r_503 = client.post(
+    r_no_key = client.post(
         "/api/v1/products",
-        headers={"Authorization": "Bearer anything"},
         json={
             "name": "No Key",
             "brand": "Test",
@@ -156,7 +154,7 @@ def test_auth_503_x_api_key_and_non_ascii_header(isolated_client):
             "category": "Test",
         },
     )
-    assert r_503.status_code == 503
+    assert r_no_key.status_code == 201
     app.dependency_overrides[get_settings] = lambda: test_settings
 
 

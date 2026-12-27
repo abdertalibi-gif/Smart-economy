@@ -21,6 +21,25 @@ if (!DATABASE_URL || DATABASE_URL.toLowerCase().startsWith('sqlite')) {
 async function bootstrap(): Promise<void> {
   const app = express();
 
+  const allowedOrigins = (process.env.ALLOWED_ORIGINS || process.env.CORS_ORIGINS || 'http://localhost:3000,http://127.0.0.1:3000')
+    .split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean);
+  app.use((req, res, next) => {
+    const origin = req.headers.origin;
+    if (origin && allowedOrigins.includes(origin)) {
+      res.setHeader('Access-Control-Allow-Origin', origin);
+      res.setHeader('Vary', 'Origin');
+    }
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-API-Key');
+    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, PATCH, DELETE, OPTIONS');
+    if (req.method === 'OPTIONS') {
+      res.sendStatus(204);
+      return;
+    }
+    next();
+  });
+
   app.use('/api/v1', apiRouter);
   app.use('/api', (_req, res) => {
     res.status(404).json({ detail: 'Route API introuvable. Utilisez le préfixe /api/v1.' });

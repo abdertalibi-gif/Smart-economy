@@ -1,0 +1,20 @@
+{
+  "site": "jumia",
+  "source": "jumia",
+  "scraped_at": "2026-12-27T11:16:57.324Z",
+  "date": "2026-12-27",
+  "status": "completed",
+  "products_count": 1,
+  "products": [
+    {
+      "name": "chargeur type c compatible 20V 2,25 a 65W avec pc Lenovo Acer ASUS Dell HP LG gram Microsoft",
+      "price": 151,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/generic-chargeur-type-c-compatible-20v-225-a-65w-avec-pc-lenovo-acer-asus-dell-hp-lg-gram-microsoft-64181279.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/97/218146/1.jpg?5791",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T11:16:55.447Z"
+    }
+  ],
+  "errors": []
+}

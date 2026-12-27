@@ -1,0 +1,20 @@
+{
+  "site": "jumia",
+  "source": "jumia",
+  "scraped_at": "2026-12-27T11:15:50.766Z",
+  "date": "2026-12-27",
+  "status": "completed",
+  "products_count": 1,
+  "products": [
+    {
+      "name": "DELL PC Vostro 3268 SFF Core I5 7400 / 3.0 GHz 8go 500go remis a neuf",
+      "price": 7990,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/dell-pc-vostro-3268-sff-core-i5-7400-3.0-ghz-8go-500go-remis-a-neuf-62500031.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/13/000526/1.jpg?4228",
+      "availability": "in_stock",
+      "extracted_at": "2026-12-27T11:15:48.897Z"
+    }
+  ],
+  "errors": []
+}

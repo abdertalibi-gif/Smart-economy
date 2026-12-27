@@ -192,7 +192,7 @@ function readCsvFile(relPath: string): Record<string, string>[] {
   return parseCsv(raw);
 }
 
-const ALLOWED_STORE_IDS = new Set(['jumia', 'amazon']);
+const ALLOWED_STORE_IDS = new Set(['jumia', 'amazon', 'ultrapc']);
 
 function isAllowedStore(platformOrSource?: string | null): boolean {
   const norm = (platformOrSource || '').trim().toLowerCase();
@@ -201,6 +201,7 @@ function isAllowedStore(platformOrSource?: string | null): boolean {
 
 const DEFAULT_WEBSITE_BY_PLATFORM: Record<string, string> = {
   Jumia: 'https://www.jumia.ma',
+  UltraPC: 'https://www.ultrapc.ma',
   Amazon: 'https://www.amazon.fr',
 };
 

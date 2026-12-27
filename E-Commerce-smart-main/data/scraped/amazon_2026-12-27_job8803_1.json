@@ -1,0 +1,12 @@
+{
+  "site": "amazon",
+  "source": "amazon",
+  "scraped_at": "2026-12-27T11:23:44.287Z",
+  "date": "2026-12-27",
+  "status": "partial_success",
+  "products_count": 0,
+  "products": [],
+  "errors": [
+    "DATABASE_URL non configurée : écritures appliquées en mémoire runtime locale uniquement (non persistées dans Neon PostgreSQL)."
+  ]
+}

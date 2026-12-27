@@ -16,6 +16,7 @@ import type {
 } from './types';
 import { PAGE_META } from './lib/i18n';
 import { normalizeBackendApiUrl } from './services/apiClient';
+import { intelligenceService } from './services/intelligenceService';
 import { setLivePollIntervalSeconds } from './services/liveSync';
 import { usePersistedState } from './hooks/useAsyncData';
 import { Sidebar } from './components/layout/Sidebar';
@@ -70,6 +71,25 @@ export default function App() {
   }, [theme]);
 
   const normalizedBackendUrl = normalizeBackendApiUrl(preferences.backendApiUrl);
+
+  useEffect(() => {
+    let active = true;
+    intelligenceService.getPersistedSettings(normalizedBackendUrl)
+      .then((result) => {
+        if (!active || !result.payload) return;
+        const payload = result.payload;
+        if (payload.theme === 'dark' || payload.theme === 'light') setTheme(payload.theme);
+        if (payload.lang === 'fr' || payload.lang === 'en') setLang(payload.lang);
+        if (payload.currency === 'MAD' || payload.currency === 'EUR' || payload.currency === 'USD') setCurrency(payload.currency);
+        if (payload.preferences && typeof payload.preferences === 'object') {
+          setPreferences(payload.preferences as AppPreferences);
+        }
+      })
+      .catch(() => {
+        // LocalStorage remains a usable fallback when Neon is unavailable.
+      });
+    return () => { active = false; };
+  }, []); // Initial database hydration only.
 
   useEffect(() => {
     if (preferences.backendApiUrl !== normalizedBackendUrl) {

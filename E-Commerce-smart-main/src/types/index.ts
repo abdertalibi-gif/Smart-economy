@@ -84,13 +84,17 @@ export interface PriceComparisonEntry {
   specsSummary: string;
   currency?: string;
   comparable?: boolean;
+  matchStatus?: 'exact_ref' | 'unmatched' | 'no_offer';
+  matchConfidence?: number | null;
+  comparableOffersCount?: number;
+  freshnessStatus?: 'fresh' | 'recent' | 'stale' | 'unknown';
   coherenceWarnings?: string[];
   offers: PlatformOffer[];
   minPrice: number | null;
   maxPrice: number | null;
   spreadAmount: number | null;
   spreadPct: number | null;
-  cheapestPlatform: PlatformName;
+  cheapestPlatform: PlatformName | null;
   lastCollectedAt: string | null;
 }
 
