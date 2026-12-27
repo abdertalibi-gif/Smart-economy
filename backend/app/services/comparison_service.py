@@ -21,8 +21,6 @@ from app.schemas import (
     MarketTrendsOut,
     OverviewStatisticsOut,
 )
-
-
 def _is_valid_observation(pr: PriceHistory, now_utc: Optional[datetime] = None) -> bool:
     if pr.price is None or float(pr.price) <= 0:
         return False

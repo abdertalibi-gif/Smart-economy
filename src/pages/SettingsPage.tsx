@@ -43,17 +43,29 @@ export function SettingsPage({
     setApiUrlDraft(normalizeBackendApiUrl(preferences.backendApiUrl));
   }, [preferences.backendApiUrl]);
 
-  const handleSave = (e: React.FormEvent) => {
+  const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
     const normalized = normalizeBackendApiUrl(apiUrlDraft);
-    setApiUrlDraft(normalized);
-    onPreferencesChange({
+    const nextPreferences: AppPreferences = {
       ...preferences,
       backendApiUrl: normalized,
       scrapingIntervalHours: Math.max(1, Number(intervalDraft) || 12),
       refreshIntervalSec: Math.max(10, Math.min(300, Number(refreshSecDraft) || 30)),
-    });
-    setSavedNotice(true);
+    };
+    setApiUrlDraft(normalized);
+    onPreferencesChange(nextPreferences);
+    try {
+      await intelligenceService.savePersistedSettings(
+        { theme, lang, currency, preferences: nextPreferences },
+        normalized
+      );
+      setSavedNotice(true);
+    } catch (err) {
+      setHealthStatus({
+        ok: false,
+        message: err instanceof Error ? `Sauvegarde Neon impossible: ${err.message}` : 'Sauvegarde Neon impossible.',
+      });
+    }
     setTimeout(() => setSavedNotice(false), 2500);
   };
 

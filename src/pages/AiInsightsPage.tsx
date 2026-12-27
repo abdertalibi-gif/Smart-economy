@@ -29,7 +29,7 @@ function renderStateMeta(state: MlModelState | 'training', lang: Language) {
   switch (state) {
     case 'ready':
       return {
-        label: lang === 'fr' ? 'Modèle prêt' : 'Model ready',
+        label: lang === 'fr' ? 'Résultat disponible' : 'Result available',
         color: 'text-[#10B981]',
         Icon: CheckCircle2,
       };
@@ -149,8 +149,8 @@ export function AiInsightsPage({
     if (authRequired && !apiKey.trim()) {
       setTrainError(
         lang === 'fr'
-          ? 'Veuillez saisir la clé SCRAPER_API_KEY pour déclencher POST /api/v1/ml/train.'
-          : 'Please enter SCRAPER_API_KEY to trigger POST /api/v1/ml/train.'
+          ? 'Veuillez saisir la clé SCRAPER_API_KEY pour déclencher l’entraînement.'
+          : 'Please enter SCRAPER_API_KEY to trigger model training.'
       );
       return;
     }
@@ -215,8 +215,8 @@ export function AiInsightsPage({
               </CardTitle>
               <CardDescription className="mt-1">
                 {lang === 'fr'
-                  ? 'Entraînement exclusivement sur les données réelles vérifiées en base SQL (/api/v1/ml/train). Aucune donnée synthétique.'
-                  : 'Model training exclusively on verified real SQL records (/api/v1/ml/train). Zero synthetic data.'}
+                  ? 'Entraînement exclusivement sur les données réelles vérifiées en base SQL. Aucune donnée synthétique.'
+                  : 'Model training exclusively on verified real SQL records. Zero synthetic data.'}
               </CardDescription>
             </div>
             <span className="text-xs font-mono text-[var(--text-muted)]">
@@ -401,7 +401,7 @@ export function AiInsightsPage({
             </CardTitle>
             <CardDescription>
               {anomalies.model_status === 'ready'
-                ? `${anomalies.total_anomalies} anomalie(s) confirmée(s) sur ${anomalies.metrics?.observations_analyzed ?? 0} observations comparables`
+                ? `${anomalies.total_anomalies} anomalie(s) détectée(s) sur ${anomalies.metrics?.observations_analyzed ?? 0} observations comparables`
                 : anomalies.message ??
                   (lang === 'fr'
                     ? 'Aucune analyse d’anomalie exécutée.'
@@ -598,12 +598,15 @@ export function AiInsightsPage({
                         {rec.product_name}
                       </span>
                       <span className="font-mono text-[#06B6D4] shrink-0">
-                        {rec.positioning} · conf. {Math.round((rec.confidence ?? 0) * 100)}%
+                        {rec.positioning} · conf.{' '}
+                        {rec.confidence != null ? `${Math.round(rec.confidence * 100)}%` : 'N/D'}
                       </span>
                     </div>
                     <div className="font-mono text-[var(--text-secondary)]">
-                      Observé : {rec.current_price} → Recommandé :{' '}
-                      <strong className="text-[#10B981]">{rec.recommended_price}</strong>
+                      Observé : {rec.current_price != null ? rec.current_price : 'N/D'} → Recommandé :{' '}
+                      <strong className="text-[#10B981]">
+                        {rec.recommended_price != null ? rec.recommended_price : 'Données insuffisantes'}
+                      </strong>
                     </div>
                     <p className="text-[var(--text-muted)] leading-relaxed">{rec.explanation}</p>
                   </div>
@@ -618,7 +621,7 @@ export function AiInsightsPage({
       <Card>
         <CardHeader>
           <CardTitle>
-            {lang === 'fr' ? 'Synthèse EDA par Devise (/api/v1/ml/overview)' : 'Currency-Isolated EDA Summary'}
+            {lang === 'fr' ? 'Synthèse EDA par Devise' : 'Currency-Isolated EDA Summary'}
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -639,10 +642,10 @@ export function AiInsightsPage({
                     {curr} ({stats.count} obs.)
                   </div>
                   <div className="font-mono text-[var(--text-secondary)]">
-                    Moy: {stats.mean} · Méd: {stats.median}
+                    Moy: {stats.mean ?? 'N/D'} · Méd: {stats.median ?? 'N/D'}
                   </div>
                   <div className="font-mono text-[var(--text-muted)]">
-                    Min: {stats.min} · Max: {stats.max} · σ: {stats.std}
+                    Min: {stats.min ?? 'N/D'} · Max: {stats.max ?? 'N/D'} · σ: {stats.std ?? 'N/D'}
                   </div>
                 </div>
               ))}

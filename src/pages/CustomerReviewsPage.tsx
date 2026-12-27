@@ -224,8 +224,8 @@ export function CustomerReviewsPage({
           title={lang === 'fr' ? 'Aucune donnée réelle disponible' : 'No real data available'}
           description={
             lang === 'fr'
-              ? 'Source : /api/v1/reviews · Aucun avis client réel collecté pour le moment.'
-              : 'Source: /api/v1/reviews · No real customer reviews collected yet.'
+              ? 'Aucun avis client réel collecté pour le moment.'
+              : 'No real customer reviews collected yet.'
           }
           actionLabel={copy.retry}
           onAction={reload}

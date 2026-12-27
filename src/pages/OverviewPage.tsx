@@ -474,6 +474,7 @@ export function OverviewPage({
               comparisons={comparisons}
               currency={currency}
               sourceCurrency={livePrimaryCurrency}
+              platformSummary={summary.platformSummary}
               lang={lang}
               onOpenSources={() => onNavigate('sources')}
             />

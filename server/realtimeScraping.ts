@@ -9,7 +9,7 @@ import * as cheerio from 'cheerio';
 import { Pool, type PoolClient } from 'pg';
 import { dataStore, normalizeCategory, sanitizePublicUrl, type ScrapingJobRecord } from './dataStore';
 
-export type ScrapingSourceId = 'amazon' | 'jumia';
+export type ScrapingSourceId = 'amazon' | 'jumia' | 'ultrapc';
 
 export type ScrapingEventType =
   | 'job_created'
@@ -116,14 +116,19 @@ export class InvalidSourceError extends Error {
 const VALID_SOURCES = new Set<ScrapingSourceId>([
   'amazon',
   'jumia',
+  'ultrapc',
 ]);
 
-const DEFAULT_URLS: Record<Exclude<ScrapingSourceId, 'amazon'>, string> = {
+const DEFAULT_URLS: Record<ScrapingSourceId, string> = {
+  amazon: 'https://www.amazon.fr/s?k=ordinateur+portable',
   jumia: 'https://www.jumia.ma/electronique/',
+  ultrapc: 'https://www.ultrapc.ma/18-pc-portable',
 };
 
-const ALLOWED_DOMAINS: Record<Exclude<ScrapingSourceId, 'amazon'>, readonly string[]> = {
+const ALLOWED_DOMAINS: Record<ScrapingSourceId, readonly string[]> = {
+  amazon: ['amazon.fr', 'www.amazon.fr', 'amazon.com', 'www.amazon.com'],
   jumia: ['jumia.ma', 'www.jumia.ma'],
+  ultrapc: ['ultrapc.ma', 'www.ultrapc.ma'],
 };
 
 const BOT_USER_AGENT =
@@ -205,7 +210,7 @@ export function toIsoUtcTimestamp(value: unknown, fallback?: string): string {
   return fallback ?? new Date().toISOString();
 }
 
-function getPgPool(): Pool | null {
+export function getPgPool(): Pool | null {
   const rawDbUrl = (process.env.DATABASE_URL || '').trim();
   if (!rawDbUrl || rawDbUrl.startsWith('sqlite')) return null;
   const dbUrl = rawDbUrl.replace(/([&?]channel_binding=[^&]*)/g, '');
@@ -1416,43 +1421,6 @@ async function executeJob(
       data: { max_pages: maxPages, database_backend: pool ? 'postgresql' : 'memory_runtime' },
     });
 
-    if (source === 'amazon') {
-      const policyMsg =
-        "Collecte Amazon suspendue par conformité (ToS & robots.txt) : l'automatisation HTML directe sans identifiants API officiels (PA-API 5.0) est bloquée.";
-      errors.push(policyMsg);
-      emitJobEvent(jobId, {
-        event: 'warning',
-        source,
-        status: 'running',
-        monitorStatus: 'BLOCKED',
-        activity: policyMsg,
-        counters,
-        progress: makeProgress(0, null, false),
-        data: { policy: 'PA-API_REQUIRED' },
-      });
-
-      if (pool) {
-        await syncJobCountersToPg(pool, jobId, counters, {
-          status: 'blocked_policy',
-          finishedAt: new Date().toISOString(),
-          errors: policyMsg,
-          productsCollected: 0,
-        });
-      }
-      entry.record.errors = policyMsg;
-      emitJobEvent(jobId, {
-        event: 'job_completed',
-        source,
-        status: 'blocked_policy',
-        monitorStatus: 'BLOCKED',
-        activity: policyMsg,
-        counters,
-        progress: makeProgress(0, null, false),
-        data: { errors },
-      });
-      return entry.record;
-    }
-
     const domains = ALLOWED_DOMAINS[source];
     const startUrl = targetUrl?.trim() || DEFAULT_URLS[source];
     validateTargetUrl(startUrl, domains);
@@ -1595,7 +1563,11 @@ async function executeJob(
         }
 
         const parsed: { items: ScrapedCandidate[]; rejectedCount: number; nextUrl: string | null } =
-          parseJumiaHtml(html, currentUrl);
+          source === 'amazon'
+            ? parseAmazonLiveHtml(html, currentUrl)
+            : source === 'ultrapc'
+              ? parseUltraPcLiveHtml(html, currentUrl)
+              : parseJumiaHtml(html, currentUrl);
 
         counters.pages_visited += 1;
         counters.rejected_count += parsed.rejectedCount;
@@ -2393,6 +2365,170 @@ function sanitizeAmazonUrl(rawUrl: unknown, fallbackWebsite: string): string {
     // ignore invalid URL
   }
   return fallbackWebsite;
+}
+
+function parseUltraPcLiveHtml(
+  html: string,
+  currentUrl: string
+): { items: ScrapedCandidate[]; rejectedCount: number; nextUrl: string | null } {
+  let baseUrl = 'https://www.ultrapc.ma';
+  try {
+    const parsedUrl = new URL(currentUrl);
+    baseUrl = `${parsedUrl.protocol}//${parsedUrl.host}`;
+  } catch {
+    // keep default
+  }
+
+  const $ = cheerio.load(html);
+  const items: ScrapedCandidate[] = [];
+  const seen = new Set<string>();
+  let rejectedCount = 0;
+
+  $('article.product-miniature, .product-miniature').each((_i, el) => {
+    const card = $(el);
+    const titleEl = card.find('.product-title a, h2 a, h3 a').first();
+    const priceEl = card.find('.product-price-and-shipping .price, span.price, .price').first();
+    const imgEl = card.find('img').first();
+
+    const title = titleEl.text().replace(/\s+/g, ' ').trim();
+    const rawPriceText = (priceEl.attr('content') || priceEl.text() || '').trim();
+    const price = parsePrice(rawPriceText);
+    const rawHref = (titleEl.attr('href') || '').trim();
+
+    if (!title || price === null || !rawHref) {
+      rejectedCount++;
+      return;
+    }
+
+    let sourceUrl: string;
+    try {
+      sourceUrl = new URL(rawHref, baseUrl).toString();
+    } catch {
+      rejectedCount++;
+      return;
+    }
+
+    let rawId = (card.attr('data-id-product') || '').trim();
+    if (!rawId) {
+      const m = sourceUrl.match(/\/(\d+)-/);
+      rawId = m ? m[1] : String(items.length + 1);
+    }
+    const modelRef = `UPC-${rawId}`;
+    const dedupKey = `${modelRef}|ultrapc`;
+    if (seen.has(dedupKey)) return;
+    seen.add(dedupKey);
+
+    const brandEl = card.find(".product-manufacturer a, .manufacturer-name, [itemprop='brand']").first();
+    let brand = brandEl.text().replace(/\s+/g, ' ').trim() || 'Non spécifiée';
+    if (brand === 'Non spécifiée') {
+      for (const known of ['ASUS', 'MSI', 'HP', 'Dell', 'Lenovo', 'Acer', 'Apple', 'Gigabyte', 'UltraPC']) {
+        if (title.toLowerCase().includes(known.toLowerCase())) {
+          brand = known;
+          break;
+        }
+      }
+    }
+
+    const imgRaw =
+      imgEl.attr('data-full-size-image-url') ||
+      imgEl.attr('data-src') ||
+      imgEl.attr('src') ||
+      null;
+    let imageUrl: string | null = null;
+    if (imgRaw) {
+      try {
+        imageUrl = new URL(imgRaw.trim(), baseUrl).toString();
+      } catch {
+        imageUrl = null;
+      }
+    }
+
+    const cardText = card.text().replace(/\s+/g, ' ').toLowerCase();
+    const availability =
+      cardText.includes('rupture') || cardText.includes('épuisé') || cardText.includes('hors stock') || cardText.includes('indisponible')
+        ? 'out_of_stock'
+        : cardText.includes('en stock') || cardText.includes('disponible')
+          ? 'in_stock'
+          : 'unverified';
+
+    items.push({
+      name: title,
+      brand,
+      model_ref: modelRef,
+      category: 'Informatique',
+      price,
+      currency: 'MAD',
+      seller_name: 'UltraPC Maroc',
+      platform: 'UltraPC',
+      website_url: baseUrl,
+      source_url: sourceUrl,
+      availability,
+      description: null,
+      image_url: imageUrl,
+      collected_at: new Date().toISOString(),
+    });
+  });
+
+  const nextHref = (
+    $('a[rel="next"]').first().attr('href') ||
+    $('li.next a[href], a.next[href]').first().attr('href') ||
+    ''
+  ).trim();
+
+  let nextUrl: string | null = null;
+  if (nextHref) {
+    try {
+      const candidate = new URL(nextHref, baseUrl);
+      if (
+        (candidate.protocol === 'http:' || candidate.protocol === 'https:') &&
+        ALLOWED_DOMAINS.ultrapc.includes(candidate.hostname.toLowerCase())
+      ) {
+        nextUrl = candidate.toString();
+      }
+    } catch {
+      nextUrl = null;
+    }
+  }
+
+  return { items, rejectedCount, nextUrl };
+}
+
+function parseAmazonLiveHtml(
+  html: string,
+  currentUrl: string
+): { items: ScrapedCandidate[]; rejectedCount: number; nextUrl: string | null } {
+  let baseUrl = 'https://www.amazon.fr';
+  try {
+    const parsedUrl = new URL(currentUrl);
+    baseUrl = `${parsedUrl.protocol}//${parsedUrl.host}`;
+  } catch {
+    // keep default
+  }
+
+  const { items, rejectedCount } = parseAmazonHtml(html, baseUrl);
+  const $ = cheerio.load(html);
+  const nextHref = (
+    $('a.s-pagination-next:not(.s-pagination-disabled)').first().attr('href') ||
+    $('li.a-last a[href]').first().attr('href') ||
+    ''
+  ).trim();
+
+  let nextUrl: string | null = null;
+  if (nextHref) {
+    try {
+      const candidate = new URL(nextHref, baseUrl);
+      if (
+        (candidate.protocol === 'http:' || candidate.protocol === 'https:') &&
+        ALLOWED_DOMAINS.amazon.includes(candidate.hostname.toLowerCase())
+      ) {
+        nextUrl = candidate.toString();
+      }
+    } catch {
+      nextUrl = null;
+    }
+  }
+
+  return { items, rejectedCount, nextUrl };
 }
 
 export function parseAmazonHtml(

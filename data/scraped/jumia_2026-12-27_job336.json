@@ -1,0 +1,20 @@
+{
+  "site": "jumia",
+  "source": "jumia",
+  "scraped_at": "2026-12-27T12:53:15.469Z",
+  "date": "2026-12-27",
+  "status": "completed",
+  "products_count": 1,
+  "products": [
+    {
+      "name": "Grand tapis de souris de jeu tapis de souris tapis de clavier, tapis de bureau Gamer, bureau",
+      "price": 79,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/generic-grand-tapis-de-souris-de-jeu-tapis-de-souris-tapis-de-clavier-tapis-de-bureau-gamer-bureau-61428927.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/72/982416/1.jpg?5545",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T12:53:13.259Z"
+    }
+  ],
+  "errors": []
+}

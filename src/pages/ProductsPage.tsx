@@ -233,8 +233,8 @@ export function ProductsPage({
           title={lang === 'fr' ? 'Aucune donnée réelle disponible' : 'No real data available'}
           description={
             lang === 'fr'
-              ? 'Source : /api/v1/products · Dernière collecte : aucune. Lancez une collecte autorisée depuis Sources de Données.'
-              : 'Source: /api/v1/products · Last updated: none. Trigger an authorized collection from Data Sources.'
+              ? 'Dernière collecte : aucune. Lancez une collecte autorisée depuis Sources de Données.'
+              : 'Last updated: none. Trigger an authorized collection from Data Sources.'
           }
           actionLabel={copy.retry}
           onAction={reload}

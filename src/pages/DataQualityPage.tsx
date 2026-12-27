@@ -47,7 +47,7 @@ export function DataQualityPage({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="text-xs text-[var(--text-secondary)]">
           {lang === 'fr'
-            ? 'Audit temps réel de complétude, fraîcheur par source, doublons et isolation des devises (/api/v1/ml/data-quality)'
+            ? 'Audit temps réel de complétude, fraîcheur par source, doublons et isolation des devises'
             : 'Real-time audit of completeness, source freshness, duplicates, and currency isolation'}
         </div>
         <Button variant="outline" size="sm" onClick={reload}>

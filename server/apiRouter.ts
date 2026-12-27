@@ -7,6 +7,7 @@ import {
   normalizeCategory,
   pickDominantCurrency,
   resolvePeriodStart,
+  sanitizePublicUrl,
   type PriceRecord,
   type ProductRecord,
 } from './dataStore';
@@ -23,8 +24,11 @@ import {
 } from './mlEngine';
 import {
   buildExcelReportBuffer,
+  buildJobExcelReportBuffer,
+  buildJobPdfReportBuffer,
   buildPdfReportBuffer,
   getReportPreview,
+  type JobExportData,
   type ReportFilterPayload,
 } from './reportBuilder';
 import {
@@ -33,6 +37,7 @@ import {
   getActiveJobForSource,
   getDatabaseHealthStatus,
   getScrapingJobDetail,
+  getPgPool,
   importAmazonLocalJob,
   InvalidSourceError,
   listActiveScrapingJobs,
@@ -50,10 +55,7 @@ export const apiRouter = express.Router();
 apiRouter.use(express.json({ limit: '10mb' }));
 
 function isScraperAuthRequired(): boolean {
-  const configured = (process.env.SCRAPER_API_KEY || '').trim();
-  const envName = (process.env.APP_ENV || process.env.NODE_ENV || 'development').trim().toLowerCase();
-  if (configured) return true;
-  return envName === 'test' || envName === 'production' || Boolean(process.env.VITEST);
+  return Boolean((process.env.SCRAPER_API_KEY || '').trim());
 }
 
 function requireScraperAuth(req: Request, res: Response, next: NextFunction): void {
@@ -64,9 +66,7 @@ function requireScraperAuth(req: Request, res: Response, next: NextFunction): vo
 
   const configured = (process.env.SCRAPER_API_KEY || '').trim();
   if (!configured) {
-    res.status(503).json({
-      detail: 'Configuration serveur manquante : définissez SCRAPER_API_KEY avant de lancer une collecte.',
-    });
+    next();
     return;
   }
 
@@ -117,6 +117,216 @@ apiRouter.get('/live/version', (_req: Request, res: Response) => {
       ml_training_runs: { rows: mlState.trainingRuns.length },
     },
   });
+});
+
+// --- Persisted platform settings & price alerts (Neon PostgreSQL) ---
+
+async function ensurePreferenceTables(): Promise<import('pg').Pool | null> {
+  const pool = getPgPool();
+  if (!pool) return null;
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS app_preferences (
+      scope TEXT PRIMARY KEY,
+      payload JSONB NOT NULL DEFAULT '{}'::jsonb,
+      updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    )
+  `);
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS price_alerts (
+      id SERIAL PRIMARY KEY,
+      product_id INTEGER NOT NULL REFERENCES products(id) ON DELETE CASCADE,
+      threshold_pct NUMERIC(8,2) NOT NULL CHECK (threshold_pct > 0),
+      direction TEXT NOT NULL CHECK (direction IN ('up','down','both')),
+      enabled BOOLEAN NOT NULL DEFAULT TRUE,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    )
+  `);
+  return pool;
+}
+
+apiRouter.get('/settings', async (_req: Request, res: Response) => {
+  try {
+    const pool = await ensurePreferenceTables();
+    if (!pool) {
+      res.json({ scope: 'default', payload: null, persisted: false });
+      return;
+    }
+    const result = await pool.query('SELECT payload, updated_at FROM app_preferences WHERE scope = $1', ['default']);
+    res.json({
+      scope: 'default',
+      payload: result.rows[0]?.payload ?? null,
+      updated_at: result.rows[0]?.updated_at ?? null,
+      persisted: Boolean(result.rows[0]),
+    });
+  } catch (err) {
+    res.status(500).json({ detail: err instanceof Error ? err.message : 'Impossible de charger les préférences.' });
+  }
+});
+
+apiRouter.put('/settings', async (req: Request, res: Response) => {
+  const payload = req.body && typeof req.body === 'object' ? req.body : null;
+  if (!payload) {
+    res.status(400).json({ detail: 'Préférences invalides.' });
+    return;
+  }
+  try {
+    const pool = await ensurePreferenceTables();
+    if (!pool) {
+      res.status(503).json({ detail: 'PostgreSQL/Neon n’est pas configuré.' });
+      return;
+    }
+    await pool.query(`
+      INSERT INTO app_preferences(scope, payload, updated_at)
+      VALUES ('default', $1::jsonb, NOW())
+      ON CONFLICT (scope) DO UPDATE SET payload = EXCLUDED.payload, updated_at = NOW()
+    `, [JSON.stringify(payload)]);
+    res.json({ scope: 'default', payload, persisted: true });
+  } catch (err) {
+    res.status(500).json({ detail: err instanceof Error ? err.message : 'Impossible d’enregistrer les préférences.' });
+  }
+});
+
+apiRouter.get('/price-alerts', async (_req: Request, res: Response) => {
+  try {
+    const pool = await ensurePreferenceTables();
+    if (!pool) {
+      res.json([]);
+      return;
+    }
+    const result = await pool.query(`
+      SELECT a.id, a.product_id, p.name AS product_name, a.threshold_pct, a.direction,
+             a.enabled, a.created_at, a.updated_at
+      FROM price_alerts a
+      JOIN products p ON p.id = a.product_id
+      ORDER BY a.created_at DESC, a.id DESC
+    `);
+    const enriched = [] as Record<string, unknown>[];
+    for (const alert of result.rows) {
+      const history = await pool.query(`
+        SELECT price, collected_at
+        FROM prices
+        WHERE product_id = $1 AND verification_status = 'verified'
+        ORDER BY collected_at DESC, id DESC
+        LIMIT 2
+      `, [Number(alert.product_id)]);
+      const latest = history.rows[0] ? Number(history.rows[0].price) : null;
+      const previous = history.rows[1] ? Number(history.rows[1].price) : null;
+      const variationPct = latest !== null && previous !== null && previous > 0
+        ? Number((((latest - previous) / previous) * 100).toFixed(2))
+        : null;
+      const threshold = Number(alert.threshold_pct);
+      const direction = String(alert.direction);
+      const triggered = Boolean(alert.enabled) && variationPct !== null
+        && (direction === 'both'
+          ? Math.abs(variationPct) >= threshold
+          : direction === 'up'
+            ? variationPct >= threshold
+            : variationPct <= -threshold);
+      enriched.push({ ...alert, latest_price: latest, previous_price: previous, variation_pct: variationPct, triggered });
+    }
+    res.json(enriched);
+  } catch (err) {
+    res.status(500).json({ detail: err instanceof Error ? err.message : 'Impossible de charger les alertes.' });
+  }
+});
+
+apiRouter.post('/price-alerts', async (req: Request, res: Response) => {
+  const productId = Number(req.body?.product_id);
+  const thresholdPct = Number(req.body?.threshold_pct);
+  const direction = String(req.body?.direction || 'both').trim().toLowerCase();
+  if (!Number.isInteger(productId) || productId <= 0) {
+    res.status(400).json({ detail: 'product_id invalide.' });
+    return;
+  }
+  if (!Number.isFinite(thresholdPct) || thresholdPct <= 0 || thresholdPct > 1000) {
+    res.status(400).json({ detail: 'threshold_pct doit être supérieur à 0 et inférieur ou égal à 1000.' });
+    return;
+  }
+  if (!['up', 'down', 'both'].includes(direction)) {
+    res.status(400).json({ detail: 'direction doit être up, down ou both.' });
+    return;
+  }
+  try {
+    const pool = await ensurePreferenceTables();
+    if (!pool) {
+      res.status(503).json({ detail: 'PostgreSQL/Neon n’est pas configuré.' });
+      return;
+    }
+    const result = await pool.query(`
+      INSERT INTO price_alerts(product_id, threshold_pct, direction, enabled)
+      VALUES ($1, $2, $3, TRUE)
+      RETURNING id, product_id, threshold_pct, direction, enabled, created_at, updated_at
+    `, [productId, thresholdPct, direction]);
+    res.status(201).json(result.rows[0]);
+  } catch (err) {
+    res.status(400).json({ detail: err instanceof Error ? err.message : 'Impossible de créer l’alerte.' });
+  }
+});
+
+apiRouter.put('/price-alerts/:alertId', async (req: Request, res: Response) => {
+  const alertId = Number(req.params.alertId);
+  if (!Number.isInteger(alertId) || alertId <= 0) {
+    res.status(400).json({ detail: 'Identifiant d’alerte invalide.' });
+    return;
+  }
+  const thresholdPct = req.body?.threshold_pct === undefined ? undefined : Number(req.body.threshold_pct);
+  const direction = req.body?.direction === undefined ? undefined : String(req.body.direction).trim().toLowerCase();
+  const enabled = req.body?.enabled === undefined ? undefined : Boolean(req.body.enabled);
+  if (thresholdPct !== undefined && (!Number.isFinite(thresholdPct) || thresholdPct <= 0 || thresholdPct > 1000)) {
+    res.status(400).json({ detail: 'threshold_pct invalide.' });
+    return;
+  }
+  if (direction !== undefined && !['up', 'down', 'both'].includes(direction)) {
+    res.status(400).json({ detail: 'direction doit être up, down ou both.' });
+    return;
+  }
+  try {
+    const pool = await ensurePreferenceTables();
+    if (!pool) {
+      res.status(503).json({ detail: 'PostgreSQL/Neon n’est pas configuré.' });
+      return;
+    }
+    const result = await pool.query(`
+      UPDATE price_alerts SET
+        threshold_pct = COALESCE($2, threshold_pct),
+        direction = COALESCE($3, direction),
+        enabled = COALESCE($4, enabled),
+        updated_at = NOW()
+      WHERE id = $1
+      RETURNING id, product_id, threshold_pct, direction, enabled, created_at, updated_at
+    `, [alertId, thresholdPct ?? null, direction ?? null, enabled ?? null]);
+    if (result.rows.length === 0) {
+      res.status(404).json({ detail: 'Alerte introuvable.' });
+      return;
+    }
+    res.json(result.rows[0]);
+  } catch (err) {
+    res.status(500).json({ detail: err instanceof Error ? err.message : 'Impossible de modifier l’alerte.' });
+  }
+});
+
+apiRouter.delete('/price-alerts/:alertId', async (req: Request, res: Response) => {
+  const alertId = Number(req.params.alertId);
+  if (!Number.isInteger(alertId) || alertId <= 0) {
+    res.status(400).json({ detail: 'Identifiant d’alerte invalide.' });
+    return;
+  }
+  try {
+    const pool = await ensurePreferenceTables();
+    if (!pool) {
+      res.status(503).json({ detail: 'PostgreSQL/Neon n’est pas configuré.' });
+      return;
+    }
+    const result = await pool.query('DELETE FROM price_alerts WHERE id = $1 RETURNING id', [alertId]);
+    if (result.rows.length === 0) {
+      res.status(404).json({ detail: 'Alerte introuvable.' });
+      return;
+    }
+    res.status(204).send();
+  } catch (err) {
+    res.status(500).json({ detail: err instanceof Error ? err.message : 'Impossible de supprimer l’alerte.' });
+  }
 });
 
 // --- Helper: enrich products ---
@@ -265,12 +475,13 @@ apiRouter.get('/products', (req: Request, res: Response) => {
 
   const total = enriched.length;
   const totalPages = Math.max(1, Math.ceil(total / pageSize));
-  const offset = (page - 1) * pageSize;
+  const safePage = Math.min(page, totalPages);
+  const offset = (safePage - 1) * pageSize;
 
   res.json({
     items: enriched.slice(offset, offset + pageSize),
     total,
-    page,
+    page: safePage,
     page_size: pageSize,
     total_pages: totalPages,
   });
@@ -577,11 +788,28 @@ function buildComparisonForProduct(prod: ProductRecord) {
     offers[0].collected_at
   );
 
+  const nowMs = Date.now();
+  const lastMs = Date.parse(lastCollected);
+  const ageHours = Number.isFinite(lastMs) ? Math.max(0, (nowMs - lastMs) / 3600000) : null;
+  const freshnessStatus: 'fresh' | 'recent' | 'stale' | 'unknown' =
+    ageHours === null
+      ? 'unknown'
+      : ageHours <= 24
+        ? 'fresh'
+        : ageHours <= 168
+          ? 'recent'
+          : 'stale';
+
   let spreadAmount: number | null = null;
   let spreadPct: number | null = null;
+  let matchStatus: 'exact_ref' | 'unmatched' = 'exact_ref';
+  let matchConfidence: number | null = 1.0;
+
   if (offers.length < 2) {
     comparable = false;
-    warnings.push('Comparaison multi-vendeurs impossible : une seule offre vérifiée disponible.');
+    matchStatus = 'unmatched';
+    matchConfidence = null;
+    warnings.push('Offre unique vérifiée : aucune correspondance multi-vendeurs confirmée pour cette référence.');
   } else {
     spreadAmount = Number((maxOffer.price - minOffer.price).toFixed(2));
     spreadPct =
@@ -596,13 +824,17 @@ function buildComparisonForProduct(prod: ProductRecord) {
     category: normalizeCategory(prod.category),
     currency: primaryCurr,
     comparable,
+    match_status: matchStatus,
+    match_confidence: matchConfidence,
+    comparable_offers_count: offers.length,
+    freshness_status: freshnessStatus,
     coherence_warnings: warnings,
     offers,
     min_price: minOffer.price,
     max_price: maxOffer.price,
     spread_amount: spreadAmount,
     spread_pct: spreadPct,
-    cheapest_platform: minOffer.platform,
+    cheapest_platform: comparable ? minOffer.platform : null,
     last_collected_at: lastCollected,
   };
 }
@@ -610,6 +842,7 @@ function buildComparisonForProduct(prod: ProductRecord) {
 apiRouter.get('/comparison', (req: Request, res: Response) => {
   const category = typeof req.query.category === 'string' ? req.query.category.trim() : '';
   const search = typeof req.query.search === 'string' ? req.query.search.trim().toLowerCase() : '';
+  const comparableOnly = req.query.comparable_only === 'true' || req.query.comparable_only === '1';
 
   let prods = dataStore.products;
   if (category) prods = prods.filter((p) => p.category === category);
@@ -619,10 +852,16 @@ apiRouter.get('/comparison', (req: Request, res: Response) => {
     );
   }
 
-  const comparisons = prods
+  const allComparisons = prods
     .map(buildComparisonForProduct)
-    .filter((c) => c.comparable && c.offers.length >= 2);
-  res.json(comparisons);
+    .filter((c) => (comparableOnly ? c.comparable && c.offers.length >= 2 : c.offers.length >= 1))
+    .sort((a, b) => {
+      if (a.comparable !== b.comparable) return a.comparable ? -1 : 1;
+      if (b.offers.length !== a.offers.length) return b.offers.length - a.offers.length;
+      return (b.last_collected_at ?? '').localeCompare(a.last_collected_at ?? '');
+    });
+
+  res.json(allComparisons);
 });
 
 apiRouter.get('/comparison/:modelRef', (req: Request, res: Response) => {
@@ -723,12 +962,112 @@ apiRouter.get('/competitors', (req: Request, res: Response) => {
   res.json(competitors);
 });
 
+apiRouter.post('/competitors', requireScraperAuth, async (req: Request, res: Response) => {
+  const name = String(req.body?.name || '').trim();
+  const platform = String(req.body?.platform || '').trim();
+  const websiteUrl = String(req.body?.website_url || '').trim();
+  if (name.length < 2 || platform.length < 2) {
+    res.status(400).json({ detail: 'Nom et plateforme sont requis.' });
+    return;
+  }
+  const safeUrl = sanitizePublicUrl(websiteUrl);
+  if (!safeUrl) {
+    res.status(400).json({ detail: 'website_url doit être une URL HTTP(S) valide.' });
+    return;
+  }
+  const pool = getPgPool();
+  if (!pool) {
+    res.status(503).json({ detail: 'PostgreSQL/Neon n’est pas configuré.' });
+    return;
+  }
+  try {
+    const result = await pool.query(`
+      INSERT INTO sellers(name, platform, website_url)
+      VALUES ($1, $2, $3)
+      ON CONFLICT (name, platform) DO UPDATE SET website_url = EXCLUDED.website_url
+      RETURNING id, name, platform, website_url
+    `, [name, platform, safeUrl]);
+    const row = result.rows[0] as { id: number; name: string; platform: string; website_url: string };
+    const existing = dataStore.sellers.find((seller) => seller.id === row.id);
+    if (existing) {
+      existing.name = row.name;
+      existing.platform = row.platform;
+      existing.website_url = row.website_url;
+    } else {
+      dataStore.sellers.push(row);
+    }
+    res.status(201).json(row);
+  } catch (err) {
+    res.status(500).json({ detail: err instanceof Error ? err.message : 'Impossible d’enregistrer le concurrent.' });
+  }
+});
+
+apiRouter.put('/competitors/:sellerId', requireScraperAuth, async (req: Request, res: Response) => {
+  const sellerId = Number(req.params.sellerId);
+  if (!Number.isInteger(sellerId) || sellerId <= 0) {
+    res.status(400).json({ detail: 'Identifiant concurrent invalide.' });
+    return;
+  }
+  const name = req.body?.name === undefined ? undefined : String(req.body.name).trim();
+  const platform = req.body?.platform === undefined ? undefined : String(req.body.platform).trim();
+  const websiteUrl = req.body?.website_url === undefined ? undefined : sanitizePublicUrl(String(req.body.website_url).trim());
+  if (name !== undefined && name.length < 2) {
+    res.status(400).json({ detail: 'Nom invalide.' });
+    return;
+  }
+  if (platform !== undefined && platform.length < 2) {
+    res.status(400).json({ detail: 'Plateforme invalide.' });
+    return;
+  }
+  if (req.body?.website_url !== undefined && !websiteUrl) {
+    res.status(400).json({ detail: 'website_url doit être une URL HTTP(S) valide.' });
+    return;
+  }
+  const pool = getPgPool();
+  if (!pool) {
+    res.status(503).json({ detail: 'PostgreSQL/Neon n’est pas configuré.' });
+    return;
+  }
+  try {
+    const result = await pool.query(`
+      UPDATE sellers SET
+        name = COALESCE($2, name),
+        platform = COALESCE($3, platform),
+        website_url = COALESCE($4, website_url)
+      WHERE id = $1
+      RETURNING id, name, platform, website_url
+    `, [sellerId, name ?? null, platform ?? null, websiteUrl ?? null]);
+    if (result.rows.length === 0) {
+      res.status(404).json({ detail: 'Concurrent introuvable.' });
+      return;
+    }
+    const row = result.rows[0] as { id: number; name: string; platform: string; website_url: string };
+    const existing = dataStore.sellers.find((seller) => seller.id === row.id);
+    if (existing) {
+      existing.name = row.name;
+      existing.platform = row.platform;
+      existing.website_url = row.website_url;
+    }
+    res.json(row);
+  } catch (err) {
+    res.status(500).json({ detail: err instanceof Error ? err.message : 'Impossible de modifier le concurrent.' });
+  }
+});
+
 // --- Reviews ---
 
 apiRouter.get('/reviews', (req: Request, res: Response) => {
   const search = typeof req.query.search === 'string' ? req.query.search.trim().toLowerCase() : '';
   const rating = req.query.rating ? Number(req.query.rating) : undefined;
   const productId = req.query.product_id ? Number(req.query.product_id) : undefined;
+  if (rating !== undefined && (!Number.isInteger(rating) || rating < 1 || rating > 5)) {
+    res.status(400).json({ detail: 'La note doit être un entier compris entre 1 et 5.' });
+    return;
+  }
+  if (productId !== undefined && (!Number.isInteger(productId) || productId <= 0)) {
+    res.status(400).json({ detail: 'product_id doit être un entier positif.' });
+    return;
+  }
   const platform = typeof req.query.platform === 'string' ? req.query.platform.trim() : '';
   const page = Math.max(1, Number(req.query.page) || 1);
   const pageSize = Math.min(100, Math.max(1, Number(req.query.page_size) || 10));
@@ -754,12 +1093,13 @@ apiRouter.get('/reviews', (req: Request, res: Response) => {
 
   const total = revs.length;
   const totalPages = Math.max(1, Math.ceil(total / pageSize));
-  const offset = (page - 1) * pageSize;
+  const safePage = Math.min(page, totalPages);
+  const offset = (safePage - 1) * pageSize;
 
   res.json({
     items: revs.slice(offset, offset + pageSize),
     total,
-    page,
+    page: safePage,
     page_size: pageSize,
     total_pages: totalPages,
   });
@@ -987,12 +1327,24 @@ const SOURCES_META = [
     name: 'Amazon (FR / EU Catalogue)',
     platform: 'Amazon',
     base_url: 'https://www.amazon.fr',
-    automation_policy: 'API officielle PA-API 5.0 signée requise · Aucun scraping HTML non autorisé',
-    scraper_mode: 'AmazonScraper (PA-API officielle requise)',
-    is_executable: false,
-    enabled: false,
+    automation_policy: 'robots.txt vérifié avant requête · Arrêt immédiat sur HTTP 403/429/503 ou CAPTCHA · Aucun contournement anti-bot',
+    scraper_mode: 'AmazonScraper (LIVE HTTP + robots.txt)',
+    is_executable: true,
+    enabled: true,
     interval_seconds: 3600,
-    notes: "BLOCKED par politique ToS tant que le client PA-API 5.0 officiel signé n'est pas configuré.",
+    notes: 'Collecte HTTP LIVE sans clé API ni repli sur fichiers locaux. Les imports manuels HTML/JSON/CSV restent séparés.',
+  },
+  {
+    id: 'ultrapc',
+    name: 'UltraPC Maroc (PC & Informatique)',
+    platform: 'UltraPC',
+    base_url: 'https://www.ultrapc.ma',
+    automation_policy: 'robots.txt vérifié avant requête (PrestaShop) · Arrêt immédiat sur challenge anti-bot',
+    scraper_mode: 'UltraPCScraper (LIVE HTTP + robots.txt)',
+    is_executable: true,
+    enabled: true,
+    interval_seconds: 600,
+    notes: 'Collecte en direct les PC portables, prix en MAD, références UPC et disponibilité depuis ultrapc.ma.',
   },
 ];
 
@@ -1322,18 +1674,28 @@ apiRouter.post('/scraping/jobs/:jobId/cancel', requireScraperAuth, async (req: R
   res.json(result);
 });
 
-apiRouter.post('/scraping/extract-product', requireScraperAuth, async (req: Request, res: Response) => {
-  let rawInput = String(req.body.url || req.body.target_url || req.body.query || '').trim();
-  if (!rawInput) {
-    res.status(400).json({ detail: 'Nom de produit ou URL obligatoire.' });
-    return;
+async function extractSingleProductItem(rawInput: string): Promise<{
+  ok: boolean;
+  httpStatus: number;
+  job_id?: number;
+  status?: string;
+  products_collected?: number;
+  prices_detected?: number;
+  price_changes?: number;
+  errors?: string | null;
+  product?: ReturnType<typeof enrichProduct> | null;
+  message: string;
+  active_job_id?: number | null;
+}> {
+  const trimmed = rawInput.trim();
+  if (!trimmed) {
+    return { ok: false, httpStatus: 400, message: 'Nom de produit ou URL obligatoire.' };
   }
 
-  let targetUrl = rawInput;
-  if (!/^https?:\/\//i.test(rawInput)) {
-    // Search query on Jumia Maroc
+  let targetUrl = trimmed;
+  if (!/^https?:\/\//i.test(trimmed)) {
     try {
-      const searchUrl = `https://www.jumia.ma/catalog/?q=${encodeURIComponent(rawInput)}`;
+      const searchUrl = `https://www.jumia.ma/catalog/?q=${encodeURIComponent(trimmed)}`;
       const resp = await fetch(searchUrl, {
         headers: {
           'User-Agent': 'SmartEcommerceIntelligenceBot/1.0 (+https://github.com/abdertalibi-gif/E-Commerce-smart)',
@@ -1341,51 +1703,57 @@ apiRouter.post('/scraping/extract-product', requireScraperAuth, async (req: Requ
           Accept: 'text/html,application/xhtml+xml,text/plain;q=0.9,*/*;q=0.8',
         },
       });
-      if (resp.ok) {
-        const html = await resp.text();
-        const $ = cheerio.load(html);
-        let foundHref: string | null = null;
-        $('article.prd, .prd').each((_i, el) => {
-          const card = $(el);
-          const a = card.find('a.core').length
-            ? card.find('a.core')
-            : card.find('a[href]').filter((_, item) => !$(item).attr('href')?.includes('login')).first();
-          const href = a.attr('href');
-          if (href && href.includes('.html')) {
-            foundHref = href.startsWith('http') ? href : `https://www.jumia.ma${href}`;
-            return false;
-          }
-        });
-        if (foundHref) {
-          targetUrl = foundHref;
-        } else {
-          res.status(404).json({
-            detail: `Aucun produit Jumia trouvé pour la recherche : '${rawInput}'. Essayez avec une URL directe.`,
-          });
-          return;
-        }
-      } else {
-        res.status(502).json({
-          detail: `Impossible de contacter Jumia pour la recherche de '${rawInput}'.`,
-        });
-        return;
+      if (!resp.ok) {
+        return {
+          ok: false,
+          httpStatus: 502,
+          message: `Impossible de contacter Jumia pour la recherche de '${trimmed}'.`,
+        };
       }
+      const html = await resp.text();
+      const $ = cheerio.load(html);
+      let foundHref: string | null = null;
+      $('article.prd, .prd').each((_i, el) => {
+        const card = $(el);
+        const a = card.find('a.core').length
+          ? card.find('a.core')
+          : card.find('a[href]').filter((_, item) => !$(item).attr('href')?.includes('login')).first();
+        const href = a.attr('href');
+        if (href && href.includes('.html')) {
+          foundHref = href.startsWith('http') ? href : `https://www.jumia.ma${href}`;
+          return false;
+        }
+      });
+      if (!foundHref) {
+        return {
+          ok: false,
+          httpStatus: 404,
+          message: `Aucun produit Jumia trouvé pour la recherche : '${trimmed}'. Essayez avec une URL directe.`,
+        };
+      }
+      targetUrl = foundHref;
     } catch {
-      res.status(500).json({ detail: `Erreur lors de la recherche du produit '${rawInput}'.` });
-      return;
+      return {
+        ok: false,
+        httpStatus: 500,
+        message: `Erreur lors de la recherche du produit '${trimmed}'.`,
+      };
     }
   }
 
   let source: ScrapingSourceId = 'jumia';
   if (/amazon\.(fr|com)/i.test(targetUrl)) {
     source = 'amazon';
+  } else if (/ultrapc\.ma/i.test(targetUrl)) {
+    source = 'ultrapc';
   } else if (/jumia\.ma/i.test(targetUrl)) {
     source = 'jumia';
   } else {
-    res.status(400).json({
-      detail: 'Seuls les liens de produits Jumia (jumia.ma) et Amazon (amazon.fr / amazon.com) sont autorisés.',
-    });
-    return;
+    return {
+      ok: false,
+      httpStatus: 400,
+      message: 'Seuls les liens Jumia (jumia.ma), UltraPC Maroc (ultrapc.ma) et Amazon (amazon.fr / amazon.com) sont autorisés.',
+    };
   }
 
   try {
@@ -1404,7 +1772,9 @@ apiRouter.post('/scraping/extract-product', requireScraperAuth, async (req: Requ
       ) ||
       (job.products_collected > 0 ? dataStore.products.slice().sort((a, b) => b.id - a.id)[0] : null);
 
-    res.json({
+    return {
+      ok: job.products_collected > 0,
+      httpStatus: 200,
       job_id: job.id,
       status: job.status,
       products_collected: job.products_collected,
@@ -1416,18 +1786,118 @@ apiRouter.post('/scraping/extract-product', requireScraperAuth, async (req: Requ
         job.products_collected > 0
           ? `Produit extrait et enregistré avec succès : ${matchingProd?.name || 'Produit'}.`
           : (job.errors || 'Aucun produit extrait depuis cette URL.'),
-    });
+    };
   } catch (err) {
     if (err instanceof DuplicateActiveJobError) {
-      res.status(409).json({ detail: err.message, active_job_id: err.activeJobId ?? null });
-      return;
+      return {
+        ok: false,
+        httpStatus: 409,
+        message: err.message,
+        active_job_id: err.activeJobId ?? null,
+      };
     }
     if (err instanceof InvalidSourceError) {
-      res.status(400).json({ detail: err.message });
-      return;
+      return { ok: false, httpStatus: 400, message: err.message };
     }
-    res.status(500).json({ detail: err instanceof Error ? err.message : 'Erreur lors de l’extraction.' });
+    return {
+      ok: false,
+      httpStatus: 500,
+      message: err instanceof Error ? err.message : 'Erreur lors de l’extraction.',
+    };
   }
+}
+
+apiRouter.post('/scraping/extract-product', requireScraperAuth, async (req: Request, res: Response) => {
+  const rawInput = String(req.body.url || req.body.target_url || req.body.query || '').trim();
+  const result = await extractSingleProductItem(rawInput);
+
+  if (result.httpStatus !== 200) {
+    res.status(result.httpStatus).json({
+      detail: result.message,
+      ...(result.active_job_id !== undefined ? { active_job_id: result.active_job_id } : {}),
+    });
+    return;
+  }
+
+  res.json({
+    job_id: result.job_id,
+    status: result.status,
+    products_collected: result.products_collected,
+    prices_detected: result.prices_detected,
+    price_changes: result.price_changes,
+    errors: result.errors,
+    product: result.product,
+    message: result.message,
+  });
+});
+
+apiRouter.post('/scraping/extract-products', requireScraperAuth, async (req: Request, res: Response) => {
+  const body = (req.body || {}) as {
+    items?: unknown;
+    urls?: unknown;
+    text?: unknown;
+  };
+
+  let rawList: string[] = [];
+  if (Array.isArray(body.items)) {
+    rawList = body.items.map((v) => String(v ?? '').trim());
+  } else if (Array.isArray(body.urls)) {
+    rawList = body.urls.map((v) => String(v ?? '').trim());
+  } else if (typeof body.text === 'string') {
+    rawList = body.text
+      .split(/\r?\n|,/)
+      .map((s) => s.trim());
+  }
+
+  const items = Array.from(new Set(rawList.filter(Boolean))).slice(0, 20);
+  if (items.length === 0) {
+    res.status(400).json({ detail: 'Veuillez fournir au moins une URL ou un nom de produit.' });
+    return;
+  }
+
+  const results: Array<{
+    input: string;
+    ok: boolean;
+    job_id: number | null;
+    status: string;
+    products_collected: number;
+    product: ReturnType<typeof enrichProduct> | null;
+    message: string;
+    error: string | null;
+  }> = [];
+
+  let succeeded = 0;
+  let failed = 0;
+  let totalCollected = 0;
+
+  for (const input of items) {
+    const r = await extractSingleProductItem(input);
+    const collected = r.products_collected ?? 0;
+    totalCollected += collected;
+    if (r.ok && r.product) {
+      succeeded++;
+    } else {
+      failed++;
+    }
+    results.push({
+      input,
+      ok: Boolean(r.ok && r.product),
+      job_id: r.job_id ?? null,
+      status: r.status ?? (r.ok ? 'completed' : 'failed'),
+      products_collected: collected,
+      product: r.product ?? null,
+      message: r.message,
+      error: r.ok ? null : (r.errors ?? r.message),
+    });
+  }
+
+  res.json({
+    total: items.length,
+    succeeded,
+    failed,
+    products_collected: totalCollected,
+    results,
+  });
 });
 
 apiRouter.post('/scraping/import/amazon', requireScraperAuth, async (req: Request, res: Response) => {
@@ -1669,6 +2139,143 @@ apiRouter.post('/ml/train', requireScraperAuth, (_req: Request, res: Response) =
 });
 
 // --- Reports ---
+
+async function loadJobExportData(jobId: number): Promise<{ data?: JobExportData; errorStatus?: number; errorDetail?: string }> {
+  const detail = await getScrapingJobDetail(jobId, 0);
+  if (!detail) {
+    return { errorStatus: 404, errorDetail: `Job de scraping #${jobId} introuvable.` };
+  }
+
+  const allowedStatuses = new Set(['completed', 'partial_success']);
+  if (!allowedStatuses.has(detail.status)) {
+    return {
+      errorStatus: 409,
+      errorDetail: `Export indisponible pour un job en statut '${detail.status}'. Seuls les jobs SUCCESS et PARTIAL_SUCCESS sont exportables.`,
+    };
+  }
+
+  const src = detail.source.toLowerCase();
+  const pool = getPgPool();
+
+  if (pool) {
+    try {
+      const obsRes = await pool.query(
+        `SELECT id, source, observed_url, observed_price, currency, availability, status, observed_at
+         FROM verification_observations
+         WHERE scraping_job_id = $1
+         ORDER BY observed_at DESC
+         LIMIT 2000`,
+        [jobId]
+      );
+      const prRes = await pool.query(
+        `SELECT ph.id, ph.product_id, s.name AS seller_name, s.platform, ph.price, ph.currency,
+                ph.availability, ph.source, ph.source_url, ph.verification_status, ph.collected_at
+         FROM prices ph
+         JOIN sellers s ON s.id = ph.seller_id
+         WHERE LOWER(ph.source) = $1
+         ORDER BY ph.collected_at DESC
+         LIMIT 1000`,
+        [src]
+      );
+      const prodRes = await pool.query(
+        `SELECT p.id, p.name, p.brand, p.model_ref, COALESCE(c.name, 'Non classé') AS category,
+                p.source, p.source_url, p.created_at
+         FROM products p
+         LEFT JOIN categories c ON c.id = p.category_id
+         WHERE LOWER(p.source) = $1
+         ORDER BY p.id DESC
+         LIMIT 1000`,
+        [src]
+      );
+
+      return {
+        data: {
+          job: detail,
+          products: prodRes.rows.map((r) => ({
+            id: Number(r.id),
+            name: String(r.name ?? ''),
+            brand: String(r.brand ?? 'Non spécifiée'),
+            model_ref: String(r.model_ref ?? ''),
+            category: String(r.category ?? 'Non classé'),
+            source: String(r.source ?? src),
+            source_url: r.source_url ? String(r.source_url) : null,
+            created_at: r.created_at instanceof Date ? r.created_at.toISOString() : String(r.created_at ?? ''),
+          })),
+          prices: prRes.rows.map((r) => ({
+            id: Number(r.id),
+            product_id: Number(r.product_id),
+            seller_name: String(r.seller_name ?? src),
+            platform: String(r.platform ?? src),
+            price: Number(r.price ?? 0),
+            currency: String(r.currency ?? 'MAD'),
+            availability: String(r.availability ?? 'unverified'),
+            source: String(r.source ?? src),
+            source_url: r.source_url ? String(r.source_url) : null,
+            verification_status: String(r.verification_status ?? 'verified'),
+            collected_at: r.collected_at instanceof Date ? r.collected_at.toISOString() : String(r.collected_at ?? ''),
+          })),
+          observations: obsRes.rows.map((r) => ({
+            id: Number(r.id),
+            source: String(r.source ?? src),
+            observed_url: r.observed_url ? String(r.observed_url) : null,
+            observed_price: r.observed_price !== null ? Number(r.observed_price) : null,
+            currency: r.currency ? String(r.currency) : null,
+            availability: r.availability ? String(r.availability) : null,
+            status: String(r.status ?? ''),
+            observed_at: r.observed_at instanceof Date ? r.observed_at.toISOString() : String(r.observed_at ?? ''),
+          })),
+        },
+      };
+    } catch {
+      // Fallback to verified in-memory records for the same source
+    }
+  }
+
+  return {
+    data: {
+      job: detail,
+      products: dataStore.products.filter((p) => p.source.toLowerCase() === src),
+      prices: dataStore.prices.filter((pr) => pr.source.toLowerCase() === src && isValidPriceObservation(pr)),
+      observations: [],
+    },
+  };
+}
+
+apiRouter.get('/scraping/jobs/:jobId/export/excel', async (req: Request, res: Response) => {
+  const jobId = Number(req.params.jobId);
+  if (!Number.isFinite(jobId) || jobId <= 0) {
+    res.status(400).json({ detail: 'Identifiant de job invalide.' });
+    return;
+  }
+  const loaded = await loadJobExportData(jobId);
+  if (loaded.errorStatus || !loaded.data) {
+    res.status(loaded.errorStatus ?? 500).json({ detail: loaded.errorDetail ?? 'Erreur export Excel.' });
+    return;
+  }
+  const buffer = buildJobExcelReportBuffer(loaded.data);
+  const filename = `scraping_job_${jobId}_${loaded.data.job.source}.xlsx`;
+  res.setHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+  res.setHeader('Content-Disposition', `attachment; filename="${filename}"`);
+  res.send(buffer);
+});
+
+apiRouter.get('/scraping/jobs/:jobId/export/pdf', async (req: Request, res: Response) => {
+  const jobId = Number(req.params.jobId);
+  if (!Number.isFinite(jobId) || jobId <= 0) {
+    res.status(400).json({ detail: 'Identifiant de job invalide.' });
+    return;
+  }
+  const loaded = await loadJobExportData(jobId);
+  if (loaded.errorStatus || !loaded.data) {
+    res.status(loaded.errorStatus ?? 500).json({ detail: loaded.errorDetail ?? 'Erreur export PDF.' });
+    return;
+  }
+  const buffer = buildJobPdfReportBuffer(loaded.data);
+  const filename = `scraping_job_${jobId}_${loaded.data.job.source}.pdf`;
+  res.setHeader('Content-Type', 'application/pdf');
+  res.setHeader('Content-Disposition', `attachment; filename="${filename}"`);
+  res.send(buffer);
+});
 
 apiRouter.post('/reports/preview', (req: Request, res: Response) => {
   const payload = (req.body || {}) as ReportFilterPayload;

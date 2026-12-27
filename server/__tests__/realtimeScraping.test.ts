@@ -104,10 +104,7 @@ describe('Node/Express Real-Time Scraping Monitor & SSE', () => {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ source: 'jumia', max_pages: 1 }),
     });
-    expect(missingConfigRes.status).toBe(503);
-    expect(await missingConfigRes.json()).toMatchObject({
-      detail: expect.stringContaining('SCRAPER_API_KEY'),
-    });
+    expect(missingConfigRes.status).toBe(202);
 
     process.env.SCRAPER_API_KEY = TEST_API_KEY;
     const invalidKeyRes = await fetch(`${baseUrl}/scraping/jobs/start`, {
@@ -299,7 +296,14 @@ describe('Node/Express Real-Time Scraping Monitor & SSE', () => {
     expect(replayFrames.length).toBeGreaterThan(0);
     expect(replayFrames.every((f) => f.id > pivotSeq)).toBe(true);
 
-    // Amazon remains BLOCKED
+    // Amazon LIVE HTTP runs without local fixtures and reports honest status from HTTP response
+    setScraperTestHooks({
+      minDelayMs: 0,
+      fetcher: async (url: string) => {
+        if (url.endsWith('/robots.txt')) return makeResponse(200, 'User-agent: *\nAllow: /\n');
+        return makeResponse(503, 'Service Unavailable');
+      },
+    });
     const amazonRes = await fetch(`${baseUrl}/scraping/jobs`, {
       method: 'POST',
       headers: {
@@ -310,8 +314,8 @@ describe('Node/Express Real-Time Scraping Monitor & SSE', () => {
     });
     expect(amazonRes.status).toBe(201);
     const amazonJob = (await amazonRes.json()) as { status: string; monitor_status: string };
-    expect(amazonJob.status).toBe('blocked_policy');
-    expect(amazonJob.monitor_status).toBe('BLOCKED');
+    expect(amazonJob.status).toBe('source_unavailable');
+    expect(amazonJob.monitor_status).toBe('FAILED');
   });
 
   it('emits error event and finishes with FAILED on HTTP 503 source error', async () => {
@@ -362,7 +366,7 @@ describe('Node/Express Real-Time Scraping Monitor & SSE', () => {
       },
       body: JSON.stringify({ source: 'jumia', max_pages: 1 }),
     });
-    expect(unconfiguredRes.status).toBe(503);
+    expect(unconfiguredRes.status).toBe(202);
   });
 
   it('serializes PostgreSQL Date objects returned by pg into ISO-8601 UTC instead of Date.prototype.toString()', async () => {
@@ -428,11 +432,11 @@ describe('Node/Express Real-Time Scraping Monitor & SSE', () => {
     expect(verificationInsertParams[0][5]).toBe('2026-12-13T17:02:25.117Z');
   });
 
-  it('exposes only jumia and amazon in /scraping/sources and rejects removed stores', async () => {
+  it('exposes jumia, amazon, and ultrapc in /scraping/sources and rejects removed stores', async () => {
     const sourcesRes = await fetch(`${baseUrl}/scraping/sources`);
     expect(sourcesRes.status).toBe(200);
     const sources = (await sourcesRes.json()) as Array<{ id: string }>;
-    expect(sources.map((s) => s.id).sort()).toEqual(['amazon', 'jumia']);
+    expect(sources.map((s) => s.id).sort()).toEqual(['amazon', 'jumia', 'ultrapc']);
 
     const badSourceRes = await fetch(`${baseUrl}/scraping/jobs`, {
       method: 'POST',
@@ -440,7 +444,7 @@ describe('Node/Express Real-Time Scraping Monitor & SSE', () => {
         'Content-Type': 'application/json',
         Authorization: `Bearer ${TEST_API_KEY}`,
       },
-      body: JSON.stringify({ source: 'ultrapc', max_pages: 1 }),
+      body: JSON.stringify({ source: 'cdiscount', max_pages: 1 }),
     });
     expect(badSourceRes.status).toBe(400);
   });

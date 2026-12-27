@@ -94,8 +94,8 @@ export function MarketTrendsPage({
           </CardTitle>
           <CardDescription>
             {lang === 'fr'
-              ? 'Séries chronologiques extraites de price_history via /api/v1/statistics/market-trends'
-              : 'Chronological series extracted from price_history via /api/v1/statistics/market-trends'}
+              ? 'Séries chronologiques issues de l’historique des prix vérifiés'
+              : 'Chronological series from verified price history'}
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -213,8 +213,8 @@ export function MarketTrendsPage({
                 </CardTitle>
                 <CardDescription>
                   {lang === 'fr'
-                    ? 'Agrégation stricte sans mélange de devises (/api/v1/ml/overview)'
-                    : 'Strict single-currency aggregation (/api/v1/ml/overview)'}
+                    ? 'Agrégation stricte sans mélange de devises'
+                    : 'Strict single-currency aggregation'}
                 </CardDescription>
               </div>
               <Flame className="h-4 w-4 text-[#F59E0B]" />

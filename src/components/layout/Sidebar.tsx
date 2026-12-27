@@ -54,7 +54,6 @@ const NAV_GROUPS: NavGroup[] = [
     items: [
       { id: 'monitoring', icon: BellRing },
       { id: 'sources', icon: Database },
-      { id: 'quality', icon: ShieldCheck },
       { id: 'reports', icon: FileSpreadsheet },
       { id: 'settings', icon: Settings },
     ],

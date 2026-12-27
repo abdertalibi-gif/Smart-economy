@@ -525,5 +525,397 @@ export function buildExcelReportBuffer(payload: ReportFilterPayload): Buffer {
     })),
   ];
 
+  return buildXlsxFromSheets(sheets);
+}
+
+export interface JobExportInput {
+  id: number;
+  source: string;
+  status: string;
+  monitor_status?: string;
+  started_at: string;
+  finished_at: string | null;
+  duration_seconds?: number | null;
+  products_collected: number;
+  products_examined?: number;
+  prices_detected?: number;
+  price_changes?: number;
+  prices_unchanged?: number;
+  rejected_count?: number;
+  verification_writes?: number;
+  pages_visited?: number;
+  errors: string | null;
+}
+
+export interface JobExportData {
+  job: JobExportInput;
+  products: Array<{
+    id: number;
+    name: string;
+    brand: string;
+    model_ref: string;
+    category: string;
+    source: string;
+    source_url: string | null;
+    created_at: string;
+  }>;
+  prices: Array<{
+    id: number;
+    product_id: number;
+    seller_name: string;
+    platform: string;
+    price: number;
+    currency: string;
+    availability: string;
+    source: string;
+    source_url: string | null;
+    verification_status: string;
+    collected_at: string;
+  }>;
+  observations: Array<{
+    id: number;
+    source: string;
+    observed_url: string | null;
+    observed_price: number | null;
+    currency: string | null;
+    availability: string | null;
+    status: string;
+    observed_at: string;
+  }>;
+}
+
+function buildXlsxFromSheets(
+  sheets: { name: string; rows: (string | number | null | undefined)[][] }[]
+): Buffer {
+  const files: { name: string; content: Buffer }[] = [
+    {
+      name: '[Content_Types].xml',
+      content: Buffer.from(
+        `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+          `<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">` +
+          `<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>` +
+          `<Default Extension="xml" ContentType="application/xml"/>` +
+          `<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>` +
+          sheets
+            .map(
+              (_, i) =>
+                `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`
+            )
+            .join('') +
+          `</Types>`,
+        'utf-8'
+      ),
+    },
+    {
+      name: '_rels/.rels',
+      content: Buffer.from(
+        `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+          `<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">` +
+          `<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>` +
+          `</Relationships>`,
+        'utf-8'
+      ),
+    },
+    {
+      name: 'xl/workbook.xml',
+      content: Buffer.from(
+        `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+          `<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">` +
+          `<sheets>` +
+          sheets.map((s, i) => `<sheet name="${xmlEscape(s.name)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join('') +
+          `</sheets></workbook>`,
+        'utf-8'
+      ),
+    },
+    {
+      name: 'xl/_rels/workbook.xml.rels',
+      content: Buffer.from(
+        `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+          `<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">` +
+          sheets
+            .map(
+              (_, i) =>
+                `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`
+            )
+            .join('') +
+          `</Relationships>`,
+        'utf-8'
+      ),
+    },
+    ...sheets.map((s, i) => ({
+      name: `xl/worksheets/sheet${i + 1}.xml`,
+      content: buildSheetXml(s.rows),
+    })),
+  ];
+
   return buildZip(files);
+}
+
+function calcStats(vals: number[]) {
+  if (vals.length === 0) return { count: 0, mean: null, median: null, min: null, max: null, std: null };
+  const s = [...vals].sort((a, b) => a - b);
+  const n = s.length;
+  const mean = s.reduce((a, b) => a + b, 0) / n;
+  const mid = Math.floor(n / 2);
+  const median = n % 2 === 1 ? s[mid] : (s[mid - 1] + s[mid]) / 2;
+  const variance = n > 1 ? s.reduce((a, b) => a + (b - mean) ** 2, 0) / (n - 1) : 0;
+  return {
+    count: n,
+    mean: Number(mean.toFixed(2)),
+    median: Number(median.toFixed(2)),
+    min: Number(s[0].toFixed(2)),
+    max: Number(s[n - 1].toFixed(2)),
+    std: Number(Math.sqrt(variance).toFixed(2)),
+  };
+}
+
+export function buildJobExcelReportBuffer(data: JobExportData): Buffer {
+  const { job, products, prices, observations } = data;
+  const prodById = new Map(products.map((p) => [p.id, p]));
+
+  const latestByProd = new Map<number, (typeof prices)[number]>();
+  for (const pr of [...prices].sort((a, b) => b.collected_at.localeCompare(a.collected_at))) {
+    if (!latestByProd.has(pr.product_id)) latestByProd.set(pr.product_id, pr);
+  }
+
+  const availCounts = new Map<string, number>();
+  const sourceCounts = new Map<string, number>();
+  const currGroups = new Map<string, number[]>();
+  for (const pr of prices) {
+    availCounts.set(pr.availability || 'unverified', (availCounts.get(pr.availability || 'unverified') || 0) + 1);
+    sourceCounts.set(pr.source || job.source, (sourceCounts.get(pr.source || job.source) || 0) + 1);
+    if (Number.isFinite(pr.price) && pr.price > 0 && pr.currency) {
+      currGroups.set(pr.currency, [...(currGroups.get(pr.currency) ?? []), pr.price]);
+    }
+  }
+
+  const seenNames = new Map<string, number[]>();
+  for (const p of products) {
+    const key = p.name.trim().toLowerCase();
+    seenNames.set(key, [...(seenNames.get(key) ?? []), p.id]);
+  }
+  const duplicateRows: (string | number | null)[][] = [];
+  for (const [name, ids] of seenNames.entries()) {
+    if (ids.length > 1) {
+      duplicateRows.push([name, ids.length, ids.join(', ')]);
+    }
+  }
+
+  const statsRows: (string | number | null)[][] = [];
+  for (const [curr, vals] of currGroups.entries()) {
+    const st = calcStats(vals);
+    statsRows.push([curr, st.count, st.mean, st.median, st.min, st.max, st.std]);
+  }
+
+  const sheets: { name: string; rows: (string | number | null | undefined)[][] }[] = [
+    {
+      name: 'Produits',
+      rows: [
+        ['ID', 'Nom', 'Marque', 'Référence', 'Catégorie', 'Dernier Prix', 'Devise', 'Disponibilité', 'Source', 'URL Source', 'Date collecte'],
+        ...products.map((p) => {
+          const pr = latestByProd.get(p.id);
+          return [
+            p.id,
+            p.name,
+            p.brand,
+            p.model_ref,
+            p.category,
+            pr && pr.price > 0 ? pr.price : null,
+            pr?.currency ?? null,
+            pr?.availability ?? 'unverified',
+            p.source,
+            p.source_url,
+            pr?.collected_at ?? p.created_at,
+          ];
+        }),
+      ],
+    },
+    {
+      name: 'Observations_Prix',
+      rows: [
+        ['ID', 'Source', 'URL Observée', 'Prix Observé', 'Devise', 'Disponibilité', 'Statut', 'Date Observation'],
+        ...observations.map((o) => [
+          o.id,
+          o.source,
+          o.observed_url,
+          o.observed_price,
+          o.currency,
+          o.availability,
+          o.status,
+          o.observed_at,
+        ]),
+      ],
+    },
+    {
+      name: 'Sources',
+      rows: [
+        ['Source', 'Job ID', 'Statut Job', 'Relevés de prix', 'Début', 'Fin'],
+        ...Array.from(sourceCounts.entries()).map(([src, cnt]) => [
+          src,
+          job.id,
+          job.status,
+          cnt,
+          job.started_at,
+          job.finished_at,
+        ]),
+      ],
+    },
+    {
+      name: 'Disponibilite',
+      rows: [
+        ['Disponibilité', 'Nombre de relevés'],
+        ...Array.from(availCounts.entries()).map(([k, v]) => [k, v]),
+      ],
+    },
+    {
+      name: 'Historique_Prix',
+      rows: [
+        ['ID', 'Produit ID', 'Produit', 'Vendeur', 'Plateforme', 'Prix', 'Devise', 'Disponibilité', 'Vérification', 'URL Source', 'Date'],
+        ...prices.map((pr) => [
+          pr.id,
+          pr.product_id,
+          prodById.get(pr.product_id)?.name ?? null,
+          pr.seller_name,
+          pr.platform,
+          pr.price > 0 ? pr.price : null,
+          pr.currency,
+          pr.availability,
+          pr.verification_status,
+          pr.source_url,
+          pr.collected_at,
+        ]),
+      ],
+    },
+    {
+      name: 'Doublons',
+      rows: [
+        ['Nom normalisé', 'Occurrences', 'IDs Produits'],
+        ...(duplicateRows.length > 0 ? duplicateRows : [['Aucun doublon détecté', 0, '']]),
+      ],
+    },
+    {
+      name: 'Erreurs_Scraping',
+      rows: [
+        ['Job ID', 'Source', 'Statut', 'Rejetés', 'Erreur / Message'],
+        [job.id, job.source, job.status, job.rejected_count ?? 0, job.errors ?? 'Aucune erreur'],
+      ],
+    },
+    {
+      name: 'Statistiques',
+      rows: [
+        ['Devise', 'Observations', 'Moyenne', 'Médiane', 'Min', 'Max', 'Écart-type'],
+        ...(statsRows.length > 0 ? statsRows : [['N/A', 0, null, null, null, null, null]]),
+      ],
+    },
+  ];
+
+  return buildXlsxFromSheets(sheets);
+}
+
+export function buildJobPdfReportBuffer(data: JobExportData): Buffer {
+  const { job, products, prices, observations } = data;
+  const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+
+  doc.setFillColor(15, 23, 42);
+  doc.rect(0, 0, 210, 32, 'F');
+  doc.setTextColor(255, 255, 255);
+  doc.setFontSize(16);
+  doc.text(`Rapport de Collecte — Job #${job.id} (${job.source.toUpperCase()})`, 14, 15);
+  doc.setFontSize(9.5);
+  doc.setTextColor(203, 213, 225);
+  doc.text(
+    `Statut : ${job.monitor_status ?? job.status} | Début : ${job.started_at} | Durée : ${job.duration_seconds != null ? `${job.duration_seconds}s` : 'N/A'}`,
+    14,
+    24
+  );
+
+  doc.setTextColor(15, 23, 42);
+  autoTable(doc, {
+    startY: 38,
+    head: [['Indicateur', 'Valeur réelle']],
+    body: [
+      ['Source / Plateforme', job.source],
+      ['Statut du job', `${job.status} (${job.monitor_status ?? job.status})`],
+      ['Produits collectés (rapport)', String(products.length)],
+      ['Relevés de prix valides', String(prices.length)],
+      ['Observations de collecte', String(observations.length)],
+      ['Pages visitées', String(job.pages_visited ?? 0)],
+      ['Fiches rejetées', String(job.rejected_count ?? 0)],
+      ['Erreurs enregistrées', job.errors ?? 'Aucune'],
+    ],
+    theme: 'striped',
+    headStyles: { fillColor: [99, 102, 241] },
+    styles: { fontSize: 9 },
+  });
+
+  let y = ((doc as unknown as { lastAutoTable?: { finalY: number } }).lastAutoTable?.finalY ?? 90) + 8;
+
+  const currGroups = new Map<string, number[]>();
+  const catCounts = new Map<string, number>();
+  for (const p of products) {
+    catCounts.set(p.category || 'Non classé', (catCounts.get(p.category || 'Non classé') || 0) + 1);
+  }
+  for (const pr of prices) {
+    if (Number.isFinite(pr.price) && pr.price > 0 && pr.currency) {
+      currGroups.set(pr.currency, [...(currGroups.get(pr.currency) ?? []), pr.price]);
+    }
+  }
+
+  const statBody = Array.from(currGroups.entries()).map(([curr, vals]) => {
+    const st = calcStats(vals);
+    return [
+      curr,
+      String(st.count),
+      st.mean !== null ? st.mean.toFixed(2) : 'N/A',
+      st.median !== null ? st.median.toFixed(2) : 'N/A',
+      st.min !== null ? st.min.toFixed(2) : 'N/A',
+      st.max !== null ? st.max.toFixed(2) : 'N/A',
+    ];
+  });
+
+  autoTable(doc, {
+    startY: y,
+    head: [['Devise', 'Obs.', 'Moyenne', 'Médiane', 'Min', 'Max']],
+    body: statBody.length > 0 ? statBody : [['N/A', '0', 'N/A', 'N/A', 'N/A', 'N/A']],
+    headStyles: { fillColor: [16, 185, 129] },
+    styles: { fontSize: 8.5 },
+  });
+
+  y = ((doc as unknown as { lastAutoTable?: { finalY: number } }).lastAutoTable?.finalY ?? y + 30) + 8;
+
+  autoTable(doc, {
+    startY: y,
+    head: [['Catégorie', 'Produits']],
+    body: Array.from(catCounts.entries()).slice(0, 12).map(([c, n]) => [c, String(n)]),
+    headStyles: { fillColor: [71, 85, 105] },
+    styles: { fontSize: 8.5 },
+  });
+
+  y = ((doc as unknown as { lastAutoTable?: { finalY: number } }).lastAutoTable?.finalY ?? y + 30) + 8;
+
+  const sortedPrices = [...prices].filter((p) => p.price > 0).sort((a, b) => a.price - b.price);
+  const prodById = new Map(products.map((p) => [p.id, p]));
+  const extremeRows = [
+    ...sortedPrices.slice(0, 3).map((p) => ['Moins cher', prodById.get(p.product_id)?.name ?? `#${p.product_id}`, `${p.price.toFixed(2)} ${p.currency}`, p.platform]),
+    ...sortedPrices.slice(-3).reverse().map((p) => ['Plus cher', prodById.get(p.product_id)?.name ?? `#${p.product_id}`, `${p.price.toFixed(2)} ${p.currency}`, p.platform]),
+  ];
+  if (extremeRows.length > 0 && y < 250) {
+    autoTable(doc, {
+      startY: y,
+      head: [['Position', 'Produit', 'Prix', 'Plateforme']],
+      body: extremeRows,
+      headStyles: { fillColor: [245, 158, 11] },
+      styles: { fontSize: 8 },
+    });
+  }
+
+  doc.setFontSize(8);
+  doc.setTextColor(100, 116, 139);
+  doc.text(
+    'Smart E-Commerce Intelligence — Données réelles issues de PostgreSQL/Neon. Aucune donnée synthétique.',
+    14,
+    290
+  );
+
+  return Buffer.from(doc.output('arraybuffer'));
 }

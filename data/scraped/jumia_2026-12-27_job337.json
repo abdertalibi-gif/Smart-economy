@@ -1,0 +1,20 @@
+{
+  "site": "jumia",
+  "source": "jumia",
+  "scraped_at": "2026-12-27T12:53:37.628Z",
+  "date": "2026-12-27",
+  "status": "completed",
+  "products_count": 1,
+  "products": [
+    {
+      "name": "Roxon E32D71B - Télévison - 32\" HD Smart TV Android 14 - Récepteur Intégré +TNT +HDMI +USB",
+      "price": 1090,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/roxon-e32d71b-televison-32-hd-smart-tv-android-14-recepteur-integre-tnt-hdmi-usb-68334645.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/54/643386/1.jpg?4913",
+      "availability": "unverified",
+      "extracted_at": "2026-12-27T12:53:35.796Z"
+    }
+  ],
+  "errors": []
+}

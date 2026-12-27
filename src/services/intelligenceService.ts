@@ -100,6 +100,10 @@ interface BackendComparisonOut {
   category: string;
   currency?: string | null;
   comparable?: boolean;
+  match_status?: 'exact_ref' | 'unmatched' | 'no_offer';
+  match_confidence?: number | null;
+  comparable_offers_count?: number;
+  freshness_status?: 'fresh' | 'recent' | 'stale' | 'unknown';
   coherence_warnings?: string[];
   offers: {
     platform: string;
@@ -440,6 +444,10 @@ export const intelligenceService = {
       specsSummary: `${row.brand} · ${row.category}`,
       currency: row.currency ?? row.offers[0]?.currency ?? undefined,
       comparable: row.comparable ?? true,
+      matchStatus: row.match_status ?? (row.comparable ? 'exact_ref' : 'unmatched'),
+      matchConfidence: row.match_confidence ?? null,
+      comparableOffersCount: row.comparable_offers_count ?? row.offers.length,
+      freshnessStatus: row.freshness_status ?? 'unknown',
       coherenceWarnings: row.coherence_warnings ?? [],
       offers: row.offers.map((o) => ({
         platform: normalizePlatform(o.platform),
@@ -462,7 +470,7 @@ export const intelligenceService = {
       maxPrice: row.max_price ?? null,
       spreadAmount: row.spread_amount ?? null,
       spreadPct: row.spread_pct ?? null,
-      cheapestPlatform: normalizePlatform(row.cheapest_platform),
+      cheapestPlatform: row.cheapest_platform ? normalizePlatform(row.cheapest_platform) : null,
       lastCollectedAt: row.last_collected_at ?? null,
     }));
   },
@@ -497,6 +505,34 @@ export const intelligenceService = {
                   : 'Premium',
       };
     });
+  },
+
+  async getPersistedSettings(baseUrl = DEFAULT_API_CONFIG.baseUrl): Promise<{ payload: Record<string, unknown> | null }> {
+    return apiRequest<{ payload: Record<string, unknown> | null }>('/settings', undefined, baseUrl);
+  },
+
+  async savePersistedSettings(payload: Record<string, unknown>, baseUrl = DEFAULT_API_CONFIG.baseUrl): Promise<unknown> {
+    return apiRequest('/settings', { method: 'PUT', body: JSON.stringify(payload) }, baseUrl);
+  },
+
+  async getPriceAlerts(baseUrl = DEFAULT_API_CONFIG.baseUrl): Promise<Record<string, unknown>[]> {
+    return apiRequest<Record<string, unknown>[]>('/price-alerts', undefined, baseUrl);
+  },
+
+  async createPriceAlert(payload: { product_id: number; threshold_pct: number; direction: 'up' | 'down' | 'both' }, baseUrl = DEFAULT_API_CONFIG.baseUrl): Promise<Record<string, unknown>> {
+    return apiRequest<Record<string, unknown>>('/price-alerts', { method: 'POST', body: JSON.stringify(payload) }, baseUrl);
+  },
+
+  async deletePriceAlert(alertId: number, baseUrl = DEFAULT_API_CONFIG.baseUrl): Promise<void> {
+    await apiRequest(`/price-alerts/${encodeURIComponent(alertId)}`, { method: 'DELETE' }, baseUrl);
+  },
+
+  async createCompetitor(payload: { name: string; platform: string; website_url: string }, baseUrl = DEFAULT_API_CONFIG.baseUrl): Promise<unknown> {
+    return apiRequest('/competitors', { method: 'POST', body: JSON.stringify(payload) }, baseUrl);
+  },
+
+  async updateCompetitor(sellerId: number, payload: { name?: string; platform?: string; website_url?: string }, baseUrl = DEFAULT_API_CONFIG.baseUrl): Promise<unknown> {
+    return apiRequest(`/competitors/${encodeURIComponent(sellerId)}`, { method: 'PUT', body: JSON.stringify(payload) }, baseUrl);
   },
 
   async getReviews(baseUrl = DEFAULT_API_CONFIG.baseUrl): Promise<CustomerReview[]> {
@@ -857,7 +893,7 @@ export const intelligenceService = {
   },
 
   async triggerLiveScrapingJob(
-    source: 'amazon' | 'jumia',
+    source: 'amazon' | 'jumia' | 'ultrapc',
     apiKey: string,
     maxPages = 1,
     baseUrl = DEFAULT_API_CONFIG.baseUrl
@@ -881,7 +917,7 @@ export const intelligenceService = {
   },
 
   async startLiveScrapingJob(
-    source: 'amazon' | 'jumia',
+    source: 'amazon' | 'jumia' | 'ultrapc',
     apiKey: string,
     maxPages = 1,
     baseUrl = DEFAULT_API_CONFIG.baseUrl
@@ -983,6 +1019,69 @@ export const intelligenceService = {
       errors: res.errors,
       product: res.product ? mapBackendProduct(res.product) : null,
       message: res.message,
+    };
+  },
+
+  async extractProductsBatch(
+    items: string[],
+    apiKey = '',
+    baseUrl = DEFAULT_API_CONFIG.baseUrl
+  ): Promise<{
+    total: number;
+    succeeded: number;
+    failed: number;
+    products_collected: number;
+    results: Array<{
+      input: string;
+      ok: boolean;
+      job_id: number | null;
+      status: string;
+      products_collected: number;
+      product: Product | null;
+      message: string;
+      error: string | null;
+    }>;
+  }> {
+    const trimmedKey = apiKey.trim();
+    const headers: Record<string, string> = {
+      'Content-Type': 'application/json',
+      ...(trimmedKey ? { Authorization: `Bearer ${trimmedKey}` } : {}),
+    };
+    const res = await apiRequest<{
+      total: number;
+      succeeded: number;
+      failed: number;
+      products_collected: number;
+      results: Array<{
+        input: string;
+        ok: boolean;
+        job_id: number | null;
+        status: string;
+        products_collected: number;
+        product: BackendProductOut | null;
+        message: string;
+        error: string | null;
+      }>;
+    }>(
+      '/scraping/extract-products',
+      {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({ items }),
+      },
+      baseUrl,
+      120000
+    );
+
+    return {
+      total: res.total,
+      succeeded: res.succeeded,
+      failed: res.failed,
+      products_collected: res.products_collected,
+      results: res.results.map((item) => ({
+        ...item,
+        product: item.product ? mapBackendProduct(item.product) : null,
+      })),
     };
   },
 
