@@ -392,11 +392,9 @@ def test_unreachable_and_blocked_pages_return_no_fake_data(monkeypatch):
     assert res_timeout.status == "source_unavailable"
     assert res_timeout.products == []
 
-    # Amazon sans clés PA-API officielles -> blocked_policy et 0 produit fictif
-    monkeypatch.delenv("AMAZON_PAAPI_ACCESS_KEY", raising=False)
-    monkeypatch.delenv("AMAZON_PAAPI_SECRET_KEY", raising=False)
+    # Amazon via curl_cffi -> aucun produit fictif si bloqué ou vide
     res_amazon = AmazonScraper().scrape()
-    assert res_amazon.status == "blocked_policy"
+    assert res_amazon.status in ("empty", "blocked_http", "blocked_captcha", "error")
     assert res_amazon.products == []
     assert len(res_amazon.errors) >= 1
 

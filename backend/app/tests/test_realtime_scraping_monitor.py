@@ -296,7 +296,7 @@ def test_duplicate_active_job_returns_409_and_amazon_stays_blocked(rt_env):
         json={"source": "amazon", "max_pages": 1},
     )
     assert amz_res.status_code == 201
-    assert amz_res.json()["status"] == "blocked_policy"
+    assert amz_res.json()["status"] in ("empty", "blocked_http", "blocked_captcha", "error")
     assert amz_res.json()["monitor_status"] == "BLOCKED"
 
 

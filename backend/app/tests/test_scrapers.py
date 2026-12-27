@@ -6,14 +6,33 @@ from app.scrapers import (
 )
 
 
-def test_amazon_scraper_respects_policy_without_paapi(monkeypatch):
-    monkeypatch.delenv("AMAZON_PAAPI_ACCESS_KEY", raising=False)
-    monkeypatch.delenv("AMAZON_PAAPI_SECRET_KEY", raising=False)
+def test_amazon_scraper_stops_on_http_403_and_captcha(monkeypatch):
+    from types import SimpleNamespace
+    from app.scrapers import amazon_scraper
+
+    monkeypatch.setattr(
+        amazon_scraper.curl_requests,
+        "get",
+        lambda *args, **kwargs: SimpleNamespace(status_code=403, text="Forbidden"),
+    )
     scraper = AmazonScraper()
-    res = scraper.scrape()
-    assert res.status == "blocked_policy"
-    assert res.products == []
-    assert len(res.errors) == 1
+    res_403 = scraper.scrape()
+    assert res_403.status == "blocked_http"
+    assert res_403.products == []
+    assert len(res_403.errors) == 1
+
+    monkeypatch.setattr(
+        amazon_scraper.curl_requests,
+        "get",
+        lambda *args, **kwargs: SimpleNamespace(
+            status_code=200,
+            text="<html>Type the characters you see in this image</html>",
+        ),
+    )
+    res_captcha = scraper.scrape()
+    assert res_captcha.status == "blocked_captcha"
+    assert res_captcha.products == []
+    assert len(res_captcha.errors) == 1
 
 
 def test_amazon_html_parser_bs4():
