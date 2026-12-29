@@ -18,7 +18,32 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../co
 import { LiveStatusBanner } from '../components/common/LiveStatusBanner';
 import { EmptyStateView, ErrorStateView, LoadingSkeletonGrid } from '../components/common/StateViews';
 
-const LINE_COLORS = ['#6366F1', '#06B6D4', '#10B981', '#F59E0B', '#EC4899'];
+const LINE_COLORS = [
+  '#2563EB', // Bleu royal
+  '#DC2626', // Rouge vif
+  '#059669', // Vert émeraude
+  '#D97706', // Ambre
+  '#7C3AED', // Violet
+  '#0891B2', // Cyan profond
+  '#DB2777', // Rose magenta
+  '#65A30D', // Vert lime
+  '#EA580C', // Orange
+  '#4F46E5', // Indigo
+  '#0D9488', // Turquoise
+  '#9333EA', // Pourpre
+];
+
+const LINE_DASHES: Array<string | undefined> = [
+  undefined,
+  '6 3',
+  '2 3',
+  '10 3 2 3',
+];
+
+function formatPriceWithCode(value: number, code?: string | null): string {
+  const formatted = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 2 }).format(value);
+  return code ? `${formatted} ${code}` : formatted;
+}
 
 export function MarketTrendsPage({
   lang,
@@ -89,14 +114,9 @@ export function MarketTrendsPage({
         <CardHeader>
           <CardTitle>
             {lang === 'fr'
-              ? 'Évolution Réelle des Prix Moyens par Catégorie (LIVE)'
-              : 'Live Average Price Dynamics by Category'}
+              ? 'Prix Moyens par Catégorie'
+              : 'Average Price Dynamics'}
           </CardTitle>
-          <CardDescription>
-            {lang === 'fr'
-              ? 'Séries chronologiques issues de l’historique des prix vérifiés'
-              : 'Chronological series from verified price history'}
-          </CardDescription>
         </CardHeader>
         <CardContent>
           {trends.series.length < 2 || seriesKeys.length === 0 ? (
@@ -109,9 +129,9 @@ export function MarketTrendsPage({
               </p>
             </div>
           ) : (
-            <div className="w-full h-[320px]">
+            <div className="w-full h-[380px]">
               <ResponsiveContainer width="100%" height="100%">
-                <LineChart data={trends.series} margin={{ top: 10, right: 16, left: 4, bottom: 4 }}>
+                <LineChart data={trends.series} margin={{ top: 14, right: 20, left: 6, bottom: 8 }}>
                   <CartesianGrid stroke="var(--chart-grid)" strokeDasharray="3 3" vertical={false} />
                   <XAxis
                     dataKey="date"
@@ -121,8 +141,11 @@ export function MarketTrendsPage({
                   <YAxis
                     stroke="var(--chart-axis)"
                     tick={{ fill: 'var(--chart-axis)', fontSize: 12 }}
+                    tickFormatter={(v) => formatPriceWithCode(Number(v), trends.primary_currency)}
+                    width={92}
                   />
                   <Tooltip
+                    formatter={(val) => formatPriceWithCode(Number(val), trends.primary_currency)}
                     contentStyle={{
                       backgroundColor: 'var(--chart-tooltip-bg)',
                       borderColor: 'var(--border-subtle)',
@@ -131,15 +154,21 @@ export function MarketTrendsPage({
                       color: 'var(--text-primary)',
                     }}
                   />
-                  <Legend wrapperStyle={{ fontSize: '12px' }} />
+                  <Legend
+                    iconType="plainline"
+                    wrapperStyle={{ fontSize: '12px', paddingTop: '12px' }}
+                  />
                   {seriesKeys.map((catKey, idx) => (
                     <Line
                       key={catKey}
                       type="monotone"
                       dataKey={catKey}
                       stroke={LINE_COLORS[idx % LINE_COLORS.length]}
-                      strokeWidth={2}
-                      dot={{ r: 3 }}
+                      strokeDasharray={LINE_DASHES[Math.floor(idx / LINE_COLORS.length) % LINE_DASHES.length]}
+                      strokeWidth={2.5}
+                      connectNulls
+                      dot={{ r: 4, strokeWidth: 1.5, fill: 'var(--bg-card)' }}
+                      activeDot={{ r: 6, strokeWidth: 0 }}
                     />
                   ))}
                 </LineChart>
@@ -156,14 +185,9 @@ export function MarketTrendsPage({
               <div>
                 <CardTitle>
                   {lang === 'fr'
-                    ? 'Variations Observées par Catégorie (LIVE)'
-                    : 'Observed Category Price Shifts (LIVE)'}
+                    ? 'Variations par Catégorie'
+                    : 'Category Variations'}
                 </CardTitle>
-                <CardDescription>
-                  {lang === 'fr'
-                    ? 'Écart relatif entre premier et dernier relevé en base'
-                    : 'Relative shift between earliest and latest DB snapshot'}
-                </CardDescription>
               </div>
               <TrendingDown className="h-4 w-4 text-[#10B981]" />
             </div>
@@ -208,14 +232,9 @@ export function MarketTrendsPage({
               <div>
                 <CardTitle>
                   {lang === 'fr'
-                    ? 'Prix par Catégorie & Devise (EDA LIVE)'
-                    : 'Category Price Breakdown by Currency (LIVE EDA)'}
+                    ? 'Prix par Catégorie & Devise'
+                    : 'Price by Category & Currency'}
                 </CardTitle>
-                <CardDescription>
-                  {lang === 'fr'
-                    ? 'Agrégation stricte sans mélange de devises'
-                    : 'Strict single-currency aggregation'}
-                </CardDescription>
               </div>
               <Flame className="h-4 w-4 text-[#F59E0B]" />
             </div>
@@ -239,10 +258,10 @@ export function MarketTrendsPage({
                   </div>
                   <div className="text-right font-mono tabular-nums">
                     <div className="font-semibold text-[#6366F1]">
-                      {row.mean_price} {row.currency}
+                      {formatPriceWithCode(row.mean_price, row.currency)}
                     </div>
                     <div className="text-[11px] text-[var(--text-muted)]">
-                      [{row.min_price} – {row.max_price}]
+                      [{formatPriceWithCode(row.min_price)} – {formatPriceWithCode(row.max_price)}]
                     </div>
                   </div>
                 </div>

@@ -81,7 +81,12 @@ export default function App() {
         if (payload.lang === 'fr' || payload.lang === 'en') setLang(payload.lang);
         if (payload.currency === 'MAD' || payload.currency === 'EUR' || payload.currency === 'USD') setCurrency(payload.currency);
         if (payload.preferences && typeof payload.preferences === 'object') {
-          setPreferences(payload.preferences as AppPreferences);
+          const incoming = payload.preferences as Partial<AppPreferences>;
+          setPreferences((prev) => ({
+            ...prev,
+            ...incoming,
+            backendApiUrl: normalizeBackendApiUrl(incoming.backendApiUrl ?? prev.backendApiUrl),
+          }));
         }
       })
       .catch(() => {
@@ -240,13 +245,10 @@ export default function App() {
         />
 
         <main className="flex-1 px-4 sm:px-6 lg:px-8 py-6 max-w-[1440px] w-full mx-auto">
-          <div className="mb-6">
+          <div className="mb-5">
             <h2 className="font-display text-2xl font-bold tracking-tight text-[var(--text-primary)]">
               {PAGE_META[activePage][lang].title}
             </h2>
-            <p className="text-sm text-[var(--text-secondary)] mt-1">
-              {PAGE_META[activePage][lang].subtitle}
-            </p>
           </div>
 
           <AnimatePresence mode="wait">

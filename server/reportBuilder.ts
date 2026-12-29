@@ -8,7 +8,7 @@ import {
   type PriceRecord,
   type ProductRecord,
 } from './dataStore';
-import { mlState } from './mlEngine';
+import { assessDataQuality, mlState } from './mlEngine';
 
 export interface ReportFilterPayload {
   title?: string;
@@ -135,7 +135,7 @@ export function fetchReportData(payload: ReportFilterPayload) {
       total_reviews: reviews.length,
       active_sources: activeSources.length,
       detected_anomalies: anomalies.length,
-      forecasts_available: 0,
+      forecasts_available: assessDataQuality().counts.forecast_eligible_series,
       clusters_available: clusters.length,
       recommendations_available: recommendations.length,
     },
@@ -185,6 +185,19 @@ export function getReportPreview(payload: ReportFilterPayload) {
 
 export function buildPdfReportBuffer(payload: ReportFilterPayload): Buffer {
   const data = fetchReportData(payload);
+  const selected = new Set(
+    data.sections && data.sections.length > 0
+      ? data.sections
+      : [
+          'executive_summary',
+          'product_analysis',
+          'price_analysis',
+          'competitor_analysis',
+          'customer_reviews',
+          'ai_ml',
+          'data_sources',
+        ]
+  );
   const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
 
   doc.setFillColor(15, 23, 42);
@@ -197,63 +210,200 @@ export function buildPdfReportBuffer(payload: ReportFilterPayload): Buffer {
   doc.text(`Période : ${data.period_label} | Source : ${data.source_filter} | Catégorie : ${data.category_filter}`, 14, 22);
   doc.text(`Généré le : ${new Date(data.generated_at).toLocaleString('fr-FR')}`, 14, 28);
 
-  doc.setTextColor(15, 23, 42);
-  doc.setFontSize(12);
-  doc.text('1. Résumé Exécutif', 14, 44);
+  let cursorY = 44;
+  let sectionIdx = 1;
+  const ensureSpace = (needed = 45) => {
+    if (cursorY + needed > 275) {
+      doc.addPage();
+      cursorY = 18;
+    }
+  };
+  const nextTableY = () => {
+    const finalY = (doc as unknown as { lastAutoTable?: { finalY: number } }).lastAutoTable?.finalY;
+    cursorY = (finalY ?? cursorY + 20) + 12;
+  };
 
-  autoTable(doc, {
-    startY: 48,
-    head: [['Indicateur', 'Valeur']],
-    body: [
-      ['Produits suivis', String(data.counts.total_products)],
-      ['Relevés de prix vérifiés', String(data.counts.total_prices)],
-      ['Vendeurs surveillés', String(data.counts.total_sellers)],
-      ['Avis clients vérifiés', String(data.counts.total_reviews)],
-      ['Anomalies de prix détectées', String(data.counts.detected_anomalies)],
-      ['Produits segmentés (K-Means)', String(data.counts.clusters_available)],
-      ['Recommandations tarifaires', String(data.counts.recommendations_available)],
-    ],
-    theme: 'grid',
-    headStyles: { fillColor: [99, 102, 241] },
-  });
-
-  const lastY = (doc as unknown as { lastAutoTable?: { finalY: number } }).lastAutoTable?.finalY ?? 110;
-  doc.setFontSize(12);
-  doc.text('2. Catalogue Produits (Extrait)', 14, lastY + 12);
-
-  autoTable(doc, {
-    startY: lastY + 16,
-    head: [['ID', 'Produit', 'Catégorie', 'Prix', 'Devise', 'Plateforme']],
-    body: data.products.slice(0, 30).map((p) => [
-      String(p.id),
-      p.name.slice(0, 42),
-      p.category,
-      p.current_price !== null ? p.current_price.toFixed(2) : 'N/A',
-      p.currency || '-',
-      p.platform,
-    ]),
-    theme: 'striped',
-    headStyles: { fillColor: [15, 23, 42] },
-    styles: { fontSize: 8 },
-  });
-
-  if (data.anomalies.length > 0) {
-    doc.addPage();
+  if (selected.has('executive_summary')) {
+    doc.setTextColor(15, 23, 42);
     doc.setFontSize(12);
-    doc.text('3. Anomalies de Prix & Recommandations ML', 14, 18);
+    doc.text(`${sectionIdx++}. Résumé Exécutif`, 14, cursorY);
     autoTable(doc, {
-      startY: 22,
-      head: [['Produit', 'Prix observé', 'Référence', 'Écart %', 'Méthode']],
-      body: data.anomalies.slice(0, 25).map((a) => [
-        a.product_name.slice(0, 40),
-        a.observed_price.toFixed(2),
-        a.reference_price.toFixed(2),
-        `${a.pct_gap.toFixed(1)}%`,
-        a.method.slice(0, 32),
+      startY: cursorY + 4,
+      head: [['Indicateur', 'Valeur']],
+      body: [
+        ['Produits suivis', String(data.counts.total_products)],
+        ['Relevés de prix vérifiés', String(data.counts.total_prices)],
+        ['Vendeurs surveillés', String(data.counts.total_sellers)],
+        ['Avis clients vérifiés', String(data.counts.total_reviews)],
+        ['Anomalies de prix détectées', String(data.counts.detected_anomalies)],
+        ['Séries éligibles prévision', String(data.counts.forecasts_available)],
+        ['Produits segmentés (K-Means)', String(data.counts.clusters_available)],
+        ['Recommandations tarifaires', String(data.counts.recommendations_available)],
+      ],
+      theme: 'grid',
+      headStyles: { fillColor: [99, 102, 241] },
+    });
+    nextTableY();
+  }
+
+  if (selected.has('product_analysis')) {
+    ensureSpace(55);
+    doc.setTextColor(15, 23, 42);
+    doc.setFontSize(12);
+    doc.text(`${sectionIdx++}. Catalogue Produits (Extrait)`, 14, cursorY);
+    autoTable(doc, {
+      startY: cursorY + 4,
+      head: [['ID', 'Produit', 'Catégorie', 'Prix', 'Devise', 'Plateforme']],
+      body: data.products.slice(0, 30).map((p) => [
+        String(p.id),
+        p.name.slice(0, 42),
+        p.category,
+        p.current_price !== null ? p.current_price.toFixed(2) : 'N/A',
+        p.currency || '-',
+        p.platform,
       ]),
+      theme: 'striped',
+      headStyles: { fillColor: [15, 23, 42] },
+      styles: { fontSize: 8 },
+    });
+    nextTableY();
+  }
+
+  if (selected.has('price_analysis')) {
+    ensureSpace(45);
+    const byCurrency = new Map<string, number[]>();
+    for (const pr of data.prices) {
+      if (pr.price > 0 && pr.currency) {
+        byCurrency.set(pr.currency, [...(byCurrency.get(pr.currency) ?? []), pr.price]);
+      }
+    }
+    doc.setTextColor(15, 23, 42);
+    doc.setFontSize(12);
+    doc.text(`${sectionIdx++}. Analyse des Prix par Devise`, 14, cursorY);
+    autoTable(doc, {
+      startY: cursorY + 4,
+      head: [['Devise', 'Obs.', 'Moyenne', 'Médiane', 'Min', 'Max']],
+      body:
+        byCurrency.size > 0
+          ? Array.from(byCurrency.entries()).map(([curr, vals]) => {
+              const st = calcStats(vals);
+              return [
+                curr,
+                String(st.count),
+                st.mean !== null ? st.mean.toFixed(2) : 'N/A',
+                st.median !== null ? st.median.toFixed(2) : 'N/A',
+                st.min !== null ? st.min.toFixed(2) : 'N/A',
+                st.max !== null ? st.max.toFixed(2) : 'N/A',
+              ];
+            })
+          : [['N/A', '0', 'N/A', 'N/A', 'N/A', 'N/A']],
+      theme: 'striped',
+      headStyles: { fillColor: [16, 185, 129] },
+      styles: { fontSize: 8.5 },
+    });
+    nextTableY();
+  }
+
+  if (selected.has('competitor_analysis')) {
+    ensureSpace(45);
+    const bySeller = new Map<string, { platform: string; count: number; inStock: number }>();
+    for (const pr of data.prices) {
+      const key = `${pr.seller_name}|${pr.platform}`;
+      const cur = bySeller.get(key) ?? { platform: pr.platform, count: 0, inStock: 0 };
+      cur.count += 1;
+      if (pr.availability === 'in_stock') cur.inStock += 1;
+      bySeller.set(key, cur);
+    }
+    doc.setTextColor(15, 23, 42);
+    doc.setFontSize(12);
+    doc.text(`${sectionIdx++}. Concurrence & Vendeurs`, 14, cursorY);
+    autoTable(doc, {
+      startY: cursorY + 4,
+      head: [['Vendeur', 'Plateforme', 'Relevés', 'En stock %']],
+      body:
+        bySeller.size > 0
+          ? Array.from(bySeller.entries()).map(([k, v]) => [
+              k.split('|')[0],
+              v.platform,
+              String(v.count),
+              `${((v.inStock / Math.max(1, v.count)) * 100).toFixed(1)}%`,
+            ])
+          : [['Aucun vendeur', '-', '0', '-']],
+      theme: 'striped',
+      headStyles: { fillColor: [59, 130, 246] },
+      styles: { fontSize: 8.5 },
+    });
+    nextTableY();
+  }
+
+  if (selected.has('customer_reviews')) {
+    ensureSpace(45);
+    doc.setTextColor(15, 23, 42);
+    doc.setFontSize(12);
+    doc.text(`${sectionIdx++}. Avis Clients Vérifiés`, 14, cursorY);
+    autoTable(doc, {
+      startY: cursorY + 4,
+      head: [['Produit', 'Plateforme', 'Note', 'Extrait']],
+      body:
+        data.reviews.length > 0
+          ? data.reviews.slice(0, 20).map((r) => [
+              r.product_name.slice(0, 28),
+              r.platform,
+              `${r.rating}/5`,
+              r.review_text.slice(0, 55),
+            ])
+          : [['Aucun avis vérifié sur cette période', '-', '-', '-']],
+      theme: 'striped',
+      headStyles: { fillColor: [139, 92, 246] },
+      styles: { fontSize: 8 },
+    });
+    nextTableY();
+  }
+
+  if (selected.has('ai_ml') && (data.anomalies.length > 0 || data.recommendations.length > 0)) {
+    ensureSpace(50);
+    doc.setTextColor(15, 23, 42);
+    doc.setFontSize(12);
+    doc.text(`${sectionIdx++}. Anomalies de Prix & Recommandations ML`, 14, cursorY);
+    autoTable(doc, {
+      startY: cursorY + 4,
+      head: [['Produit', 'Prix observé', 'Référence', 'Écart %', 'Méthode']],
+      body:
+        data.anomalies.length > 0
+          ? data.anomalies.slice(0, 25).map((a) => [
+              a.product_name.slice(0, 40),
+              `${a.observed_price.toFixed(2)} ${a.currency || ''}`.trim(),
+              `${a.reference_price.toFixed(2)} ${a.currency || ''}`.trim(),
+              `${a.pct_gap.toFixed(1)}%`,
+              a.method.slice(0, 32),
+            ])
+          : [['Aucune anomalie détectée', '-', '-', '-', '-']],
       theme: 'striped',
       headStyles: { fillColor: [239, 68, 68] },
       styles: { fontSize: 8 },
+    });
+    nextTableY();
+  }
+
+  if (selected.has('data_sources')) {
+    ensureSpace(40);
+    const quality = assessDataQuality();
+    doc.setTextColor(15, 23, 42);
+    doc.setFontSize(12);
+    doc.text(`${sectionIdx++}. Sources & Qualité des Données`, 14, cursorY);
+    autoTable(doc, {
+      startY: cursorY + 4,
+      head: [['Indicateur Qualité', 'Valeur']],
+      body: [
+        ['Sources actives', data.active_sources.join(', ') || 'Aucune'],
+        ['Catégories couvertes', String(data.categories_covered.length)],
+        ['Score qualité global', `${quality.quality_score.toFixed(1)} / 100`],
+        ['Observations obsolètes', String(quality.counts.stale_observations)],
+        ['Devises détectées', Object.keys(quality.currencies_present).join(', ') || 'N/A'],
+      ],
+      theme: 'grid',
+      headStyles: { fillColor: [71, 85, 105] },
+      styles: { fontSize: 8.5 },
     });
   }
 
@@ -380,9 +530,24 @@ function buildSheetXml(rows: (string | number | null | undefined)[][]): Buffer {
 
 export function buildExcelReportBuffer(payload: ReportFilterPayload): Buffer {
   const data = fetchReportData(payload);
+  const selected = new Set(
+    data.sections && data.sections.length > 0
+      ? data.sections
+      : [
+          'executive_summary',
+          'product_analysis',
+          'price_analysis',
+          'competitor_analysis',
+          'customer_reviews',
+          'ai_ml',
+          'data_sources',
+        ]
+  );
 
-  const sheets: { name: string; rows: (string | number | null | undefined)[][] }[] = [
-    {
+  const sheets: { name: string; rows: (string | number | null | undefined)[][] }[] = [];
+
+  if (selected.has('executive_summary') || sheets.length === 0) {
+    sheets.push({
       name: 'Resume',
       rows: [
         ['Titre', data.title],
@@ -394,11 +559,15 @@ export function buildExcelReportBuffer(payload: ReportFilterPayload): Buffer {
         ['Vendeurs', data.counts.total_sellers],
         ['Avis clients', data.counts.total_reviews],
         ['Anomalies ML', data.counts.detected_anomalies],
+        ['Séries éligibles prévision', data.counts.forecasts_available],
         ['Clusters ML', data.counts.clusters_available],
         ['Recommandations ML', data.counts.recommendations_available],
       ],
-    },
-    {
+    });
+  }
+
+  if (selected.has('product_analysis')) {
+    sheets.push({
       name: 'Produits',
       rows: [
         ['ID', 'Nom', 'Marque', 'Référence', 'Catégorie', 'Prix', 'Devise', 'Vendeur', 'Plateforme', 'Disponibilité'],
@@ -415,8 +584,29 @@ export function buildExcelReportBuffer(payload: ReportFilterPayload): Buffer {
           p.availability,
         ]),
       ],
-    },
-    {
+    });
+  }
+
+  if (selected.has('price_analysis')) {
+    const byCurrency = new Map<string, number[]>();
+    for (const pr of data.prices) {
+      if (pr.price > 0 && pr.currency) {
+        byCurrency.set(pr.currency, [...(byCurrency.get(pr.currency) ?? []), pr.price]);
+      }
+    }
+    sheets.push({
+      name: 'Analyse_Prix',
+      rows: [
+        ['Devise', 'Observations', 'Moyenne', 'Médiane', 'Min', 'Max', 'Écart-type'],
+        ...(byCurrency.size > 0
+          ? Array.from(byCurrency.entries()).map(([curr, vals]) => {
+              const st = calcStats(vals);
+              return [curr, st.count, st.mean, st.median, st.min, st.max, st.std];
+            })
+          : [['N/A', 0, null, null, null, null, null]]),
+      ],
+    });
+    sheets.push({
       name: 'Historique_Prix',
       rows: [
         ['ID', 'Produit ID', 'Vendeur', 'Plateforme', 'Prix', 'Devise', 'Disponibilité', 'Date'],
@@ -431,29 +621,77 @@ export function buildExcelReportBuffer(payload: ReportFilterPayload): Buffer {
           pr.collected_at,
         ]),
       ],
-    },
-    {
+    });
+  }
+
+  if (selected.has('competitor_analysis')) {
+    const bySeller = new Map<string, { seller: string; platform: string; count: number; inStock: number }>();
+    for (const pr of data.prices) {
+      const key = `${pr.seller_name}|${pr.platform}`;
+      const cur = bySeller.get(key) ?? { seller: pr.seller_name, platform: pr.platform, count: 0, inStock: 0 };
+      cur.count += 1;
+      if (pr.availability === 'in_stock') cur.inStock += 1;
+      bySeller.set(key, cur);
+    }
+    sheets.push({
+      name: 'Concurrents',
+      rows: [
+        ['Vendeur', 'Plateforme', 'Relevés', 'En stock', 'Fiabilité Stock %'],
+        ...Array.from(bySeller.values()).map((v) => [
+          v.seller,
+          v.platform,
+          v.count,
+          v.inStock,
+          Number(((v.inStock / Math.max(1, v.count)) * 100).toFixed(1)),
+        ]),
+      ],
+    });
+  }
+
+  if (selected.has('customer_reviews')) {
+    sheets.push({
+      name: 'Avis_Clients',
+      rows: [
+        ['ID', 'Produit', 'Vendeur', 'Plateforme', 'Note', 'Auteur', 'Avis', 'Date'],
+        ...data.reviews.map((r) => [
+          r.id,
+          r.product_name,
+          r.seller_name,
+          r.platform,
+          r.rating,
+          r.author,
+          r.review_text,
+          r.review_date,
+        ]),
+      ],
+    });
+  }
+
+  if (selected.has('ai_ml')) {
+    sheets.push({
       name: 'Anomalies_ML',
       rows: [
-        ['ID', 'Produit', 'Prix Observé', 'Prix Référence', 'Écart %', 'Méthode', 'Date'],
+        ['ID', 'Produit', 'Prix Observé', 'Prix Référence', 'Devise', 'Écart %', 'Méthode', 'Date'],
         ...data.anomalies.map((a) => [
           a.id,
           a.product_name,
           a.observed_price,
           a.reference_price,
+          a.currency,
           a.pct_gap,
           a.method,
           a.date,
         ]),
       ],
-    },
-    {
+    });
+    sheets.push({
       name: 'Recommandations',
       rows: [
-        ['Produit ID', 'Produit', 'Prix Actuel', 'Prix Recommandé', 'Positionnement', 'Confiance', 'Explication'],
+        ['Produit ID', 'Produit', 'Devise', 'Prix Actuel', 'Prix Recommandé', 'Positionnement', 'Confiance', 'Explication'],
         ...data.recommendations.map((r) => [
           r.product_id,
           r.product_name,
+          r.currency,
           r.current_price,
           r.recommended_price,
           r.positioning,
@@ -461,69 +699,23 @@ export function buildExcelReportBuffer(payload: ReportFilterPayload): Buffer {
           r.explanation,
         ]),
       ],
-    },
-  ];
+    });
+  }
 
-  const files: { name: string; content: Buffer }[] = [
-    {
-      name: '[Content_Types].xml',
-      content: Buffer.from(
-        `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
-          `<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">` +
-          `<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>` +
-          `<Default Extension="xml" ContentType="application/xml"/>` +
-          `<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>` +
-          sheets
-            .map(
-              (_, i) =>
-                `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`
-            )
-            .join('') +
-          `</Types>`,
-        'utf-8'
-      ),
-    },
-    {
-      name: '_rels/.rels',
-      content: Buffer.from(
-        `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
-          `<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">` +
-          `<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>` +
-          `</Relationships>`,
-        'utf-8'
-      ),
-    },
-    {
-      name: 'xl/workbook.xml',
-      content: Buffer.from(
-        `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
-          `<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">` +
-          `<sheets>` +
-          sheets.map((s, i) => `<sheet name="${xmlEscape(s.name)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join('') +
-          `</sheets></workbook>`,
-        'utf-8'
-      ),
-    },
-    {
-      name: 'xl/_rels/workbook.xml.rels',
-      content: Buffer.from(
-        `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
-          `<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">` +
-          sheets
-            .map(
-              (_, i) =>
-                `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`
-            )
-            .join('') +
-          `</Relationships>`,
-        'utf-8'
-      ),
-    },
-    ...sheets.map((s, i) => ({
-      name: `xl/worksheets/sheet${i + 1}.xml`,
-      content: buildSheetXml(s.rows),
-    })),
-  ];
+  if (selected.has('data_sources')) {
+    const quality = assessDataQuality();
+    sheets.push({
+      name: 'Qualite_Sources',
+      rows: [
+        ['Indicateur', 'Valeur'],
+        ['Sources actives', data.active_sources.join(', ') || 'Aucune'],
+        ['Catégories couvertes', data.categories_covered.join(', ') || 'Aucune'],
+        ['Score qualité', quality.quality_score],
+        ['Observations obsolètes', quality.counts.stale_observations],
+        ['Devises détectées', Object.keys(quality.currencies_present).join(', ') || 'N/A'],
+      ],
+    });
+  }
 
   return buildXlsxFromSheets(sheets);
 }
@@ -824,7 +1016,7 @@ export function buildJobPdfReportBuffer(data: JobExportData): Buffer {
   doc.setFontSize(9.5);
   doc.setTextColor(203, 213, 225);
   doc.text(
-    `Statut : ${job.monitor_status ?? job.status} | Début : ${job.started_at} | Durée : ${job.duration_seconds != null ? `${job.duration_seconds}s` : 'N/A'}`,
+    `Statut : ${job.monitor_status ?? job.status} | Début : ${job.started_at} | Durée : ${job.duration_seconds != null ? `${job.duration_seconds.toFixed(1)}s` : 'N/A'}`,
     14,
     24
   );
@@ -836,19 +1028,24 @@ export function buildJobPdfReportBuffer(data: JobExportData): Buffer {
     body: [
       ['Source / Plateforme', job.source],
       ['Statut du job', `${job.status} (${job.monitor_status ?? job.status})`],
-      ['Produits collectés (rapport)', String(products.length)],
-      ['Relevés de prix valides', String(prices.length)],
-      ['Observations de collecte', String(observations.length)],
+      ['Date de fin', job.finished_at ?? 'N/A'],
       ['Pages visitées', String(job.pages_visited ?? 0)],
+      ['Produits examinés', String(job.products_examined ?? products.length)],
+      ['Produits collectés (ce rapport)', String(products.length)],
+      ['Prix détectés', String(job.prices_detected ?? prices.length)],
+      ['Prix modifiés', String(job.price_changes ?? 0)],
+      ['Prix inchangés', String(job.prices_unchanged ?? 0)],
       ['Fiches rejetées', String(job.rejected_count ?? 0)],
-      ['Erreurs enregistrées', job.errors ?? 'Aucune'],
+      ['Écritures de vérification DB', String(job.verification_writes ?? observations.length)],
+      ['Erreurs / Notes', job.errors ? job.errors.slice(0, 400) : 'Aucune'],
     ],
     theme: 'striped',
     headStyles: { fillColor: [99, 102, 241] },
-    styles: { fontSize: 9 },
+    styles: { fontSize: 8.5, cellPadding: 2.2 },
+    columnStyles: { 0: { cellWidth: 62, fontStyle: 'bold' } },
   });
 
-  let y = ((doc as unknown as { lastAutoTable?: { finalY: number } }).lastAutoTable?.finalY ?? 90) + 8;
+  let y = ((doc as unknown as { lastAutoTable?: { finalY: number } }).lastAutoTable?.finalY ?? 110) + 8;
 
   const currGroups = new Map<string, number[]>();
   const catCounts = new Map<string, number>();
@@ -883,21 +1080,35 @@ export function buildJobPdfReportBuffer(data: JobExportData): Buffer {
 
   y = ((doc as unknown as { lastAutoTable?: { finalY: number } }).lastAutoTable?.finalY ?? y + 30) + 8;
 
-  autoTable(doc, {
-    startY: y,
-    head: [['Catégorie', 'Produits']],
-    body: Array.from(catCounts.entries()).slice(0, 12).map(([c, n]) => [c, String(n)]),
-    headStyles: { fillColor: [71, 85, 105] },
-    styles: { fontSize: 8.5 },
-  });
-
-  y = ((doc as unknown as { lastAutoTable?: { finalY: number } }).lastAutoTable?.finalY ?? y + 30) + 8;
+  if (catCounts.size > 0) {
+    autoTable(doc, {
+      startY: y,
+      head: [['Catégorie', 'Produits']],
+      body: Array.from(catCounts.entries())
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 12)
+        .map(([c, n]) => [c, String(n)]),
+      headStyles: { fillColor: [71, 85, 105] },
+      styles: { fontSize: 8.5 },
+    });
+    y = ((doc as unknown as { lastAutoTable?: { finalY: number } }).lastAutoTable?.finalY ?? y + 30) + 8;
+  }
 
   const sortedPrices = [...prices].filter((p) => p.price > 0).sort((a, b) => a.price - b.price);
   const prodById = new Map(products.map((p) => [p.id, p]));
   const extremeRows = [
-    ...sortedPrices.slice(0, 3).map((p) => ['Moins cher', prodById.get(p.product_id)?.name ?? `#${p.product_id}`, `${p.price.toFixed(2)} ${p.currency}`, p.platform]),
-    ...sortedPrices.slice(-3).reverse().map((p) => ['Plus cher', prodById.get(p.product_id)?.name ?? `#${p.product_id}`, `${p.price.toFixed(2)} ${p.currency}`, p.platform]),
+    ...sortedPrices.slice(0, 3).map((p) => [
+      'Moins cher',
+      (prodById.get(p.product_id)?.name ?? `#${p.product_id}`).slice(0, 68),
+      `${p.price.toFixed(2)} ${p.currency}`,
+      p.platform,
+    ]),
+    ...sortedPrices.slice(-3).reverse().map((p) => [
+      'Plus cher',
+      (prodById.get(p.product_id)?.name ?? `#${p.product_id}`).slice(0, 68),
+      `${p.price.toFixed(2)} ${p.currency}`,
+      p.platform,
+    ]),
   ];
   if (extremeRows.length > 0 && y < 250) {
     autoTable(doc, {
@@ -907,15 +1118,74 @@ export function buildJobPdfReportBuffer(data: JobExportData): Buffer {
       headStyles: { fillColor: [245, 158, 11] },
       styles: { fontSize: 8 },
     });
+    y = ((doc as unknown as { lastAutoTable?: { finalY: number } }).lastAutoTable?.finalY ?? y + 30) + 8;
   }
 
-  doc.setFontSize(8);
-  doc.setTextColor(100, 116, 139);
-  doc.text(
-    'Smart E-Commerce Intelligence — Données réelles issues de PostgreSQL/Neon. Aucune donnée synthétique.',
-    14,
-    290
-  );
+  if (products.length > 0) {
+    const latestPriceByProd = new Map<number, (typeof prices)[number]>();
+    for (const pr of [...prices].sort((a, b) => b.collected_at.localeCompare(a.collected_at))) {
+      if (!latestPriceByProd.has(pr.product_id)) latestPriceByProd.set(pr.product_id, pr);
+    }
+
+    if (y > 230) {
+      doc.addPage();
+      y = 18;
+    }
+
+    doc.setFontSize(11);
+    doc.setTextColor(15, 23, 42);
+    doc.text(
+      `Détail des produits collectés (${Math.min(products.length, 60)} / ${products.length})`,
+      14,
+      y
+    );
+
+    const detailRows = products.slice(0, 60).map((p, idx) => {
+      const pr = latestPriceByProd.get(p.id);
+      return [
+        String(idx + 1),
+        p.name.slice(0, 58),
+        p.category || 'Non classé',
+        pr && pr.price > 0 ? `${pr.price.toFixed(2)} ${pr.currency}` : 'N/A',
+        pr?.availability ?? 'unverified',
+      ];
+    });
+
+    autoTable(doc, {
+      startY: y + 4,
+      head: [['#', 'Produit', 'Catégorie', 'Prix', 'Disponibilité']],
+      body: detailRows,
+      headStyles: { fillColor: [30, 41, 59] },
+      styles: { fontSize: 7.5, cellPadding: 1.8 },
+      columnStyles: {
+        0: { cellWidth: 9 },
+        1: { cellWidth: 86 },
+        2: { cellWidth: 32 },
+        3: { cellWidth: 28 },
+        4: { cellWidth: 25 },
+      },
+    });
+  } else {
+    doc.setFontSize(9);
+    doc.setTextColor(100, 116, 139);
+    doc.text(
+      'Aucun produit collecté lors de cette exécution. Consultez le champ « Erreurs / Notes » ci-dessus pour le diagnostic.',
+      14,
+      Math.min(y + 4, 270)
+    );
+  }
+
+  const pageCount = doc.getNumberOfPages();
+  for (let i = 1; i <= pageCount; i++) {
+    doc.setPage(i);
+    doc.setFontSize(8);
+    doc.setTextColor(100, 116, 139);
+    doc.text(
+      `Smart E-Commerce Intelligence — Rapport PDF généré automatiquement (Job #${job.id}) · Page ${i}/${pageCount}`,
+      14,
+      290
+    );
+  }
 
   return Buffer.from(doc.output('arraybuffer'));
 }

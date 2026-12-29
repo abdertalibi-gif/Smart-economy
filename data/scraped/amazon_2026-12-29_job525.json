@@ -1,0 +1,128 @@
+{
+  "site": "amazon",
+  "source": "amazon",
+  "scraped_at": "2026-12-29T21:02:34.514Z",
+  "date": "2026-12-29",
+  "status": "completed",
+  "products_count": 13,
+  "products": [
+    {
+      "name": "Lenovo",
+      "price": 24849.35,
+      "currency": "USD",
+      "url": "https://www.amazon.com/Lenovo-Legion-Tower-5-2026-Desktop/dp/B0GNCFSYY7/ref=sr_1_1",
+      "image": "https://m.media-amazon.com/images/I/71tQ9R2N3mL._AC_UY218_.jpg",
+      "availability": "unverified",
+      "extracted_at": "2026-12-29T21:02:14.457Z"
+    },
+    {
+      "name": "Lenovo",
+      "price": 33132.5,
+      "currency": "USD",
+      "url": "https://www.amazon.com/Lenovo-Legion-Tower-5-2026-Desktop/dp/B0GNBYVFMY/ref=sr_1_2",
+      "image": "https://m.media-amazon.com/images/I/71tQ9R2N3mL._AC_UY218_.jpg",
+      "availability": "unverified",
+      "extracted_at": "2026-12-29T21:02:14.457Z"
+    },
+    {
+      "name": "Lenovo",
+      "price": 27955.53,
+      "currency": "USD",
+      "url": "https://www.amazon.com/Lenovo-Legion-Tower-5-2026-Desktop/dp/B0GNCFS1W1/ref=sr_1_4",
+      "image": "https://m.media-amazon.com/images/I/61WzNjhw-fL._AC_UY218_.jpg",
+      "availability": "unverified",
+      "extracted_at": "2026-12-29T21:02:14.457Z"
+    },
+    {
+      "name": "Prebuilt Gaming Desktop PC, AMD Ryzen 5 5600, GeForce RTX 3050 6GB,32GB DDR4 3200MHz RAM, 1TB NVMe SSD, ARGB Air Cooling, Wi-Fi,Tower Computer for Gaming, Streaming, Editing",
+      "price": 10353.84,
+      "currency": "USD",
+      "url": "https://www.amazon.com/SKYESEV-Desktop-Computer-RTX3050-Prebuilt/dp/B0FH43KBHL/ref=sr_1_5",
+      "image": "https://m.media-amazon.com/images/I/81mJcFv4L+L._AC_UY218_.jpg",
+      "availability": "unverified",
+      "extracted_at": "2026-12-29T21:02:14.457Z"
+    },
+    {
+      "name": "Lenovo",
+      "price": 51759.34,
+      "currency": "USD",
+      "url": "https://www.amazon.com/Lenovo-Legion-Gaming-GeForce-500nits/dp/B0F3GJ3VBD/ref=sr_1_7",
+      "image": "https://m.media-amazon.com/images/I/71JBurTGwtL._AC_UY218_.jpg",
+      "availability": "unverified",
+      "extracted_at": "2026-12-29T21:02:14.457Z"
+    },
+    {
+      "name": "Lenovo",
+      "price": 32614.8,
+      "currency": "USD",
+      "url": "https://www.amazon.com/Lenovo-30IAS10-90YA0012US-Desktop-Computer/dp/B0FB1FRL2F/ref=sr_1_8",
+      "image": "https://m.media-amazon.com/images/I/51fFB-0DowL._AC_UY218_.jpg",
+      "availability": "unverified",
+      "extracted_at": "2026-12-29T21:02:14.457Z"
+    },
+    {
+      "name": "TOPGRO",
+      "price": 15520.55,
+      "currency": "USD",
+      "url": "https://www.amazon.com/TOPGRO-i9-13900H-Computer-DDR5-5200-Adjustable/dp/B0D8BBF849/ref=sr_1_14",
+      "image": "https://m.media-amazon.com/images/I/71f2Og0hhwL._AC_UY218_.jpg",
+      "availability": "unverified",
+      "extracted_at": "2026-12-29T21:02:14.457Z"
+    },
+    {
+      "name": "VIPRTECH",
+      "price": 12631.7,
+      "currency": "USD",
+      "url": "https://www.amazon.com/VIPRTECH-Stryker-Gaming-Ryzen-Arctic/dp/B0F1W3T2Q2/ref=sr_1_15",
+      "image": "https://m.media-amazon.com/images/I/71RHFTcFkvL._AC_UY218_.jpg",
+      "availability": "unverified",
+      "extracted_at": "2026-12-29T21:02:14.457Z"
+    },
+    {
+      "name": "STGAubron",
+      "price": 5694.56,
+      "currency": "USD",
+      "url": "https://www.amazon.com/STGAubron-Gaming-Desktop-Computer-Windows/dp/B0G3Q567RR/ref=sr_1_16",
+      "image": "https://m.media-amazon.com/images/I/81D8YJ4Fb1L._AC_UY218_.jpg",
+      "availability": "unverified",
+      "extracted_at": "2026-12-29T21:02:14.457Z"
+    },
+    {
+      "name": "ASUS",
+      "price": 28980.68,
+      "currency": "USD",
+      "url": "https://www.amazon.com/ASUS-Gamers-Ryzen-9955HX3D-Laptop/dp/B0GQDGVMDV/ref=sr_1_17",
+      "image": "https://m.media-amazon.com/images/I/71zz8AyGflL._AC_UY218_.jpg",
+      "availability": "unverified",
+      "extracted_at": "2026-12-29T21:02:14.457Z"
+    },
+    {
+      "name": "ROG NUC (2025) Gaming Mini PC, Intel® Core™ Ultra 9 ARL-HX, 32GB DDR5",
+      "price": 40370.01,
+      "currency": "USD",
+      "url": "https://www.amazon.com/NVIDIA%C2%AE-MobileGPU-ThunderboltTM-Triple-Fan-Lighting/dp/B0FLBYKK6Q/ref=sr_1_19",
+      "image": "https://m.media-amazon.com/images/I/715gvk7Sz-L._AC_UY218_.jpg",
+      "availability": "unverified",
+      "extracted_at": "2026-12-29T21:02:14.457Z"
+    },
+    {
+      "name": "Lenovo",
+      "price": 77644.19,
+      "currency": "USD",
+      "url": "https://www.amazon.com/Lenovo-Legion-High-Performance-i9-14900HX-GeForce/dp/B0D2PJ179T/ref=sr_1_20",
+      "image": "https://m.media-amazon.com/images/I/71lqSQ4FHTL._AC_UY218_.jpg",
+      "availability": "unverified",
+      "extracted_at": "2026-12-29T21:02:14.457Z"
+    },
+    {
+      "name": "msi",
+      "price": 21732.92,
+      "currency": "USD",
+      "url": "https://www.amazon.com/MSI-Codex-Gaming-Desktop-A8NVP-436US/dp/B0F15TM77B/ref=sr_1_27",
+      "image": "https://m.media-amazon.com/images/I/71Z1Bk+8Z4L._AC_UY218_.jpg",
+      "availability": "unverified",
+      "extracted_at": "2026-12-29T21:02:14.457Z"
+    }
+  ],
+  "errors": []
+}

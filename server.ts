@@ -4,6 +4,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
 import { apiRouter } from './server/apiRouter';
+import { hydrateStoreFromPg } from './server/dataStore';
+import { trainAllMlModels } from './server/mlEngine';
+import { getPgPool, reconcileStalePgJobs } from './server/realtimeScraping';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -19,6 +22,22 @@ if (!DATABASE_URL || DATABASE_URL.toLowerCase().startsWith('sqlite')) {
 }
 
 async function bootstrap(): Promise<void> {
+  const pool = getPgPool();
+  if (pool) {
+    try {
+      await reconcileStalePgJobs();
+      const hydrated = await hydrateStoreFromPg(pool);
+      if (hydrated.products > 0 || hydrated.prices > 0) {
+        console.log(
+          `[server] Hydrated live store from PostgreSQL: ${hydrated.products} products, ${hydrated.prices} prices, ${hydrated.sellers} sellers, ${hydrated.reviews} reviews, ${hydrated.scrapingJobs} jobs.`
+        );
+      }
+      trainAllMlModels();
+    } catch (err) {
+      console.warn('[server] Failed to hydrate store from PostgreSQL at startup:', err instanceof Error ? err.message : err);
+    }
+  }
+
   const app = express();
 
   const allowedOrigins = (process.env.ALLOWED_ORIGINS || process.env.CORS_ORIGINS || 'http://localhost:3000,http://127.0.0.1:3000')
@@ -50,6 +69,7 @@ async function bootstrap(): Promise<void> {
     const vite = await createViteServer({
       server: {
         middlewareMode: true,
+        allowedHosts: true,
         hmr: process.env.DISABLE_HMR !== 'true',
       },
       appType: 'spa',

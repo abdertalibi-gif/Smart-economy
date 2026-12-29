@@ -1,4 +1,7 @@
 import crypto from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
+import { Readable } from 'node:stream';
 import express, { type NextFunction, type Request, type Response } from 'express';
 import * as cheerio from 'cheerio';
 import {
@@ -34,6 +37,7 @@ import {
 import {
   cancelOrResetJob,
   DuplicateActiveJobError,
+  findJobPdfReport,
   getActiveJobForSource,
   getDatabaseHealthStatus,
   getScrapingJobDetail,
@@ -42,8 +46,10 @@ import {
   InvalidSourceError,
   listActiveScrapingJobs,
   listAllScrapingJobs,
+  listGeneratedJobPdfReports,
   mapMonitorStatus,
   reconcileStalePgJobs,
+  REPORTS_DIR,
   startScrapingJob,
   subscribeJobEvents,
   type ScrapingEventPayload,
@@ -89,6 +95,22 @@ function requireScraperAuth(req: Request, res: Response, next: NextFunction): vo
   next();
 }
 
+function getAmazonOriginalApiUrl(): string {
+  const configuredBase = (
+    process.env.PYTHON_API_BASE_URL ||
+    process.env.VITE_API_PROXY_TARGET ||
+    'http://127.0.0.1:8001'
+  ).trim();
+  const url = new URL(configuredBase);
+  if (url.protocol !== 'http:' && url.protocol !== 'https:') {
+    throw new Error('PYTHON_API_BASE_URL doit utiliser HTTP ou HTTPS.');
+  }
+
+  const basePath = url.pathname.replace(/\/+$/, '');
+  const apiPath = basePath.endsWith('/api/v1') ? basePath : `${basePath}/api/v1`;
+  return `${url.origin}${apiPath}/scraping/amazon/original`;
+}
+
 // --- Health & Live Version ---
 
 apiRouter.get('/health', async (_req: Request, res: Response) => {
@@ -107,7 +129,7 @@ apiRouter.get('/health', async (_req: Request, res: Response) => {
 apiRouter.get('/live/version', (_req: Request, res: Response) => {
   res.json({
     fingerprint: dataStore.getFingerprint(),
-    database: 'processed_dataset_store',
+    database: getPgPool() ? 'postgresql_neon' : 'processed_dataset_store',
     server_time: new Date().toISOString(),
     changes: {
       products: { rows: dataStore.products.length },
@@ -1069,10 +1091,23 @@ apiRouter.get('/reviews', (req: Request, res: Response) => {
     return;
   }
   const platform = typeof req.query.platform === 'string' ? req.query.platform.trim() : '';
+  const sentimentFilter = typeof req.query.sentiment === 'string' ? req.query.sentiment.trim().toLowerCase() : '';
   const page = Math.max(1, Number(req.query.page) || 1);
   const pageSize = Math.min(100, Math.max(1, Number(req.query.page_size) || 10));
 
-  let revs = dataStore.reviews.filter((r) => r.verification_status === 'verified');
+  const sentimentByReviewId = new Map<number, string>();
+  if (mlState.sentimentStatus === 'ready') {
+    for (const pred of mlState.sentimentPredictions) {
+      sentimentByReviewId.set(pred.review_id, pred.sentiment);
+    }
+  }
+
+  let revs = dataStore.reviews
+    .filter((r) => r.verification_status === 'verified')
+    .map((r) => ({
+      ...r,
+      sentiment_label: sentimentByReviewId.get(r.id) ?? null,
+    }));
   if (search) {
     revs = revs.filter(
       (r) =>
@@ -1089,6 +1124,9 @@ apiRouter.get('/reviews', (req: Request, res: Response) => {
   }
   if (platform) {
     revs = revs.filter((r) => r.platform.toLowerCase() === platform.toLowerCase());
+  }
+  if (sentimentFilter && sentimentFilter !== 'all') {
+    revs = revs.filter((r) => r.sentiment_label === sentimentFilter);
   }
 
   const total = revs.length;
@@ -1316,7 +1354,7 @@ const SOURCES_META = [
     base_url: 'https://www.jumia.ma',
     automation_policy:
       'robots.txt autorise la collecte (<200 req/min) avec User-Agent identifié · Arrêt sur challenge anti-bot',
-    scraper_mode: 'JumiaScraper (Dataset CSV vérifié)',
+    scraper_mode: 'JumiaScraper (LIVE HTTP + Dataset vérifié)',
     is_executable: true,
     enabled: true,
     interval_seconds: 300,
@@ -1656,6 +1694,50 @@ apiRouter.post('/scraping/jobs/start', requireScraperAuth, async (req: Request, 
       return;
     }
     res.status(500).json({ detail: err instanceof Error ? err.message : 'Erreur scraping.' });
+  }
+});
+
+apiRouter.post('/scraping/amazon/original', requireScraperAuth, async (req: Request, res: Response) => {
+  const contentType = req.get('content-type') || '';
+  if (!contentType.toLowerCase().startsWith('multipart/form-data;')) {
+    res.status(400).json({ detail: 'Le formulaire Amazon Original doit être envoyé en multipart/form-data.' });
+    return;
+  }
+
+  let upstreamUrl: string;
+  try {
+    upstreamUrl = getAmazonOriginalApiUrl();
+  } catch (err) {
+    res.status(500).json({
+      detail: err instanceof Error ? err.message : 'Configuration de l’API Python invalide.',
+    });
+    return;
+  }
+
+  const headers = new Headers({ 'Content-Type': contentType });
+  const authorization = req.get('authorization');
+  const apiKey = req.get('x-api-key');
+  if (authorization) headers.set('Authorization', authorization);
+  if (apiKey) headers.set('X-API-Key', apiKey);
+
+  try {
+    const requestInit: RequestInit & { duplex: 'half' } = {
+      method: 'POST',
+      headers,
+      body: Readable.toWeb(req) as unknown as BodyInit,
+      duplex: 'half',
+      signal: AbortSignal.timeout(120_000),
+    };
+    const upstreamResponse = await fetch(upstreamUrl, requestInit);
+    const responseBody = await upstreamResponse.arrayBuffer();
+    const responseContentType = upstreamResponse.headers.get('content-type');
+    if (responseContentType) res.set('Content-Type', responseContentType);
+    res.status(upstreamResponse.status).send(Buffer.from(responseBody));
+  } catch (err) {
+    console.error('[api] Amazon Original Python API proxy failed:', err);
+    res.status(502).json({
+      detail: 'Impossible de joindre le backend Python pour Amazon Original. Vérifiez PYTHON_API_BASE_URL et le démarrage du service.',
+    });
   }
 });
 
@@ -2140,14 +2222,34 @@ apiRouter.post('/ml/train', requireScraperAuth, (_req: Request, res: Response) =
 
 // --- Reports ---
 
-async function loadJobExportData(jobId: number): Promise<{ data?: JobExportData; errorStatus?: number; errorDetail?: string }> {
+async function loadJobExportData(
+  jobId: number,
+  options?: { allowAllFinished?: boolean }
+): Promise<{ data?: JobExportData; errorStatus?: number; errorDetail?: string }> {
   const detail = await getScrapingJobDetail(jobId, 0);
   if (!detail) {
     return { errorStatus: 404, errorDetail: `Job de scraping #${jobId} introuvable.` };
   }
 
   const allowedStatuses = new Set(['completed', 'partial_success']);
-  if (!allowedStatuses.has(detail.status)) {
+  if (options?.allowAllFinished) {
+    if (detail.status === 'running') {
+      return {
+        errorStatus: 409,
+        errorDetail: `Rapport PDF indisponible tant que le job #${jobId} est encore en cours d'exécution.`,
+      };
+    }
+    if (!allowedStatuses.has(detail.status)) {
+      return {
+        data: {
+          job: detail,
+          products: [],
+          prices: [],
+          observations: [],
+        },
+      };
+    }
+  } else if (!allowedStatuses.has(detail.status)) {
     return {
       errorStatus: 409,
       errorDetail: `Export indisponible pour un job en statut '${detail.status}'. Seuls les jobs SUCCESS et PARTIAL_SUCCESS sont exportables.`,
@@ -2159,14 +2261,60 @@ async function loadJobExportData(jobId: number): Promise<{ data?: JobExportData;
 
   if (pool) {
     try {
-      const obsRes = await pool.query(
-        `SELECT id, source, observed_url, observed_price, currency, availability, status, observed_at
-         FROM verification_observations
-         WHERE scraping_job_id = $1
-         ORDER BY observed_at DESC
-         LIMIT 2000`,
-        [jobId]
+      const schemaRes = await pool.query(
+        `SELECT table_name, column_name
+         FROM information_schema.columns
+         WHERE table_schema = current_schema()
+           AND table_name IN ('products', 'categories', 'verification_observations')`
       );
+      const colsByTable = new Map<string, Set<string>>();
+      for (const row of schemaRes.rows as Array<{ table_name: string; column_name: string }>) {
+        const t = String(row.table_name || '').toLowerCase();
+        const c = String(row.column_name || '').toLowerCase();
+        if (!colsByTable.has(t)) colsByTable.set(t, new Set());
+        colsByTable.get(t)!.add(c);
+      }
+      const hasCol = (table: string, col: string) => colsByTable.get(table)?.has(col) ?? false;
+
+      let obsRows: Record<string, unknown>[] = [];
+      if (colsByTable.has('verification_observations')) {
+        const jobCol = hasCol('verification_observations', 'job_id')
+          ? 'job_id'
+          : hasCol('verification_observations', 'scraping_job_id')
+            ? 'scraping_job_id'
+            : null;
+        if (jobCol) {
+          const urlCol = hasCol('verification_observations', 'observed_url')
+            ? 'observed_url'
+            : hasCol('verification_observations', 'source_url')
+              ? 'source_url'
+              : 'NULL';
+          const priceCol = hasCol('verification_observations', 'observed_price')
+            ? 'observed_price'
+            : hasCol('verification_observations', 'price')
+              ? 'price'
+              : 'NULL';
+          const availCol = hasCol('verification_observations', 'availability') ? 'availability' : 'NULL';
+          const statusCol = hasCol('verification_observations', 'status')
+            ? 'status'
+            : hasCol('verification_observations', 'comparison_result')
+              ? 'comparison_result'
+              : hasCol('verification_observations', 'verification_status')
+                ? 'verification_status'
+                : "''";
+          const obsRes = await pool.query(
+            `SELECT id, source, ${urlCol} AS observed_url, ${priceCol} AS observed_price,
+                    currency, ${availCol} AS availability, ${statusCol} AS status, observed_at
+             FROM verification_observations
+             WHERE ${jobCol} = $1
+             ORDER BY observed_at DESC
+             LIMIT 2000`,
+            [jobId]
+          );
+          obsRows = obsRes.rows as Record<string, unknown>[];
+        }
+      }
+
       const prRes = await pool.query(
         `SELECT ph.id, ph.product_id, s.name AS seller_name, s.platform, ph.price, ph.currency,
                 ph.availability, ph.source, ph.source_url, ph.verification_status, ph.collected_at
@@ -2177,11 +2325,19 @@ async function loadJobExportData(jobId: number): Promise<{ data?: JobExportData;
          LIMIT 1000`,
         [src]
       );
+
+      const useCatJoin = !hasCol('products', 'category') && hasCol('products', 'category_id') && colsByTable.has('categories');
+      const catExpr = hasCol('products', 'category')
+        ? `COALESCE(NULLIF(TRIM(p.category), ''), 'Non classé')`
+        : useCatJoin
+          ? `COALESCE(NULLIF(TRIM(c.name), ''), 'Non classé')`
+          : `'Non classé'`;
+      const catJoin = useCatJoin ? 'LEFT JOIN categories c ON c.id = p.category_id' : '';
       const prodRes = await pool.query(
-        `SELECT p.id, p.name, p.brand, p.model_ref, COALESCE(c.name, 'Non classé') AS category,
+        `SELECT p.id, p.name, p.brand, p.model_ref, ${catExpr} AS category,
                 p.source, p.source_url, p.created_at
          FROM products p
-         LEFT JOIN categories c ON c.id = p.category_id
+         ${catJoin}
          WHERE LOWER(p.source) = $1
          ORDER BY p.id DESC
          LIMIT 1000`,
@@ -2214,11 +2370,11 @@ async function loadJobExportData(jobId: number): Promise<{ data?: JobExportData;
             verification_status: String(r.verification_status ?? 'verified'),
             collected_at: r.collected_at instanceof Date ? r.collected_at.toISOString() : String(r.collected_at ?? ''),
           })),
-          observations: obsRes.rows.map((r) => ({
+          observations: obsRows.map((r) => ({
             id: Number(r.id),
             source: String(r.source ?? src),
             observed_url: r.observed_url ? String(r.observed_url) : null,
-            observed_price: r.observed_price !== null ? Number(r.observed_price) : null,
+            observed_price: r.observed_price !== null && r.observed_price !== undefined ? Number(r.observed_price) : null,
             currency: r.currency ? String(r.currency) : null,
             availability: r.availability ? String(r.availability) : null,
             status: String(r.status ?? ''),
@@ -2259,21 +2415,49 @@ apiRouter.get('/scraping/jobs/:jobId/export/excel', async (req: Request, res: Re
   res.send(buffer);
 });
 
+apiRouter.get('/scraping/reports', (_req: Request, res: Response) => {
+  const reports = listGeneratedJobPdfReports();
+  res.json({ total: reports.length, reports });
+});
+
 apiRouter.get('/scraping/jobs/:jobId/export/pdf', async (req: Request, res: Response) => {
   const jobId = Number(req.params.jobId);
-  if (!Number.isFinite(jobId) || jobId <= 0) {
+  if (!Number.isInteger(jobId) || jobId <= 0) {
     res.status(400).json({ detail: 'Identifiant de job invalide.' });
     return;
   }
-  const loaded = await loadJobExportData(jobId);
+
+  const cached = findJobPdfReport(jobId);
+  if (cached) {
+    const buffer = fs.readFileSync(cached.filePath);
+    res.setHeader('Content-Type', 'application/pdf');
+    res.setHeader('Content-Disposition', `attachment; filename="${cached.filename}"`);
+    res.setHeader('Access-Control-Expose-Headers', 'Content-Disposition');
+    res.send(buffer);
+    return;
+  }
+
+  const loaded = await loadJobExportData(jobId, { allowAllFinished: true });
   if (loaded.errorStatus || !loaded.data) {
     res.status(loaded.errorStatus ?? 500).json({ detail: loaded.errorDetail ?? 'Erreur export PDF.' });
     return;
   }
   const buffer = buildJobPdfReportBuffer(loaded.data);
-  const filename = `scraping_job_${jobId}_${loaded.data.job.source}.pdf`;
+  const safeSrc = String(loaded.data.job.source || 'source')
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9_-]+/g, '_');
+  const dateStr = (loaded.data.job.finished_at || loaded.data.job.started_at || new Date().toISOString()).slice(0, 10);
+  const filename = `scraping_job_${jobId}_${safeSrc}_${dateStr}.pdf`;
+  try {
+    if (!fs.existsSync(REPORTS_DIR)) fs.mkdirSync(REPORTS_DIR, { recursive: true });
+    fs.writeFileSync(path.join(REPORTS_DIR, filename), buffer);
+  } catch {
+    // Non-fatal: still stream the generated PDF response
+  }
   res.setHeader('Content-Type', 'application/pdf');
   res.setHeader('Content-Disposition', `attachment; filename="${filename}"`);
+  res.setHeader('Access-Control-Expose-Headers', 'Content-Disposition');
   res.send(buffer);
 });
 

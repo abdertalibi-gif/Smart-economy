@@ -4,10 +4,13 @@ import fs from 'node:fs';
 import net from 'node:net';
 import os from 'node:os';
 import path from 'node:path';
+import { spawn } from 'node:child_process';
 import { EventEmitter } from 'node:events';
 import * as cheerio from 'cheerio';
 import { Pool, type PoolClient } from 'pg';
 import { dataStore, normalizeCategory, sanitizePublicUrl, type ScrapingJobRecord } from './dataStore';
+import { trainAllMlModels } from './mlEngine';
+import { buildJobPdfReportBuffer, type JobExportData } from './reportBuilder';
 
 export type ScrapingSourceId = 'amazon' | 'jumia' | 'ultrapc';
 
@@ -288,20 +291,31 @@ loadRuntimeJournal();
 
 export async function reconcileStalePgJobs(): Promise<number> {
   const pool = getPgPool();
-  if (!pool) return 0;
-  try {
-    const res = await pgSafeQuery(
-      pool,
-      `UPDATE scraping_jobs
-       SET status = 'interrupted',
-           finished_at = NOW(),
-           errors = COALESCE(errors, 'Collecte interrompue suite au redémarrage du serveur.')
-       WHERE status = 'running'`
-    );
-    return res.rowCount ?? 0;
-  } catch {
-    return 0;
+  const nowIso = new Date().toISOString();
+  let updated = 0;
+  if (pool) {
+    try {
+      const res = await pgSafeQuery(
+        pool,
+        `UPDATE scraping_jobs
+         SET status = 'interrupted',
+             finished_at = NOW(),
+             errors = COALESCE(errors, 'Collecte interrompue suite au redémarrage du serveur.')
+         WHERE status = 'running'`
+      );
+      updated = res.rowCount ?? 0;
+    } catch {
+      updated = 0;
+    }
   }
+  for (const job of dataStore.scrapingJobs) {
+    if (job.status === 'running') {
+      job.status = 'interrupted';
+      job.finished_at = job.finished_at || nowIso;
+      job.errors = job.errors || 'Collecte interrompue suite au redémarrage du serveur.';
+    }
+  }
+  return updated;
 }
 
 if (process.env.NODE_ENV !== 'test' && !process.env.VITEST) {
@@ -509,7 +523,11 @@ function containsBotChallenge(html: string): boolean {
     lower.includes('captcha') ||
     lower.includes('robot check') ||
     lower.includes('cf-browser-verification') ||
-    lower.includes('are you a human')
+    lower.includes('are you a human') ||
+    lower.includes('awswafcookiedomainlist') ||
+    lower.includes('awswaf') ||
+    lower.includes('gokuprops') ||
+    lower.includes('validate.perfdrive')
   );
 }
 
@@ -1188,6 +1206,7 @@ async function persistCandidateToPg(
   sourceStatus: string
 ): Promise<{
   productId: number;
+  sellerId: number;
   priceChanged: boolean;
   previousPrice: number | null;
   comparisonResult: string | null;
@@ -1307,6 +1326,7 @@ async function persistCandidateToPg(
     await client.query('COMMIT');
     return {
       productId,
+      sellerId,
       priceChanged: hadPrevious && isChanged,
       previousPrice,
       comparisonResult,
@@ -1321,35 +1341,56 @@ async function persistCandidateToPg(
 
 function persistCandidateInMemory(
   source: ScrapingSourceId,
-  item: ScrapedCandidate
+  item: ScrapedCandidate,
+  ids?: { productId?: number; sellerId?: number }
 ): { productId: number; priceChanged: boolean; previousPrice: number | null } {
-  let prod = dataStore.products.find((p) => p.model_ref === item.model_ref);
+  const safeSourceUrl = sanitizePublicUrl(item.source_url);
+  const safeImageUrl = sanitizePublicUrl(item.image_url);
+  let prod =
+    (ids?.productId ? dataStore.products.find((p) => p.id === ids.productId) : undefined) ||
+    dataStore.products.find((p) => p.model_ref === item.model_ref);
   if (!prod) {
-    const nextProdId = dataStore.products.reduce((m, p) => Math.max(m, p.id), 0) + 1;
+    const targetProdId =
+      ids?.productId && ids.productId > 0
+        ? ids.productId
+        : dataStore.products.reduce((m, p) => Math.max(m, p.id), 0) + 1;
     prod = {
-      id: nextProdId,
+      id: targetProdId,
       name: item.name,
       brand: item.brand,
       model_ref: item.model_ref,
       category: normalizeCategory(item.category),
       description: item.description,
-      image_url: item.image_url,
+      image_url: safeImageUrl,
       source,
-      source_url: sanitizePublicUrl(item.source_url),
+      source_url: safeSourceUrl,
       created_at: item.collected_at,
-      url_is_valid: true,
+      url_is_valid: safeSourceUrl !== null,
       is_duplicate_name: false,
     };
     dataStore.products.push(prod);
+  } else {
+    if (safeImageUrl) prod.image_url = safeImageUrl;
+    if (safeSourceUrl) {
+      prod.source_url = safeSourceUrl;
+      prod.url_is_valid = true;
+    }
+    if (item.category) prod.category = normalizeCategory(item.category);
+    if (item.description && !prod.description) prod.description = item.description;
   }
 
-  let seller = dataStore.sellers.find(
-    (s) => s.name === item.seller_name && s.platform === item.platform
-  );
+  let seller =
+    (ids?.sellerId ? dataStore.sellers.find((s) => s.id === ids.sellerId) : undefined) ||
+    dataStore.sellers.find(
+      (s) => s.name === item.seller_name && s.platform === item.platform
+    );
   if (!seller) {
-    const nextSelId = dataStore.sellers.reduce((m, s) => Math.max(m, s.id), 0) + 1;
+    const targetSelId =
+      ids?.sellerId && ids.sellerId > 0
+        ? ids.sellerId
+        : dataStore.sellers.reduce((m, s) => Math.max(m, s.id), 0) + 1;
     seller = {
-      id: nextSelId,
+      id: targetSelId,
       name: item.seller_name,
       platform: item.platform,
       website_url: item.website_url,
@@ -1463,16 +1504,36 @@ async function executeJob(
           productsCollected: 0,
         });
       }
+      const finishedIso = new Date().toISOString();
       entry.record.errors = msg;
+      let pdfMeta: { filename: string; filePath: string; url: string } | null = null;
+      try {
+        pdfMeta = exportJobReportToPdf({
+          job: entry.record,
+          status: rawStatus,
+          monitorStatus: monStatus,
+          counters,
+          products: [],
+          errors,
+          finishedAt: finishedIso,
+        });
+      } catch (pdfErr) {
+        console.warn(`[ScrapingService] Failed to auto-generate PDF report for job ${jobId}:`, pdfErr);
+      }
       emitJobEvent(jobId, {
         event: 'job_completed',
         source,
         status: rawStatus,
         monitorStatus: monStatus,
-        activity: msg,
+        activity: pdfMeta ? `${msg} · Rapport PDF généré` : msg,
         counters,
         progress: makeProgress(0, null, false),
-        data: { errors, robots_status: robots.status },
+        data: {
+          errors,
+          robots_status: robots.status,
+          ...(pdfMeta ? { report_pdf_url: pdfMeta.url, report_pdf_filename: pdfMeta.filename } : {}),
+        },
+        timestamp: finishedIso,
       });
       return entry.record;
     }
@@ -1487,6 +1548,181 @@ async function executeJob(
     let rawScrapeStatus = 'completed';
     const delayMs = minDelayOverrideMs ?? 350;
 
+    if (source === 'amazon' && !customHttpFetcher) {
+      let marketplace: 'fr' | 'com' = 'fr';
+      let query = 'laptop';
+      try {
+        const u = new URL(startUrl);
+        if (u.hostname.toLowerCase().includes('amazon.com')) {
+          marketplace = 'com';
+        }
+        const qParam = u.searchParams.get('k');
+        if (qParam && qParam.trim()) {
+          query = qParam.trim().replace(/\+/g, ' ');
+        }
+      } catch {
+        // garde les valeurs par défaut fr / laptop
+      }
+
+      const outputPrefix = 'amazon_produits_15pages';
+      const pythonExe = path.resolve(process.cwd(), 'backend', '.venv', 'Scripts', 'python.exe');
+      const scriptPath = path.resolve(process.cwd(), 'backend', 'amazon_scraper_15p.py');
+      const jsonOutputPath = path.resolve(process.cwd(), 'data', `${outputPrefix}.json`);
+      const args = [
+        scriptPath,
+        '--query',
+        query,
+        '--pages',
+        String(Math.max(1, Math.min(15, maxPages))),
+        '--marketplace',
+        marketplace,
+        '--output',
+        outputPrefix,
+      ];
+
+      emitJobEvent(jobId, {
+        event: 'page_visited',
+        source,
+        status: 'running',
+        monitorStatus: 'RUNNING',
+        activity: `Lancement Selenium Edge (${marketplace.toUpperCase()}) : "${query}" (${maxPages} page(s))`,
+        counters,
+        progress: makeProgress(0, maxPages, true),
+        data: { marketplace, query, max_pages: maxPages },
+      });
+
+      const exitCode = await new Promise<number>((resolve) => {
+        const child = spawn(pythonExe, args, {
+          cwd: process.cwd(),
+          windowsHide: true,
+        });
+
+        let stdoutBuf = '';
+        const handleLine = (line: string, isErr = false) => {
+          const clean = line.trim();
+          if (!clean) return;
+          const pageMatch = clean.match(/^\[Page\s+(\d+)\/(\d+)\]/i);
+          if (pageMatch) {
+            const pNum = Number(pageMatch[1]);
+            const pTot = Number(pageMatch[2]);
+            counters.pages_visited = Math.max(counters.pages_visited, pNum);
+            emitJobEvent(jobId, {
+              event: 'page_visited',
+              source,
+              status: 'running',
+              monitorStatus: 'RUNNING',
+              activity: clean,
+              counters,
+              progress: makeProgress(pNum, pTot, true),
+            });
+            return;
+          }
+          if (/captcha/i.test(clean)) {
+            errors.push(clean);
+            emitJobEvent(jobId, {
+              event: 'warning',
+              source,
+              status: 'running',
+              monitorStatus: 'RUNNING',
+              activity: clean,
+              counters,
+              progress: makeProgress(counters.pages_visited, maxPages, true),
+            });
+            return;
+          }
+          if (isErr || /erreur/i.test(clean)) {
+            errors.push(clean);
+            emitJobEvent(jobId, {
+              event: 'warning',
+              source,
+              status: 'running',
+              monitorStatus: 'RUNNING',
+              activity: clean,
+              counters,
+              progress: makeProgress(counters.pages_visited, maxPages, true),
+            });
+            return;
+          }
+          emitJobEvent(jobId, {
+            event: 'page_visited',
+            source,
+            status: 'running',
+            monitorStatus: 'RUNNING',
+            activity: clean,
+            counters,
+            progress: makeProgress(counters.pages_visited, maxPages, true),
+          });
+        };
+
+        child.stdout.on('data', (chunk: Buffer) => {
+          stdoutBuf += chunk.toString('utf-8');
+          const lines = stdoutBuf.split(/\r?\n/);
+          stdoutBuf = lines.pop() ?? '';
+          for (const l of lines) handleLine(l, false);
+        });
+        child.stderr.on('data', (chunk: Buffer) => {
+          const lines = chunk.toString('utf-8').split(/\r?\n/);
+          for (const l of lines) handleLine(l, true);
+        });
+        child.on('error', (err) => {
+          errors.push(`Impossible de lancer Python Selenium : ${err.message}`);
+          resolve(1);
+        });
+        child.on('close', (code) => {
+          if (stdoutBuf.trim()) handleLine(stdoutBuf, false);
+          resolve(code ?? 1);
+        });
+      });
+
+      const baseHost = marketplace === 'com' ? 'https://www.amazon.com' : 'https://www.amazon.fr';
+      const defaultCurrency = marketplace === 'com' ? 'USD' : 'EUR';
+      const sellerName = marketplace === 'com' ? 'Amazon US' : 'Amazon EU Sarl';
+      const nowIso = new Date().toISOString();
+
+      if (fs.existsSync(jsonOutputPath)) {
+        try {
+          const rawArr = JSON.parse(fs.readFileSync(jsonOutputPath, 'utf-8')) as Array<Record<string, unknown>>;
+          for (const row of rawArr) {
+            const asin = String(row.asin ?? '').trim().toUpperCase();
+            const title = String(row.title ?? '').trim();
+            const rawPrice = Number(row.price ?? row.price_eur);
+            if (!asin || !title || !Number.isFinite(rawPrice) || rawPrice <= 0) {
+              counters.rejected_count += 1;
+              continue;
+            }
+            const currency = String(row.currency ?? defaultCurrency).toUpperCase();
+            const srcUrl =
+              sanitizePublicUrl(typeof row.url === 'string' ? row.url : null) ??
+              `${baseHost}/dp/${asin}`;
+            collected.push({
+              name: title,
+              brand: 'Non spécifiée',
+              model_ref: `ASIN-${asin}`,
+              category: 'Informatique',
+              price: rawPrice,
+              currency,
+              seller_name: sellerName,
+              platform: 'Amazon',
+              website_url: baseHost,
+              source_url: srcUrl,
+              availability: 'unverified',
+              description: null,
+              image_url: sanitizePublicUrl(typeof row.image_url === 'string' ? row.image_url : null),
+              collected_at: nowIso,
+            });
+          }
+        } catch (parseErr) {
+          errors.push(`Lecture JSON Amazon échouée : ${parseErr instanceof Error ? parseErr.message : String(parseErr)}`);
+        }
+      }
+
+      if (collected.length === 0) {
+        const hasCaptcha = errors.some((e) => /captcha/i.test(e));
+        rawScrapeStatus = hasCaptcha ? 'blocked_policy' : exitCode === 0 ? 'empty' : 'source_unavailable';
+      } else {
+        rawScrapeStatus = errors.length > 0 ? 'partial_success' : 'completed';
+      }
+    } else {
     for (let pageIdx = 0; pageIdx < maxPages; pageIdx++) {
       if (!currentUrl) break;
       if (pageIdx > 0 && delayMs > 0) {
@@ -1494,7 +1730,12 @@ async function executeJob(
       }
 
       try {
-        const resp = await performHttpGet(currentUrl, domains, 12_000);
+        let resp = await performHttpGet(currentUrl, domains, 12_000);
+        // One polite retry for transient 502/503/504 responses on live HTTP (skipped when custom test fetcher is active)
+        if (!customHttpFetcher && (resp.status === 502 || resp.status === 503 || resp.status === 504)) {
+          await new Promise((r) => setTimeout(r, 900));
+          resp = await performHttpGet(currentUrl, domains, 12_000);
+        }
         if (resp.status === 429) {
           const msg = `Limitation HTTP 429 détectée sur ${source} (${currentUrl}).`;
           errors.push(msg);
@@ -1512,7 +1753,10 @@ async function executeJob(
           break;
         }
         if (resp.status === 401 || resp.status === 403) {
-          const msg = `Accès bloqué par la source (HTTP ${resp.status}) sur ${currentUrl}.`;
+          const msg =
+            source === 'amazon' || source === 'jumia'
+              ? `Accès bloqué par la source (HTTP ${resp.status}) sur ${currentUrl} — protection anti-bot active depuis ce serveur. Utilisez l’import manuel (.html, .json, .csv) ou réessayez plus tard.`
+              : `Accès bloqué par la source (HTTP ${resp.status}) sur ${currentUrl}.`;
           errors.push(msg);
           rawScrapeStatus = collected.length > 0 ? 'partial_success' : 'blocked_policy';
           emitJobEvent(jobId, {
@@ -1528,7 +1772,10 @@ async function executeJob(
           break;
         }
         if (resp.status >= 400) {
-          const msg = `Erreur HTTP ${resp.status} sur ${currentUrl}.`;
+          const msg =
+            source === 'amazon' && resp.status === 503
+              ? `Erreur HTTP 503 sur ${currentUrl}. Amazon limite temporairement les requêtes HTTP automatisées depuis l’IP du serveur (anti-bot / AWS WAF). Option immédiate sans API : importez un fichier local (.html, .json ou .csv) dans Sources de données, ou réessayez plus tard.`
+              : `Erreur HTTP ${resp.status} sur ${currentUrl}.`;
           errors.push(msg);
           rawScrapeStatus = collected.length > 0 ? 'partial_success' : 'source_unavailable';
           emitJobEvent(jobId, {
@@ -1613,6 +1860,7 @@ async function executeJob(
         break;
       }
     }
+    }
 
     if (counters.rejected_count > 0) {
       emitJobEvent(jobId, {
@@ -1672,8 +1920,11 @@ async function executeJob(
         priceChanged = res.priceChanged;
         previousPrice = res.previousPrice;
         comparisonResult = res.comparisonResult;
-        // Also mirror into live dataStore cache
-        persistCandidateInMemory(source, item);
+        // Also mirror into live dataStore cache with exact Neon IDs
+        persistCandidateInMemory(source, item, {
+          productId: res.productId,
+          sellerId: res.sellerId,
+        });
       } else {
         const res = persistCandidateInMemory(source, item);
         productId = res.productId;
@@ -1804,6 +2055,29 @@ async function executeJob(
       }
     }
 
+    if (persistedCount > 0) {
+      try {
+        trainAllMlModels();
+      } catch (err) {
+        console.warn(`[ScrapingService] Failed to refresh ML models after job ${jobId}:`, err);
+      }
+    }
+
+    let pdfMeta: { filename: string; filePath: string; url: string } | null = null;
+    try {
+      pdfMeta = exportJobReportToPdf({
+        job: entry.record,
+        status: finalStatus,
+        monitorStatus: finalMonitorStatus,
+        counters,
+        products: collected,
+        errors,
+        finishedAt: finishedIso,
+      });
+    } catch (pdfErr) {
+      console.warn(`[ScrapingService] Failed to auto-generate PDF report for job ${jobId}:`, pdfErr);
+    }
+
     const finalProgress =
       totalItems > 0
         ? makeProgress(totalItems, totalItems, true)
@@ -1814,13 +2088,14 @@ async function executeJob(
       source,
       status: finalStatus,
       monitorStatus: finalMonitorStatus,
-      activity: `Collecte terminée (${finalMonitorStatus}) · ${counters.products_examined} examiné(s), ${counters.verification_writes} écriture(s) PostgreSQL`,
+      activity: `Collecte terminée (${finalMonitorStatus}) · ${counters.products_examined} examiné(s), ${counters.verification_writes} écriture(s) PostgreSQL${pdfMeta ? ' · Rapport PDF généré' : ''}`,
       counters,
       progress: finalProgress,
       data: {
         products_collected: persistedCount,
         db_writes_confirmed: dbPersistenceConfirmed,
         errors,
+        ...(pdfMeta ? { report_pdf_url: pdfMeta.url, report_pdf_filename: pdfMeta.filename } : {}),
       },
       timestamp: finishedIso,
     });
@@ -1847,15 +2122,32 @@ async function executeJob(
       progress: makeProgress(0, null, false),
       timestamp: finishedIso,
     });
+    let pdfMeta: { filename: string; filePath: string; url: string } | null = null;
+    try {
+      pdfMeta = exportJobReportToPdf({
+        job: entry.record,
+        status: 'failed',
+        monitorStatus: 'FAILED',
+        counters,
+        products: [],
+        errors: [errMsg],
+        finishedAt: finishedIso,
+      });
+    } catch (pdfErr) {
+      console.warn(`[ScrapingService] Failed to auto-generate PDF report for failed job ${jobId}:`, pdfErr);
+    }
     emitJobEvent(jobId, {
       event: 'job_completed',
       source,
       status: 'failed',
       monitorStatus: 'FAILED',
-      activity: `Collecte en échec : ${errMsg}`,
+      activity: `Collecte en échec : ${errMsg}${pdfMeta ? ' · Rapport PDF généré' : ''}`,
       counters,
       progress: makeProgress(0, null, false),
-      data: { errors: [errMsg] },
+      data: {
+        errors: [errMsg],
+        ...(pdfMeta ? { report_pdf_url: pdfMeta.url, report_pdf_filename: pdfMeta.filename } : {}),
+      },
       timestamp: finishedIso,
     });
     return entry.record;
@@ -1922,7 +2214,7 @@ export async function startScrapingJob(params: {
     }
   }
 
-  const maxPages = Math.max(1, Math.min(5, Number(params.maxPages) || 1));
+  const maxPages = Math.max(1, Math.min(15, Number(params.maxPages) || 1));
   const startedIso = new Date().toISOString();
   const pgId = pool ? await createJobInPg(pool, source, startedIso) : null;
   const maxStoreId = dataStore.scrapingJobs.reduce((m, j) => Math.max(m, j.id), 0);
@@ -2308,6 +2600,199 @@ export function exportScrapedResultsToJson(params: {
 
   fs.writeFileSync(filePath, JSON.stringify(payload, null, 2), 'utf-8');
   return filePath;
+}
+
+export const REPORTS_DIR = path.resolve(process.cwd(), 'data', 'reports');
+
+function safeSourceToken(source: string): string {
+  const cleaned = String(source || 'source')
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9_-]+/g, '_');
+  return cleaned || 'source';
+}
+
+export function findJobPdfReport(jobId: number, dir = REPORTS_DIR): { filename: string; filePath: string } | null {
+  if (!Number.isInteger(jobId) || jobId <= 0) return null;
+  if (!fs.existsSync(dir)) return null;
+  const pattern = new RegExp(`^scraping_job_${jobId}_[a-z0-9_-]+\\.pdf$`, 'i');
+  const matches = fs
+    .readdirSync(dir)
+    .filter((f) => pattern.test(f))
+    .map((filename) => {
+      const full = path.join(dir, path.basename(filename));
+      try {
+        const stat = fs.statSync(full);
+        return stat.isFile() ? { filename: path.basename(filename), filePath: full, mtimeMs: stat.mtimeMs } : null;
+      } catch {
+        return null;
+      }
+    })
+    .filter((x): x is { filename: string; filePath: string; mtimeMs: number } => x !== null)
+    .sort((a, b) => b.mtimeMs - a.mtimeMs);
+  return matches.length > 0 ? { filename: matches[0].filename, filePath: matches[0].filePath } : null;
+}
+
+export function listGeneratedJobPdfReports(dir = REPORTS_DIR): Array<{
+  job_id: number;
+  source: string;
+  filename: string;
+  size_bytes: number;
+  created_at: string;
+  download_url: string;
+}> {
+  if (!fs.existsSync(dir)) return [];
+  const pattern = /^scraping_job_(\d+)_([a-z0-9_-]+?)_(\d{4}-\d{2}-\d{2})\.pdf$/i;
+  const rows: Array<{
+    job_id: number;
+    source: string;
+    filename: string;
+    size_bytes: number;
+    created_at: string;
+    download_url: string;
+    mtimeMs: number;
+  }> = [];
+
+  for (const rawName of fs.readdirSync(dir)) {
+    const filename = path.basename(rawName);
+    const match = filename.match(pattern);
+    if (!match) continue;
+    const jobId = Number(match[1]);
+    if (!Number.isInteger(jobId) || jobId <= 0) continue;
+    const full = path.join(dir, filename);
+    try {
+      const stat = fs.statSync(full);
+      if (!stat.isFile()) continue;
+      rows.push({
+        job_id: jobId,
+        source: match[2].toLowerCase(),
+        filename,
+        size_bytes: stat.size,
+        created_at: stat.mtime.toISOString(),
+        download_url: `/api/v1/scraping/jobs/${jobId}/export/pdf`,
+        mtimeMs: stat.mtimeMs,
+      });
+    } catch {
+      // Skip unreadable entries
+    }
+  }
+
+  return rows
+    .sort((a, b) => b.mtimeMs - a.mtimeMs)
+    .map(({ mtimeMs: _mtime, ...rest }) => rest);
+}
+
+export function exportJobReportToPdf(params: {
+  job: LiveJobRecord;
+  status: string;
+  monitorStatus: string;
+  counters: ScrapingCounters;
+  products: ScrapedCandidate[];
+  errors?: string[];
+  finishedAt?: string;
+  outputDir?: string;
+}): { filename: string; filePath: string; url: string } {
+  const dir = params.outputDir || REPORTS_DIR;
+  if (!fs.existsSync(dir)) {
+    fs.mkdirSync(dir, { recursive: true });
+  }
+
+  const finishedIso = params.finishedAt || new Date().toISOString();
+  const dateStr = finishedIso.slice(0, 10);
+  const siteStr = safeSourceToken(params.job.source);
+  const jobId = Number(params.job.id);
+  const startMs = Date.parse(params.job.started_at);
+  const endMs = Date.parse(finishedIso);
+  const durationSec =
+    Number.isFinite(startMs) && Number.isFinite(endMs) && endMs >= startMs
+      ? Number(((endMs - startMs) / 1000).toFixed(2))
+      : params.job.duration_seconds ?? null;
+
+  const products = (params.products || []).map((p, idx) => ({
+    id: idx + 1,
+    name: String(p.name || 'Produit sans nom').trim(),
+    brand: String(p.brand || 'Non spécifiée').trim(),
+    model_ref: String(p.model_ref || '').trim(),
+    category: normalizeCategory(p.category || 'Non classé'),
+    source: siteStr,
+    source_url: p.source_url || null,
+    created_at: p.collected_at || finishedIso,
+  }));
+
+  const prices = (params.products || [])
+    .map((p, idx) => ({
+      id: idx + 1,
+      product_id: idx + 1,
+      seller_name: String(p.seller_name || siteStr).trim(),
+      platform: siteStr,
+      price: Number(p.price ?? 0),
+      currency: String(p.currency || 'MAD').trim(),
+      availability: String(p.availability || 'unverified').trim(),
+      source: siteStr,
+      source_url: p.source_url || null,
+      verification_status: 'verified',
+      collected_at: p.collected_at || finishedIso,
+    }))
+    .filter((pr) => Number.isFinite(pr.price) && pr.price > 0);
+
+  const observations = (params.products || []).map((p, idx) => ({
+    id: idx + 1,
+    source: siteStr,
+    observed_url: p.source_url || null,
+    observed_price: Number.isFinite(Number(p.price)) ? Number(p.price) : null,
+    currency: p.currency || null,
+    availability: p.availability || null,
+    status: params.status,
+    observed_at: p.collected_at || finishedIso,
+  }));
+
+  const errList = (params.errors || []).filter((e) => Boolean(e && String(e).trim()));
+  const exportData: JobExportData = {
+    job: {
+      id: jobId,
+      source: siteStr,
+      status: params.status,
+      monitor_status: params.monitorStatus,
+      started_at: params.job.started_at,
+      finished_at: finishedIso,
+      duration_seconds: durationSec,
+      products_collected: products.length,
+      products_examined: params.counters.products_examined,
+      prices_detected: params.counters.prices_detected,
+      price_changes: params.counters.price_changes,
+      prices_unchanged: params.counters.prices_unchanged,
+      rejected_count: params.counters.rejected_count,
+      verification_writes: params.counters.verification_writes,
+      pages_visited: params.counters.pages_visited,
+      errors: errList.length > 0 ? errList.join('\n') : params.job.errors,
+    },
+    products,
+    prices,
+    observations,
+  };
+
+  const buffer = buildJobPdfReportBuffer(exportData);
+  const filename = `scraping_job_${jobId}_${siteStr}_${dateStr}.pdf`;
+  const filePath = path.join(dir, filename);
+
+  // Clean up any older PDF for the same jobId so lookup is deterministic
+  const oldPattern = new RegExp(`^scraping_job_${jobId}_[a-z0-9_-]+\\.pdf$`, 'i');
+  for (const existing of fs.readdirSync(dir)) {
+    if (existing !== filename && oldPattern.test(existing)) {
+      try {
+        fs.unlinkSync(path.join(dir, existing));
+      } catch {
+        // Ignore cleanup failure
+      }
+    }
+  }
+
+  fs.writeFileSync(filePath, buffer);
+  return {
+    filename,
+    filePath,
+    url: `/api/v1/scraping/jobs/${jobId}/export/pdf`,
+  };
 }
 
 function normalizeAvailabilityValue(raw: unknown): ScrapedCandidate['availability'] {
@@ -2950,15 +3435,32 @@ export async function importAmazonLocalJob(params: {
         productsCollected: 0,
       });
     }
+    let pdfMeta: { filename: string; filePath: string; url: string } | null = null;
+    try {
+      pdfMeta = exportJobReportToPdf({
+        job: entry.record,
+        status: 'failed',
+        monitorStatus: 'FAILED',
+        counters,
+        products: [],
+        errors,
+        finishedAt: finishedIso,
+      });
+    } catch (pdfErr) {
+      console.warn(`[ScrapingService] Failed to auto-generate PDF report for Amazon import job ${jobId}:`, pdfErr);
+    }
     emitJobEvent(jobId, {
       event: 'job_completed',
       source,
       status: 'failed',
       monitorStatus: 'FAILED',
-      activity: emptyMsg,
+      activity: pdfMeta ? `${emptyMsg} · Rapport PDF généré` : emptyMsg,
       counters,
       progress: makeProgress(0, 0, false),
-      data: { errors },
+      data: {
+        errors,
+        ...(pdfMeta ? { report_pdf_url: pdfMeta.url, report_pdf_filename: pdfMeta.filename } : {}),
+      },
       timestamp: finishedIso,
     });
     return { ...entry.record };
@@ -3008,7 +3510,10 @@ export async function importAmazonLocalJob(params: {
       priceChanged = res.priceChanged;
       previousPrice = res.previousPrice;
       comparisonResult = res.comparisonResult;
-      persistCandidateInMemory(source, item);
+      persistCandidateInMemory(source, item, {
+        productId: res.productId,
+        sellerId: res.sellerId,
+      });
     } else {
       const res = persistCandidateInMemory(source, item);
       productId = res.productId;
@@ -3118,12 +3623,35 @@ export async function importAmazonLocalJob(params: {
     console.warn(`[ScrapingService] Failed to export Amazon import JSON for job ${jobId}:`, err);
   }
 
+  if (persistedCount > 0) {
+    try {
+      trainAllMlModels();
+    } catch (err) {
+      console.warn(`[ScrapingService] Failed to refresh ML models after Amazon import job ${jobId}:`, err);
+    }
+  }
+
+  let pdfMeta: { filename: string; filePath: string; url: string } | null = null;
+  try {
+    pdfMeta = exportJobReportToPdf({
+      job: entry.record,
+      status: finalStatus,
+      monitorStatus: finalMonitorStatus,
+      counters,
+      products: parsed.items,
+      errors,
+      finishedAt: finishedIso,
+    });
+  } catch (pdfErr) {
+    console.warn(`[ScrapingService] Failed to auto-generate PDF report for Amazon import job ${jobId}:`, pdfErr);
+  }
+
   emitJobEvent(jobId, {
     event: 'job_completed',
     source,
     status: finalStatus,
     monitorStatus: finalMonitorStatus,
-    activity: `Import local Amazon terminé (${finalMonitorStatus}) · ${persistedCount} produit(s) importé(s), ${counters.verification_writes} écriture(s) PostgreSQL`,
+    activity: `Import local Amazon terminé (${finalMonitorStatus}) · ${persistedCount} produit(s) importé(s), ${counters.verification_writes} écriture(s) PostgreSQL${pdfMeta ? ' · Rapport PDF généré' : ''}`,
     counters,
     progress: makeProgress(persistedCount, persistedCount, true),
     data: {
@@ -3132,6 +3660,7 @@ export async function importAmazonLocalJob(params: {
       mode: 'local_compliant_import',
       format: fmt,
       errors,
+      ...(pdfMeta ? { report_pdf_url: pdfMeta.url, report_pdf_filename: pdfMeta.filename } : {}),
     },
     timestamp: finishedIso,
   });

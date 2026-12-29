@@ -1,0 +1,20 @@
+{
+  "site": "jumia",
+  "source": "jumia",
+  "scraped_at": "2026-12-29T20:48:56.456Z",
+  "date": "2026-12-29",
+  "status": "completed",
+  "products_count": 1,
+  "products": [
+    {
+      "name": "2 en 1 Adaptateur CarPlay et Android Auto sans fil pour téléphone universel",
+      "price": 163,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/generic-2-en-1-adaptateur-carplay-et-android-auto-sans-fil-pour-telephone-universel-67637942.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/24/973676/1.jpg?4432",
+      "availability": "in_stock",
+      "extracted_at": "2026-12-29T20:48:54.913Z"
+    }
+  ],
+  "errors": []
+}

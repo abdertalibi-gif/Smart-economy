@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Coffee, Headphones, Laptop, Monitor, Smartphone, Watch } from 'lucide-react';
 import type { Product } from '../../types';
 import { cn } from '../../lib/utils';
@@ -17,6 +17,10 @@ export function ProductThumbnail({
   className,
 }: ProductThumbnailProps) {
   const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    setFailed(false);
+  }, [imageUrl]);
 
   const Icon =
     fallbackIcon === 'headphones'

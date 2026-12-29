@@ -31,3 +31,9 @@ Ce document répertorie toutes les variables d’environnement supportées par l
 | `VITE_API_BASE_URL` | `/api/v1` | URL de base des appels API du client frontend. |
 | `VITE_API_URL` | `/api/v1` | Alias secondaire pour l’URL de base de l’API. |
 | `VITE_API_PROXY_TARGET` | `http://127.0.0.1:8000` | Cible du proxy Vite en développement / E2E. |
+
+## 3. Variables du serveur Node (Express)
+
+| Variable | Défaut | Description |
+| :--- | :--- | :--- |
+| `PYTHON_API_BASE_URL` | `http://127.0.0.1:8001` | URL de base du backend FastAPI utilisé par la route Express Amazon Original. Le chemin `/api/v1/scraping/amazon/original` est ajouté automatiquement, sauf si le préfixe `/api/v1` est déjà présent. Si cette variable est absente, le serveur réutilise `VITE_API_PROXY_TARGET`, puis utilise le défaut indiqué. |

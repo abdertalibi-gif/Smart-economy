@@ -417,14 +417,9 @@ export function PriceComparisonPage({
             <CardHeader>
               <CardTitle>
                 {lang === 'fr'
-                  ? 'Tableau Comparatif Multi-Vendeurs (LIVE)'
-                  : 'Cross-Platform Comparison Matrix (LIVE)'}
+                  ? `Comparatif Multi-Vendeurs (${filtered.length})`
+                  : `Comparison Matrix (${filtered.length})`}
               </CardTitle>
-              <CardDescription>
-                {lang === 'fr'
-                  ? `${filtered.length} référence(s) affichée(s) · Cliquez sur une ligne pour inspecter son graphique ci-dessus.`
-                  : `${filtered.length} reference(s) displayed · Click any row to inspect its platform price chart above.`}
-              </CardDescription>
             </CardHeader>
             <CardContent className="p-0">
               <div className="overflow-x-auto">

@@ -1,0 +1,173 @@
+{
+  "site": "amazon",
+  "source": "amazon",
+  "scraped_at": "2026-12-29T21:01:04.699Z",
+  "date": "2026-12-29",
+  "status": "completed",
+  "products_count": 18,
+  "products": [
+    {
+      "name": "Dell 15.6\" FHD Touchscreen Laptop | 13th Gen Intel Core i5-1334U | 8GB RAM | 512GB PCIe SSD | Wi-Fi 6 | 1080p Webcam | Copilot AI | HDMI | Business & Study Ready | Windows 11",
+      "price": 5689.39,
+      "currency": "USD",
+      "url": "https://www.amazon.com/Dell-Touchscreen-i5-1334U-Copilot-Business/dp/B0GT4RKHLB/ref=sr_1_3",
+      "image": "https://m.media-amazon.com/images/I/61bVfs-T2QL._AC_UY218_.jpg",
+      "availability": "unverified",
+      "extracted_at": "2026-12-29T21:00:37.916Z"
+    },
+    {
+      "name": "ASUS Vivobook Go 15 Laptop, 15.6” FHD 60Hz, AMD Ryzen 5 40, AMD Radeon Graphics, 8GB RAM, 512GB SSD, Military Grade, ErgoSense Keyboard, WiFi 6E, Windows 11, Cool Silver, E1504FA-AS54-S",
+      "price": 5741.16,
+      "currency": "USD",
+      "url": "https://www.amazon.com/ASUS-Vivobook-Graphics-ErgoSense-E1504FA-AS54-S/dp/B0GYMRPNVJ/ref=sr_1_6",
+      "image": "https://m.media-amazon.com/images/I/61XiWbe1-oL._AC_UY218_.jpg",
+      "availability": "unverified",
+      "extracted_at": "2026-12-29T21:00:37.916Z"
+    },
+    {
+      "name": "HP OmniBook 3 16\" 2K IPS Touchscreen Laptop, AMD Ryzen 5 CPU, 256GB Storage",
+      "price": 4912.84,
+      "currency": "USD",
+      "url": "https://www.amazon.com/HP-OmniBook-Touchscreen-Microsoft-Reduction/dp/B0HGBN7Y38/ref=sr_1_7",
+      "image": "https://m.media-amazon.com/images/I/71JEKmoXlDL._AC_UY218_.jpg",
+      "availability": "unverified",
+      "extracted_at": "2026-12-29T21:00:37.916Z"
+    },
+    {
+      "name": "Dell Alienware 15.3\" WUXGA 165Hz Gaming Laptop, Ryzen 7 260, NVIDIA GeForce RTX 5060 8GB GDDR7, 16GB RAM, 2TB Storage (1TB SSD+1TB Docking Station), Backlit Keyboard, Num Pad, Win11 Pro, Nova Black",
+      "price": 14780.14,
+      "currency": "USD",
+      "url": "https://www.amazon.com/Dell-Alienware-GeForce-Storage-Keyboard/dp/B0HJ887ZNV/ref=sr_1_13",
+      "image": "https://m.media-amazon.com/images/I/81uLiZEKC7L._AC_UY218_.jpg",
+      "availability": "unverified",
+      "extracted_at": "2026-12-29T21:00:37.916Z"
+    },
+    {
+      "name": "HP OmniBook X Flip 2-in-1 Laptop, 16\" FHD+ OLED Touchscreen Display, AMD Ryzen AI 9 465, 32GB RAM, 1.5TB Storage (512GB SSD+1TB Docking Station), Copilot+ PC, Backlit Keyboard, Wi-Fi 7, Win 11, Silver",
+      "price": 12937.14,
+      "currency": "USD",
+      "url": "https://www.amazon.com/HP-OmniBook-Touchscreen-Display-Keyboard/dp/B0HK3HF5TJ/ref=sr_1_14",
+      "image": "https://m.media-amazon.com/images/I/81wrT8kAWqL._AC_UY218_.jpg",
+      "availability": "unverified",
+      "extracted_at": "2026-12-29T21:00:37.916Z"
+    },
+    {
+      "name": "Acer Nitro V 16 Gaming Laptop, 16\" 2K 165Hz IPS Display, Intel Core 7 240H 10-Core Processor(Upto 5.2GHz), NVIDIA GeForce RTX 5060, 16GB DDR5, 512GB SSD, RGB KB, Thunderbolt4, Win11 Home, w/Res Cooler",
+      "price": 12812.9,
+      "currency": "USD",
+      "url": "https://www.amazon.com/Acer-Display-10-Core-Processor-Thunderbolt4/dp/B0HSRKP8LP/ref=sr_1_20",
+      "image": "https://m.media-amazon.com/images/I/81hnL44f55L._AC_UY218_.jpg",
+      "availability": "unverified",
+      "extracted_at": "2026-12-29T21:00:37.916Z"
+    },
+    {
+      "name": "HP OmniBook 3 17.3 inch FHD Laptop 2026, 16GB DDR5, 512GB SSD",
+      "price": 8308.93,
+      "currency": "USD",
+      "url": "https://www.amazon.com/HP-OmniBook-17-3-Bluetooth-Accessories/dp/B0HHRSSL8Z/ref=sr_1_26",
+      "image": "https://m.media-amazon.com/images/I/81JhlJcCvCL._AC_UY218_.jpg",
+      "availability": "unverified",
+      "extracted_at": "2026-12-29T21:00:37.916Z"
+    },
+    {
+      "name": "Panasonic Toughbook FZ-55 MK1 Rugged Laptop,14-in i7, 16GB, 512GB (Renewed)",
+      "price": 8279.01,
+      "currency": "USD",
+      "url": "https://www.amazon.com/Panasonic-ToughBook-FZ-55-MK1-Touchscreen/dp/B0G2Q2K3LF/ref=sr_1_34",
+      "image": "https://m.media-amazon.com/images/I/61kGA-BPBRL._AC_UY218_.jpg",
+      "availability": "unverified",
+      "extracted_at": "2026-12-29T21:00:37.916Z"
+    },
+    {
+      "name": "HP 17.3\" FHD IPS Laptop, Quad Core AMD Ryzen 5 7520U (Beat i7-1255U) 8GB DDR5 RAM 512GB SSD, Business-Student Laptop with Copilot AI Fast Charge Private Webcam Wifi6 Win11, w/GM Accessory",
+      "price": 5223.46,
+      "currency": "USD",
+      "url": "https://www.amazon.com/HP-i7-1255U-Business-Student-Copilot-Accessory/dp/B0FP2GPGBZ/ref=sr_1_35",
+      "image": "https://m.media-amazon.com/images/I/71Hej2cT+JL._AC_UY218_.jpg",
+      "availability": "unverified",
+      "extracted_at": "2026-12-29T21:00:37.916Z"
+    },
+    {
+      "name": "HP OmniBook 3 16\" 2K Touchscreen Laptop PC, AMD Ryzen 5 40, 8GB Memory",
+      "price": 5171.69,
+      "currency": "USD",
+      "url": "https://www.amazon.com/HP-OmniBook-Touchscreen-Laptop-Memory/dp/B0HFHBWTSY/ref=sr_1_39",
+      "image": "https://m.media-amazon.com/images/I/71mMxsr7v0L._AC_UY218_.jpg",
+      "availability": "unverified",
+      "extracted_at": "2026-12-29T21:00:37.916Z"
+    },
+    {
+      "name": "Acer Swift Go 16 AI Copilot+PC Laptop, 16\" WUXGA 120Hz Touchscreen, AMD Ryzen AI 9 465 (10-core, Up to 50 Tops), 32GB RAM, 1TB SSD, Windows 11, ‎Wi-Fi 7,Backlit KB, Black, Accessories",
+      "price": 12605.82,
+      "currency": "USD",
+      "url": "https://www.amazon.com/Acer-Copilot-Touchscreen-AMD-Accessories/dp/B0H4VRSRD6/ref=sr_1_48",
+      "image": "https://m.media-amazon.com/images/I/61C3ObYCLTL._AC_UY218_.jpg",
+      "availability": "unverified",
+      "extracted_at": "2026-12-29T21:00:37.916Z"
+    },
+    {
+      "name": "Acer Aspire Go Business Laptop, 2027 Edition, Latest AMD Ryzen 5 CPU, 15.6\" FHD IPS Touchscreen, 16GB RAM, 1TB SSD, Numeric Keypad, Long Battery Life, Win 11",
+      "price": 6721.67,
+      "currency": "USD",
+      "url": "https://www.amazon.com/Acer-Aspire-Go-Business-Touchscreen/dp/B0HQPC66TW/ref=sr_1_50",
+      "image": "https://m.media-amazon.com/images/I/61CUTn86KpL._AC_UY218_.jpg",
+      "availability": "unverified",
+      "extracted_at": "2026-12-29T21:00:37.916Z"
+    },
+    {
+      "name": "Lenovo ThinkPad X1 Carbon Gen 13 Aura Edition w/Ultra 7, 32GB RAM, 1TB SSD",
+      "price": 20593.98,
+      "currency": "USD",
+      "url": "https://www.amazon.com/Lenovo-ThinkPad-Touchscreen-Processor-Performance/dp/B0FS9WHNQJ/ref=sr_1_57",
+      "image": "https://m.media-amazon.com/images/I/71iBcdpeYjL._AC_UY218_.jpg",
+      "availability": "unverified",
+      "extracted_at": "2026-12-29T21:00:37.916Z"
+    },
+    {
+      "name": "Lenovo Yoga 7i 2-in-1 16\" 2K Touch Laptop Core Ultra 7 256V 16GB 512GB SSD Windows 11 Copilot+ PC Luna Grey",
+      "price": 8981.94,
+      "currency": "USD",
+      "url": "https://www.amazon.com/Lenovo-Touch-Laptop-Windows-Copilot/dp/B0HC4XLMSP/ref=sr_1_62",
+      "image": "https://m.media-amazon.com/images/I/51NuIYFJHUL._AC_UY218_.jpg",
+      "availability": "unverified",
+      "extracted_at": "2026-12-29T21:00:37.916Z"
+    },
+    {
+      "name": "Lenovo LOQ 15 Gaming Laptop Intel Core Ultra X7 358H, 16GB RAM 512GB SSD",
+      "price": 12108.83,
+      "currency": "USD",
+      "url": "https://www.amazon.com/Lenovo-Intel-Core-Ultra-358H/dp/B0HRTPMN8D/ref=sr_1_66",
+      "image": "https://m.media-amazon.com/images/I/815dj7AMFnL._AC_UY218_.jpg",
+      "availability": "unverified",
+      "extracted_at": "2026-12-29T21:00:37.916Z"
+    },
+    {
+      "name": "LG Gram Book 16U55U 16\" WUXGA (1920x1200) IPS Touchscreen Laptop 2026 New | AMD Ryzen AI 7 445 6-Core | AMD Radeon Graphics | Backlit Keyboard | Wi-Fi 6E | 16GB LPDDR5 1TB SSD | Win11 Pro",
+      "price": 10141.58,
+      "currency": "USD",
+      "url": "https://www.amazon.com/LG-16U55U-1920x1200-Touchscreen-Graphics/dp/B0HGXR4BWX/ref=sr_1_70",
+      "image": "https://m.media-amazon.com/images/I/518mGzHTejL._AC_UY218_.jpg",
+      "availability": "unverified",
+      "extracted_at": "2026-12-29T21:00:37.916Z"
+    },
+    {
+      "name": "Dell 15.6\" Touchscreen Laptop, Intel 10-Core i5-1334U, 8GB DDR5, 512GB SSD",
+      "price": 5896.46,
+      "currency": "USD",
+      "url": "https://www.amazon.com/Dell-Touchscreen-i5-1334U-Graphics-Bluetooth/dp/B0HL8D7CYL/ref=sr_1_73",
+      "image": "https://m.media-amazon.com/images/I/71VNL2ASNpL._AC_UY218_.jpg",
+      "availability": "unverified",
+      "extracted_at": "2026-12-29T21:00:37.916Z"
+    },
+    {
+      "name": "Newegg Aspire Go 15 AI Ready Laptop 15.6” FHD (1920x1080) IPS Display",
+      "price": 9572.11,
+      "currency": "USD",
+      "url": "https://www.amazon.com/Newegg-1920x1080-Display-i9-13900H-Windows/dp/B0H8SC7PSC/ref=sr_1_78",
+      "image": "https://m.media-amazon.com/images/I/61TjmlwhyTL._AC_UY218_.jpg",
+      "availability": "unverified",
+      "extracted_at": "2026-12-29T21:00:37.916Z"
+    }
+  ],
+  "errors": []
+}

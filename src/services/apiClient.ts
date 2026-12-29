@@ -55,12 +55,14 @@ export async function apiRequest<T>(
   const cleanEndpoint = endpoint.startsWith('/') ? endpoint : `/${endpoint}`;
 
   try {
+    const headers = new Headers(options?.headers);
+    if (!(options?.body instanceof FormData) && !headers.has('Content-Type')) {
+      headers.set('Content-Type', 'application/json');
+    }
+
     const response = await fetch(`${cleanBase}${cleanEndpoint}`, {
       ...options,
-      headers: {
-        'Content-Type': 'application/json',
-        ...(options?.headers ?? {}),
-      },
+      headers,
       signal: controller.signal,
     });
 

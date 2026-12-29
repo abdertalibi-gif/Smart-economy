@@ -69,7 +69,7 @@ export function ProductDetailModal({
 
   if (!product) return null;
 
-  const sourceCurrency = latestInfo?.currency ?? product.currency ?? 'MAD';
+  const sourceCurrency = latestInfo?.currency ?? product.currency ?? undefined;
   const effectiveCurrent = latestInfo?.currentPrice ?? product.currentPrice;
   const effectivePrevious = latestInfo?.previousPrice ?? product.previousPrice ?? null;
   const effectiveAbsVar =
@@ -137,7 +137,9 @@ export function ProductDetailModal({
                 <div className="text-xs font-mono text-[var(--text-muted)] tabular-nums mt-0.5">
                   {lang === 'fr' ? 'Préc. ' : 'Prev. '}
                   {formatCurrency(effectivePrevious, currency, sourceCurrency)} (
-                  {effectiveAbsVar !== null ? `${effectiveAbsVar >= 0 ? '+' : ''}${effectiveAbsVar.toFixed(2)} ${sourceCurrency} · ` : ''}
+                  {effectiveAbsVar !== null
+                    ? `${effectiveAbsVar >= 0 ? '+' : ''}${effectiveAbsVar.toFixed(2)}${sourceCurrency ? ` ${sourceCurrency}` : ''} · `
+                    : ''}
                   {formatPercent(deltaPct)})
                 </div>
               )}
@@ -185,7 +187,8 @@ export function ProductDetailModal({
                 {lang === 'fr' ? 'Vérification :' : 'Verification:'}{' '}
               </span>
               <span className="font-mono text-[#10B981]">
-                {product.verificationStatus ?? 'verified'} ({sourceCurrency})
+                {product.verificationStatus ?? 'verified'}
+                {sourceCurrency ? ` (${sourceCurrency})` : ''}
               </span>
             </div>
             <div className="truncate">

@@ -360,17 +360,6 @@ export function ReportsPage({
                   {copy.generateProReport}
                 </CardTitle>
               </div>
-              <CardDescription className="mt-1">
-                {copy.generateProReportSubtitle}
-              </CardDescription>
-            </div>
-
-            {/* Badges statut REAL DATA */}
-            <div className="flex items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#10B981]/10 px-3 py-1 text-xs font-semibold text-[#10B981] border border-[#10B981]/20">
-                <CheckCircle2 className="h-3.5 w-3.5" />
-                {lang === 'fr' ? '100% Données Réelles Neon' : '100% Real Neon Data'}
-              </span>
             </div>
           </div>
         </CardHeader>
@@ -697,10 +686,7 @@ export function ReportsPage({
                 </CardTitle>
               </div>
               <CardDescription>
-                {data.products.length}{' '}
-                {lang === 'fr'
-                  ? 'références LIVE vérifiées avec prix, vendeurs et URLs sources.'
-                  : 'verified LIVE records with prices, sellers, and source URLs.'}
+                {data.products.length} {lang === 'fr' ? 'produits' : 'products'}
               </CardDescription>
             </CardHeader>
             <CardContent className="flex flex-wrap gap-2">
@@ -734,10 +720,7 @@ export function ReportsPage({
                 </CardTitle>
               </div>
               <CardDescription>
-                {data.competitors.length}{' '}
-                {lang === 'fr'
-                  ? 'profils vendeurs LIVE avec indice prix et fiabilité.'
-                  : 'LIVE seller profiles with price index and reliability.'}
+                {data.competitors.length} {lang === 'fr' ? 'vendeurs' : 'sellers'}
               </CardDescription>
             </CardHeader>
             <CardContent className="flex flex-wrap gap-2">
@@ -771,10 +754,7 @@ export function ReportsPage({
                 </CardTitle>
               </div>
               <CardDescription>
-                {data.comparisons.length}{' '}
-                {lang === 'fr'
-                  ? 'paires équivalentes vérifiées (LIVE).'
-                  : 'verified SKU-matched comparisons (LIVE).'}
+                {data.comparisons.length} {lang === 'fr' ? 'comparaisons' : 'comparisons'}
               </CardDescription>
             </CardHeader>
             <CardContent className="flex flex-wrap gap-2">
@@ -799,10 +779,7 @@ export function ReportsPage({
                 </CardTitle>
               </div>
               <CardDescription>
-                {data.reviews.length}{' '}
-                {lang === 'fr'
-                  ? 'avis vérifiés LIVE enregistrés en base SQL.'
-                  : 'verified LIVE reviews stored in SQL database.'}
+                {data.reviews.length} {lang === 'fr' ? 'avis' : 'reviews'}
               </CardDescription>
             </CardHeader>
             <CardContent className="flex flex-wrap gap-2">

@@ -105,41 +105,28 @@ export function PriceMonitoringPage({
           ) : (
             <AlertTriangle className="h-5 w-5 text-[#F59E0B] shrink-0 mt-0.5" />
           )}
-          <div className="text-xs text-[var(--text-secondary)]">
-            <div className="font-semibold text-[var(--text-primary)]">
-              {anomalies.model_status === 'ready'
+          <div className="text-xs font-semibold text-[var(--text-primary)]">
+            {anomalies.model_status === 'ready'
+              ? lang === 'fr'
+                ? `${anomalies.total_anomalies} anomalie(s) détectée(s)`
+                : `${anomalies.total_anomalies} anomaly(ies) detected`
+              : anomalies.model_status === 'insufficient_data'
                 ? lang === 'fr'
-                  ? `Détection d’anomalies active · ${anomalies.total_anomalies} alerte(s)`
-                  : `Anomaly monitoring active · ${anomalies.total_anomalies} alert(s)`
-                : anomalies.model_status === 'insufficient_data'
-                  ? lang === 'fr'
-                    ? 'Données insuffisantes (insufficient_data) pour la détection d’anomalies'
-                    : 'Insufficient data (insufficient_data) for anomaly detection'
-                  : lang === 'fr'
-                    ? 'Détection d’anomalies non entraînée'
-                    : 'Anomaly detection not trained'}
-            </div>
-            <p className="mt-0.5">
-              {anomalies.message ??
-                (lang === 'fr'
-                  ? 'Comparaison stricte au sein de chaque groupe (produit, devise) et (catégorie, devise) par Isolation Forest + IQR.'
-                  : 'Strict within-group comparison by Isolation Forest + IQR.')}
-            </p>
+                  ? 'Données insuffisantes'
+                  : 'Insufficient data'
+                : lang === 'fr'
+                  ? 'Non entraîné'
+                  : 'Not trained'}
           </div>
         </div>
         <span className="font-mono text-xs text-[var(--text-muted)]">
-          {products.length} {lang === 'fr' ? 'produits en base LIVE' : 'LIVE products'}
+          {products.length} {lang === 'fr' ? 'produits' : 'products'}
         </span>
       </div>
 
       <Card>
         <CardHeader>
-          <CardTitle>{lang === 'fr' ? 'Créer une alerte tarifaire' : 'Create a price alert'}</CardTitle>
-          <CardDescription>
-            {lang === 'fr'
-              ? 'Règle persistée dans Neon ; déclenchement évalué lors des relevés suivants.'
-              : 'Rule persisted in Neon; evaluated against subsequent observations.'}
-          </CardDescription>
+          <CardTitle>{lang === 'fr' ? 'Créer une alerte prix' : 'Create price alert'}</CardTitle>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleCreateAlert} className="grid grid-cols-1 md:grid-cols-4 gap-3 items-end">
@@ -173,14 +160,48 @@ export function PriceMonitoringPage({
           )}
           {alertsQuery.data && alertsQuery.data.length > 0 && (
             <div className="mt-4 space-y-2">
-              {alertsQuery.data.map((alert) => (
-                <div key={String(alert.id)} className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[var(--border-subtle)] px-3 py-2 text-xs">
-                  <span>
-                    #{String(alert.id)} · {String(alert.product_name ?? alert.product_id)} · {String(alert.threshold_pct)}% · {String(alert.direction)} · {alert.enabled ? 'active' : 'inactive'}
-                  </span>
-                  <Button type="button" variant="outline" size="sm" onClick={() => handleDeleteAlert(Number(alert.id))}>Supprimer</Button>
-                </div>
-              ))}
+              {alertsQuery.data.map((alert) => {
+                const isTriggered = Boolean(alert.triggered);
+                const latestPrice = alert.latest_price != null ? Number(alert.latest_price) : null;
+                const variationPct = alert.variation_pct != null ? Number(alert.variation_pct) : null;
+                const alertCurrency = typeof alert.currency === 'string' ? alert.currency : 'MAD';
+                return (
+                  <div key={String(alert.id)} className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[var(--border-subtle)] px-3 py-2 text-xs">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span
+                        className={`rounded-md px-2 py-0.5 font-mono text-[10px] font-semibold border ${
+                          !alert.enabled
+                            ? 'bg-[var(--bg-muted)] border-[var(--border-subtle)] text-[var(--text-muted)]'
+                            : isTriggered
+                              ? 'bg-[#EF4444]/10 border-[#EF4444]/30 text-[#EF4444]'
+                              : 'bg-[#10B981]/10 border-[#10B981]/30 text-[#10B981]'
+                        }`}
+                      >
+                        {!alert.enabled ? (lang === 'fr' ? 'Inactive' : 'Disabled') : isTriggered ? (lang === 'fr' ? 'Déclenchée' : 'Triggered') : (lang === 'fr' ? 'Surveillance' : 'Active')}
+                      </span>
+                      <span className="font-medium text-[var(--text-primary)]">
+                        #{String(alert.id)} · {String(alert.product_name ?? alert.product_id)}
+                      </span>
+                      <span className="font-mono text-[var(--text-secondary)]">
+                        {String(alert.threshold_pct)}% · {String(alert.direction)}
+                      </span>
+                      {latestPrice !== null && (
+                        <span className="font-mono tabular-nums text-[var(--text-muted)]">
+                          · {formatCurrency(latestPrice, currency, alertCurrency)}
+                        </span>
+                      )}
+                      {variationPct !== null && (
+                        <span className={`font-mono tabular-nums font-semibold ${variationPct < 0 ? 'text-[#10B981]' : 'text-[#EF4444]'}`}>
+                          ({variationPct >= 0 ? '+' : ''}{variationPct.toFixed(1)}%)
+                        </span>
+                      )}
+                    </div>
+                    <Button type="button" variant="outline" size="sm" onClick={() => handleDeleteAlert(Number(alert.id))}>
+                      {lang === 'fr' ? 'Supprimer' : 'Delete'}
+                    </Button>
+                  </div>
+                );
+              })}
             </div>
           )}
         </CardContent>
@@ -210,15 +231,8 @@ export function PriceMonitoringPage({
         <Card>
           <CardHeader>
             <CardTitle>
-              {lang === 'fr'
-                ? 'Alertes d’Anomalies Tarifaires Détectées (LIVE)'
-                : 'Detected Price Anomaly Alerts (LIVE)'}
+              {lang === 'fr' ? 'Anomalies détectées' : 'Detected anomalies'}
             </CardTitle>
-            <CardDescription>
-              {lang === 'fr'
-                ? 'Résultats réels stockés en base SQL (ml_price_anomalies)'
-                : 'Real results stored in SQL database (ml_price_anomalies)'}
-            </CardDescription>
           </CardHeader>
           <CardContent className="p-0">
             <div className="overflow-x-auto">
@@ -236,7 +250,7 @@ export function PriceMonitoringPage({
                 <tbody className="divide-y divide-[var(--border-subtle)] text-xs">
                   {anomalies.anomalies.map((a) => {
                     const matchedProd = products.find((p) => Number(p.id) === a.product_id);
-                    const prodCurrency = matchedProd?.currency;
+                    const prodCurrency = a.currency ?? matchedProd?.currency;
                     const extUrl = safeExternalUrl(matchedProd?.sourceUrl);
                     return (
                       <tr key={a.id}>

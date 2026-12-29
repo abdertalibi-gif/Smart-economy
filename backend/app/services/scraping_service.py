@@ -534,7 +534,7 @@ def _execute_job_body(
             counters["pages_visited"] = int(result.pages_visited)
         counters["rejected_count"] = int(result.rejected_count)
 
-        if source == "amazon" or result.status == "blocked_policy":
+        if result.status == "blocked_policy":
             for err_txt in result.errors:
                 event_bus.publish(
                     job_id=job.id,
@@ -911,7 +911,7 @@ def _execute_job_body(
         monitor_status = _map_monitor_status(
             job.status,
             enabled=enabled,
-            is_executable=(source != "amazon"),
+            is_executable=True,
             is_running_now=False,
         )
         final_progress = (
@@ -1291,7 +1291,7 @@ def enrich_scraping_job(
         or _map_monitor_status(
             job.status,
             enabled=True,
-            is_executable=(job.source != "amazon"),
+            is_executable=True,
             is_running_now=is_running_now,
             runtime_state=job_runtime.source_runtime_state(job.source)
             if job.status == "running"
@@ -1302,7 +1302,7 @@ def enrich_scraping_job(
         monitor_status = _map_monitor_status(
             job.status,
             enabled=True,
-            is_executable=(job.source != "amazon"),
+            is_executable=True,
             is_running_now=False,
         )
 
@@ -1447,13 +1447,13 @@ def get_data_sources_status(
         },
         {
             "id": "amazon",
-            "name": "Amazon (FR / EU Catalogue)",
+            "name": "Amazon (US Catalogue)",
             "platform": "Amazon",
-            "base_url": "https://www.amazon.fr",
-            "automation_policy": "API officielle PA-API 5.0 signée requise · Aucun scraping HTML non autorisé",
-            "scraper_mode": "AmazonScraper (PA-API officielle requise)",
-            "is_executable": False,
-            "notes": "BLOCKED par politique ToS tant que le client PA-API 5.0 officiel signé n'est pas configuré.",
+            "base_url": "https://www.amazon.com",
+            "automation_policy": "Requests + BeautifulSoup4 · Arrêt propre sur HTTP != 200 ou CAPTCHA",
+            "scraper_mode": "AmazonScraper (Requests + BeautifulSoup4)",
+            "is_executable": True,
+            "notes": "Exécute le script Python AmazonScraper (requests + BeautifulSoup) lors du clic sur Run Scraping.",
         },
     ]
 

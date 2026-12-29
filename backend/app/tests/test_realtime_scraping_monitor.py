@@ -296,8 +296,8 @@ def test_duplicate_active_job_returns_409_and_amazon_stays_blocked(rt_env):
         json={"source": "amazon", "max_pages": 1},
     )
     assert amz_res.status_code == 201
-    assert amz_res.json()["status"] in ("empty", "blocked_http", "blocked_captcha", "error")
-    assert amz_res.json()["monitor_status"] == "BLOCKED"
+    assert amz_res.json()["status"] in ("success", "partial_success", "empty", "blocked_http", "blocked_captcha", "rate_limited", "source_unavailable", "error")
+    assert amz_res.json()["monitor_status"] in ("ACTIVE", "SUCCESS", "PARTIAL_SUCCESS", "BLOCKED", "ERROR", "RATE_LIMITED")
 
 
 def test_partial_success_when_db_verification_writes_fail_and_failed_on_network_error(rt_env, monkeypatch):

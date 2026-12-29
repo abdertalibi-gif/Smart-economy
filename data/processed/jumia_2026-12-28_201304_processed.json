@@ -1,0 +1,43 @@
+{
+  "source": "jumia",
+  "processed_at": "2026-12-28T20:13:04.365359+00:00",
+  "count": 1,
+  "quality_summary": {
+    "total_records": 1,
+    "valid_price_ratio": 1.0,
+    "valid_url_ratio": 1.0,
+    "with_rating_count": 0,
+    "with_old_price_count": 0,
+    "platforms": {
+      "Jumia": 1
+    },
+    "currencies": {
+      "MAD": 1
+    },
+    "quality_ok": true,
+    "rejected_count": 0,
+    "duplicates_removed": 0
+  },
+  "products": [
+    {
+      "platform": "Jumia",
+      "product_id": "JUM-TEST-01",
+      "asin": null,
+      "title": "Test Scraped Item",
+      "brand": "JumiaLab",
+      "category": "Tests",
+      "description": null,
+      "current_price": 199.5,
+      "old_price": null,
+      "discount": null,
+      "currency": "MAD",
+      "rating": null,
+      "reviews_count": 1,
+      "seller": "Jumia Maroc",
+      "availability": "unverified",
+      "image_url": null,
+      "product_url": "https://www.jumia.ma/test-01.html",
+      "scraped_at": "2026-12-28T20:13:04.312750+00:00"
+    }
+  ]
+}

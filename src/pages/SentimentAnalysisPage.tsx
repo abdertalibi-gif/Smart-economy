@@ -1,15 +1,18 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import {
   AlertTriangle,
   CheckCircle2,
   Clock3,
+  ExternalLink,
   MessageSquareText,
+  Search,
   Send,
+  Star,
   ThumbsDown,
   ThumbsUp,
 } from 'lucide-react';
-import type { Language, MlSentimentPredictResponse } from '../types';
-import { formatDateShort } from '../lib/utils';
+import type { Language, MlSentimentPredictResponse, SentimentPolarity } from '../types';
+import { formatDateShort, safeExternalUrl } from '../lib/utils';
 import { getUiCopy } from '../lib/i18n';
 import { useAsyncData } from '../hooks/useAsyncData';
 import { intelligenceService } from '../services/intelligenceService';
@@ -19,6 +22,35 @@ import { Input } from '../components/ui/input';
 import { SentimentChart } from '../components/charts/SentimentChart';
 import { LiveStatusBanner } from '../components/common/LiveStatusBanner';
 import { EmptyStateView, ErrorStateView, LoadingSkeletonGrid } from '../components/common/StateViews';
+
+const LANGUAGE_LABELS: Record<string, { fr: string; en: string; color: string }> = {
+  fr: { fr: 'Français', en: 'French', color: '#6366F1' },
+  ar: { fr: 'Arabe', en: 'Arabic', color: '#10B981' },
+  darija: { fr: 'Darija', en: 'Darija', color: '#06B6D4' },
+  en: { fr: 'Anglais', en: 'English', color: '#F59E0B' },
+  unknown: { fr: 'Indéterminé', en: 'Unknown', color: '#94A3B8' },
+};
+
+const SENTIMENT_META: Record<
+  SentimentPolarity,
+  { fr: string; en: string; className: string }
+> = {
+  positive: {
+    fr: 'Positif',
+    en: 'Positive',
+    className: 'bg-[#10B981]/10 border-[#10B981]/30 text-[#10B981]',
+  },
+  neutral: {
+    fr: 'Neutre',
+    en: 'Neutral',
+    className: 'bg-[#F59E0B]/10 border-[#F59E0B]/30 text-[#F59E0B]',
+  },
+  negative: {
+    fr: 'Négatif',
+    en: 'Negative',
+    className: 'bg-[#EF4444]/10 border-[#EF4444]/30 text-[#EF4444]',
+  },
+};
 
 export function SentimentAnalysisPage({
   lang,
@@ -33,10 +65,17 @@ export function SentimentAnalysisPage({
   const [prediction, setPrediction] = useState<MlSentimentPredictResponse | null>(null);
   const [predictError, setPredictError] = useState<string | null>(null);
 
-  const liveQuery = useAsyncData(
-    () => intelligenceService.getMlSentimentOverview(apiBaseUrl),
-    [apiBaseUrl]
-  );
+  const [sentimentFilter, setSentimentFilter] = useState<'all' | SentimentPolarity>('all');
+  const [reviewSearch, setReviewSearch] = useState('');
+  const [showAllReviews, setShowAllReviews] = useState(false);
+
+  const liveQuery = useAsyncData(async () => {
+    const [overview, reviews] = await Promise.all([
+      intelligenceService.getMlSentimentOverview(apiBaseUrl),
+      intelligenceService.getReviews(apiBaseUrl).catch(() => []),
+    ]);
+    return { overview, reviews };
+  }, [apiBaseUrl]);
 
   const handlePredict = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -53,6 +92,19 @@ export function SentimentAnalysisPage({
     }
   };
 
+  const filteredReviews = useMemo(() => {
+    const list = liveQuery.data?.reviews ?? [];
+    const q = reviewSearch.trim().toLowerCase();
+    return list.filter((r) => {
+      if (sentimentFilter !== 'all' && r.sentimentLabel !== sentimentFilter) return false;
+      if (q) {
+        const hay = `${r.productName} ${r.author} ${r.text} ${r.platform}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }, [liveQuery.data?.reviews, sentimentFilter, reviewSearch]);
+
   if (liveQuery.loading) return <LoadingSkeletonGrid rows={4} />;
   if (liveQuery.error || !liveQuery.data) {
     return (
@@ -68,16 +120,21 @@ export function SentimentAnalysisPage({
     );
   }
 
-  const overview = liveQuery.data;
+  const { overview, reviews } = liveQuery.data;
   const metrics = overview.evaluation_metrics;
   const isReady = overview.model_status === 'ready';
+  const languageEntries = Object.entries(overview.language_distribution || {}).sort(
+    (a, b) => b[1] - a[1]
+  );
+  const totalLangCount = Math.max(
+    1,
+    languageEntries.reduce((sum, [, cnt]) => sum + cnt, 0)
+  );
+  const displayedReviews = showAllReviews ? filteredReviews : filteredReviews.slice(0, 12);
 
   return (
     <div className="space-y-6">
-      <LiveStatusBanner
-        lang={lang}
-        lastUpdatedAt={overview.last_trained_at}
-      />
+      <LiveStatusBanner lang={lang} lastUpdatedAt={overview.last_trained_at} />
 
       {/* Model Status Banner */}
       <div
@@ -96,21 +153,17 @@ export function SentimentAnalysisPage({
           <div className="text-xs leading-relaxed text-[var(--text-secondary)]">
             <div className="font-semibold text-[var(--text-primary)]">
               {isReady
-                ? 'Modèle prêt · TF-IDF + Logistic Regression'
+                ? lang === 'fr'
+                  ? `Modèle prêt · ${overview.total_analyzed}/${overview.total_reviews} avis`
+                  : `Model ready · ${overview.total_analyzed}/${overview.total_reviews} reviews`
                 : overview.model_status === 'insufficient_data'
                   ? lang === 'fr'
-                    ? 'Données insuffisantes (insufficient_data) pour entraîner le classifieur NLP'
-                    : 'Insufficient data (insufficient_data) to train the NLP classifier'
+                    ? 'Données insuffisantes'
+                    : 'Insufficient data'
                   : lang === 'fr'
-                    ? 'Modèle non entraîné — lancez l’entraînement depuis AI Insights'
-                    : 'Model not trained — trigger training from AI Insights'}
+                    ? 'Non entraîné'
+                    : 'Not trained'}
             </div>
-            <p className="mt-0.5">
-              {overview.message ??
-                (lang === 'fr'
-                  ? `${overview.total_reviews} avis réels en base · ${overview.total_analyzed} classifiés · Supervision faible par note étoilée (≥4 positif, 3 neutre, ≤2 négatif).`
-                  : `${overview.total_reviews} real reviews in DB · ${overview.total_analyzed} classified · Weak supervision via star rating.`)}
-            </p>
           </div>
         </div>
         {overview.last_trained_at && (
@@ -172,17 +225,10 @@ export function SentimentAnalysisPage({
           <Card>
             <CardHeader>
               <CardTitle>
-                {lang === 'fr'
-                  ? 'Distribution NLP & Langues Détectées'
-                  : 'NLP Distribution & Detected Languages'}
+                {lang === 'fr' ? 'Sentiments & Langues' : 'Sentiment & Languages'}
               </CardTitle>
-              <CardDescription>
-                {Object.entries(overview.language_distribution)
-                  .map(([k, v]) => `${k.toUpperCase()}: ${v}`)
-                  .join(' · ') || '—'}
-              </CardDescription>
             </CardHeader>
-            <CardContent>
+            <CardContent className="space-y-4">
               {isReady ? (
                 <SentimentChart
                   counts={{
@@ -191,10 +237,10 @@ export function SentimentAnalysisPage({
                     negative: overview.negative,
                   }}
                   lang={lang}
-                  height={250}
+                  height={230}
                 />
               ) : (
-                <div className="h-[250px] flex flex-col items-center justify-center text-center px-4 text-xs text-[var(--text-secondary)] space-y-2">
+                <div className="h-[230px] flex flex-col items-center justify-center text-center px-4 text-xs text-[var(--text-secondary)] space-y-2">
                   <div className="font-mono font-semibold text-[#F59E0B]">
                     {overview.model_status}
                   </div>
@@ -206,28 +252,100 @@ export function SentimentAnalysisPage({
                   </p>
                 </div>
               )}
+
+              {languageEntries.length > 0 && (
+                <div className="pt-3 border-t border-[var(--border-subtle)] space-y-2">
+                  <div className="text-[11px] font-medium text-[var(--text-secondary)]">
+                    {lang === 'fr' ? 'Répartition par langue détectée' : 'Breakdown by detected language'}
+                  </div>
+                  <div className="space-y-1.5">
+                    {languageEntries.map(([code, count]) => {
+                      const meta = LANGUAGE_LABELS[code] ?? {
+                        fr: code.toUpperCase(),
+                        en: code.toUpperCase(),
+                        color: '#94A3B8',
+                      };
+                      const pct = Math.round((count / totalLangCount) * 100);
+                      return (
+                        <div key={code} className="space-y-1 text-xs">
+                          <div className="flex items-center justify-between">
+                            <span className="text-[var(--text-primary)] font-medium">
+                              {lang === 'fr' ? meta.fr : meta.en}
+                            </span>
+                            <span className="font-mono text-[var(--text-secondary)] tabular-nums">
+                              {count} ({pct}%)
+                            </span>
+                          </div>
+                          <div className="h-1.5 w-full rounded-full bg-[var(--bg-app)] overflow-hidden">
+                            <div
+                              className="h-full rounded-full transition-all"
+                              style={{ width: `${pct}%`, backgroundColor: meta.color }}
+                            />
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
             </CardContent>
           </Card>
 
           <Card>
             <CardHeader>
               <CardTitle>
-                {lang === 'fr' ? 'Métriques d’Évaluation (Test Set)' : 'Evaluation Metrics (Test Set)'}
+                {lang === 'fr' ? 'Évaluation & Plateformes' : 'Evaluation & Platforms'}
               </CardTitle>
-              <CardDescription>
-                {metrics?.train_samples !== undefined
-                  ? `Train: ${metrics.train_samples} · Test: ${metrics.test_samples} · ${metrics.labeling_method ?? ''}`
-                  : lang === 'fr'
-                    ? 'Métriques disponibles après entraînement sur données suffisantes'
-                    : 'Metrics available after training on sufficient data'}
-              </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
-              {!metrics || metrics.accuracy === undefined ? (
+              {!metrics ? (
                 <div className="text-xs text-[var(--text-secondary)]">
                   {lang === 'fr'
                     ? 'Aucune évaluation enregistrée pour le moment.'
                     : 'No evaluation metrics recorded yet.'}
+                </div>
+              ) : metrics.accuracy == null ? (
+                <div className="space-y-3 text-xs">
+                  <div className="rounded-lg bg-[#F59E0B]/10 border border-[#F59E0B]/30 px-3 py-2.5 text-[#F59E0B]">
+                    <div className="font-semibold">
+                      {lang === 'fr'
+                        ? 'Validation supervisée indisponible (pas de jeu de test annoté humainement)'
+                        : 'Supervised validation unavailable (no human-annotated test set)'}
+                    </div>
+                    {(metrics.limitation ?? metrics.limitation_note) && (
+                      <p className="mt-1 opacity-90">{metrics.limitation ?? metrics.limitation_note}</p>
+                    )}
+                  </div>
+                  <div className="grid grid-cols-2 gap-2">
+                    <div className="rounded-lg bg-[var(--bg-app)] border border-[var(--border-subtle)] p-2.5">
+                      <div className="text-[var(--text-muted)]">
+                        {lang === 'fr' ? 'Méthode' : 'Method'}
+                      </div>
+                      <div className="font-mono font-medium mt-0.5 break-all">
+                        {metrics.labeling_method ?? 'weak_supervision_star_rating'}
+                      </div>
+                    </div>
+                    <div className="rounded-lg bg-[var(--bg-app)] border border-[var(--border-subtle)] p-2.5">
+                      <div className="text-[var(--text-muted)]">
+                        {lang === 'fr' ? 'Échantillons analysés' : 'Analyzed samples'}
+                      </div>
+                      <div className="font-mono font-semibold mt-0.5">
+                        {metrics.total_annotated_samples ?? overview.total_analyzed}
+                      </div>
+                    </div>
+                  </div>
+                  {metrics.class_distribution && (
+                    <div className="flex flex-wrap gap-2">
+                      {Object.entries(metrics.class_distribution).map(([label, count]) => (
+                        <span
+                          key={label}
+                          className="rounded-md bg-[var(--bg-app)] border border-[var(--border-subtle)] px-2.5 py-1 font-mono"
+                        >
+                          {label}: <strong>{count}</strong>
+                        </span>
+                      ))}
+                    </div>
+                  )}
                 </div>
               ) : (
                 <>
@@ -296,6 +414,40 @@ export function SentimentAnalysisPage({
                   )}
                 </>
               )}
+
+              {overview.by_platform.length > 0 && (
+                <div className="pt-3 border-t border-[var(--border-subtle)] space-y-2">
+                  <div className="text-[11px] font-medium text-[var(--text-secondary)]">
+                    {lang === 'fr' ? 'Sentiments par plateforme' : 'Sentiment by platform'}
+                  </div>
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-xs border-collapse">
+                      <thead>
+                        <tr className="border-b border-[var(--border-subtle)] text-[var(--text-muted)]">
+                          <th className="py-1.5 pr-2 text-left font-medium">Plateforme</th>
+                          <th className="py-1.5 px-2 text-right font-medium text-[#10B981]">Pos.</th>
+                          <th className="py-1.5 px-2 text-right font-medium text-[#F59E0B]">Neu.</th>
+                          <th className="py-1.5 px-2 text-right font-medium text-[#EF4444]">Nég.</th>
+                          <th className="py-1.5 pl-2 text-right font-medium">Total</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-[var(--border-subtle)] font-mono tabular-nums">
+                        {overview.by_platform.map((row) => (
+                          <tr key={row.platform}>
+                            <td className="py-1.5 pr-2 font-sans font-medium text-[var(--text-primary)]">
+                              {row.platform}
+                            </td>
+                            <td className="py-1.5 px-2 text-right text-[#10B981]">{row.positive}</td>
+                            <td className="py-1.5 px-2 text-right text-[#F59E0B]">{row.neutral}</td>
+                            <td className="py-1.5 px-2 text-right text-[#EF4444]">{row.negative}</td>
+                            <td className="py-1.5 pl-2 text-right text-[var(--text-primary)]">{row.total}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              )}
             </CardContent>
           </Card>
         </div>
@@ -305,15 +457,8 @@ export function SentimentAnalysisPage({
       <Card>
         <CardHeader>
           <CardTitle>
-            {lang === 'fr'
-              ? 'Testeur d’Inférence NLP'
-              : 'Live NLP Inference Tester'}
+            {lang === 'fr' ? 'Testeur NLP' : 'NLP Tester'}
           </CardTitle>
-          <CardDescription>
-            {lang === 'fr'
-              ? 'Utilise uniquement le modèle entraîné et sauvegardé (sentiment_model.joblib). Aucune règle statique.'
-              : 'Uses exclusively the trained saved artifact (sentiment_model.joblib). No hardcoded keyword rules.'}
-          </CardDescription>
         </CardHeader>
         <CardContent className="space-y-3">
           <form onSubmit={handlePredict} className="flex flex-wrap gap-3">
@@ -340,17 +485,60 @@ export function SentimentAnalysisPage({
           </form>
           {predictError && <div className="text-xs text-[#EF4444]">{predictError}</div>}
           {prediction && (
-            <div className="rounded-lg bg-[var(--bg-app)] border border-[var(--border-subtle)] p-3 text-xs space-y-1">
+            <div className="rounded-lg bg-[var(--bg-app)] border border-[var(--border-subtle)] p-3 text-xs space-y-2">
               {prediction.status === 'success' ? (
                 <>
-                  <div>
-                    <strong>Sentiment :</strong>{' '}
-                    <span className="font-mono text-[#06B6D4]">{prediction.sentiment}</span> ·{' '}
-                    <strong>Confiance :</strong>{' '}
-                    <span className="font-mono">{Math.round((prediction.confidence ?? 0) * 100)}%</span> ·{' '}
-                    <strong>Langue :</strong>{' '}
-                    <span className="font-mono">{prediction.detected_language}</span>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <strong>Sentiment :</strong>
+                    {prediction.sentiment && (
+                      <span
+                        className={`rounded-md border px-2 py-0.5 font-mono font-semibold ${
+                          SENTIMENT_META[prediction.sentiment]?.className ?? ''
+                        }`}
+                      >
+                        {lang === 'fr'
+                          ? SENTIMENT_META[prediction.sentiment]?.fr
+                          : SENTIMENT_META[prediction.sentiment]?.en}
+                      </span>
+                    )}
+                    <span>
+                      · <strong>Confiance :</strong>{' '}
+                      <span className="font-mono">{Math.round((prediction.confidence ?? 0) * 100)}%</span>
+                    </span>
+                    <span>
+                      · <strong>Langue :</strong>{' '}
+                      <span className="font-mono">{prediction.detected_language ?? '—'}</span>
+                    </span>
                   </div>
+                  {prediction.probabilities && (
+                    <div className="grid grid-cols-3 gap-2 pt-1">
+                      {(['positive', 'neutral', 'negative'] as const).map((k) => {
+                        const pct = Math.round((prediction.probabilities?.[k] ?? 0) * 100);
+                        return (
+                          <div key={k} className="space-y-1">
+                            <div className="flex justify-between font-mono text-[11px]">
+                              <span>{k}</span>
+                              <span>{pct}%</span>
+                            </div>
+                            <div className="h-1.5 rounded-full bg-[var(--bg-card)] overflow-hidden">
+                              <div
+                                className="h-full rounded-full"
+                                style={{
+                                  width: `${pct}%`,
+                                  backgroundColor:
+                                    k === 'positive'
+                                      ? '#10B981'
+                                      : k === 'neutral'
+                                        ? '#F59E0B'
+                                        : '#EF4444',
+                                }}
+                              />
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
                   <div className="text-[var(--text-muted)] font-mono">
                     Source : {prediction.model_source}
                   </div>
@@ -369,6 +557,134 @@ export function SentimentAnalysisPage({
           )}
         </CardContent>
       </Card>
+
+      {/* Complete Classified Reviews Explorer */}
+      {reviews.length > 0 && (
+        <Card>
+          <CardHeader>
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <CardTitle>
+                  {lang === 'fr'
+                    ? `Avis Classifiés (${filteredReviews.length}/${reviews.length})`
+                    : `Classified Reviews (${filteredReviews.length}/${reviews.length})`}
+                </CardTitle>
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                {(['all', 'positive', 'neutral', 'negative'] as const).map((f) => (
+                  <button
+                    key={f}
+                    type="button"
+                    onClick={() => setSentimentFilter(f)}
+                    className={`rounded-lg px-2.5 py-1 text-xs font-medium border transition-colors cursor-pointer ${
+                      sentimentFilter === f
+                        ? 'bg-[#6366F1] text-white border-[#6366F1]'
+                        : 'bg-[var(--bg-app)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:text-[var(--text-primary)]'
+                    }`}
+                  >
+                    {f === 'all'
+                      ? lang === 'fr'
+                        ? 'Tous'
+                        : 'All'
+                      : lang === 'fr'
+                        ? SENTIMENT_META[f].fr
+                        : SENTIMENT_META[f].en}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="relative max-w-md">
+              <Search className="h-3.5 w-3.5 text-[var(--text-muted)] absolute left-3 top-1/2 -translate-y-1/2" />
+              <Input
+                value={reviewSearch}
+                onChange={(e) => setReviewSearch(e.target.value)}
+                placeholder={
+                  lang === 'fr'
+                    ? 'Rechercher un produit, auteur ou texte…'
+                    : 'Search product, author, or review text…'
+                }
+                className="pl-8"
+              />
+            </div>
+
+            {displayedReviews.length === 0 ? (
+              <div className="py-8 text-center text-xs text-[var(--text-secondary)]">
+                {lang === 'fr'
+                  ? 'Aucun avis ne correspond à ce filtre.'
+                  : 'No reviews match this filter.'}
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                {displayedReviews.map((rev) => {
+                  const extUrl = safeExternalUrl(rev.sourceUrl);
+                  const sentMeta = rev.sentimentLabel ? SENTIMENT_META[rev.sentimentLabel] : null;
+                  return (
+                    <div
+                      key={rev.id}
+                      className="rounded-lg bg-[var(--bg-app)] border border-[var(--border-subtle)] p-3 text-xs space-y-2"
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="min-w-0">
+                          <div className="font-semibold text-[var(--text-primary)] truncate">
+                            {rev.productName}
+                          </div>
+                          <div className="text-[11px] text-[var(--text-muted)]">
+                            {rev.author} · {rev.platform} · {formatDateShort(rev.date, lang)}
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-1.5 shrink-0">
+                          <span className="inline-flex items-center gap-0.5 font-mono font-semibold text-[#F59E0B]">
+                            <Star className="h-3 w-3 fill-[#F59E0B]" />
+                            {rev.rating}
+                          </span>
+                          {sentMeta && (
+                            <span className={`rounded-md border px-2 py-0.5 font-medium ${sentMeta.className}`}>
+                              {lang === 'fr' ? sentMeta.fr : sentMeta.en}
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                      <p className="text-[var(--text-secondary)] leading-relaxed">{rev.text}</p>
+                      {extUrl && (
+                        <a
+                          href={extUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-[11px] text-[#6366F1] hover:underline"
+                        >
+                          {lang === 'fr' ? 'Voir la source' : 'View source'}
+                          <ExternalLink className="h-3 w-3" />
+                        </a>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+
+            {filteredReviews.length > 12 && (
+              <div className="flex justify-center pt-1">
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setShowAllReviews((prev) => !prev)}
+                >
+                  {showAllReviews
+                    ? lang === 'fr'
+                      ? 'Afficher moins (12 avis)'
+                      : 'Show less (12 reviews)'
+                    : lang === 'fr'
+                      ? `Afficher tous les avis (${filteredReviews.length})`
+                      : `Show all reviews (${filteredReviews.length})`}
+                </Button>
+              </div>
+            )}
+          </CardContent>
+        </Card>
+      )}
     </div>
   );
 }

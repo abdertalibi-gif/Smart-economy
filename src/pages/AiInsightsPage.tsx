@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   AlertOctagon,
   AlertTriangle,
@@ -6,6 +6,7 @@ import {
   Clock3,
   Play,
   RefreshCw,
+  Search,
 } from 'lucide-react';
 import type {
   Currency,
@@ -24,6 +25,14 @@ import { Button } from '../components/ui/button';
 import { Input, Select } from '../components/ui/input';
 import { LiveStatusBanner } from '../components/common/LiveStatusBanner';
 import { ErrorStateView, LoadingSkeletonGrid } from '../components/common/StateViews';
+
+const CLUSTER_COLORS = ['#6366F1', '#06B6D4', '#10B981', '#F59E0B', '#EC4899', '#8B5CF6'];
+
+function formatPlainPrice(val: number | null | undefined, code?: string): string {
+  if (val == null || !Number.isFinite(val)) return 'N/D';
+  const num = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 2 }).format(val);
+  return code ? `${num} ${code}` : num;
+}
 
 function renderStateMeta(state: MlModelState | 'training', lang: Language) {
   switch (state) {
@@ -71,7 +80,6 @@ export function AiInsightsPage({
   apiBaseUrl: string;
 }) {
   const copy = getUiCopy(lang);
-  // Token conservé strictement en mémoire JS (jamais en localStorage/sessionStorage)
   const [apiKey, setApiKey] = useState(() => getInMemoryScraperApiKey());
   const [training, setTraining] = useState(false);
   const [trainFeedback, setTrainFeedback] = useState<string | null>(null);
@@ -82,6 +90,18 @@ export function AiInsightsPage({
   const [forecastData, setForecastData] = useState<MlForecastResponse | null>(null);
   const [forecastLoading, setForecastLoading] = useState(false);
   const [forecastError, setForecastError] = useState<string | null>(null);
+
+  // Interactive browsing controls for full content visibility
+  const [clusterFilter, setClusterFilter] = useState<string>('all');
+  const [clusterSearch, setClusterSearch] = useState('');
+  const [showAllClusters, setShowAllClusters] = useState(false);
+
+  const [anomalyTypeFilter, setAnomalyTypeFilter] = useState<string>('all');
+  const [showAllAnomalies, setShowAllAnomalies] = useState(false);
+
+  const [recSearch, setRecSearch] = useState('');
+  const [recPositionFilter, setRecPositionFilter] = useState<string>('all');
+  const [showAllRecs, setShowAllRecs] = useState(false);
 
   const liveQuery = useAsyncData(async () => {
     const [status, overview, quality, clustering, anomalies, recommendations, products, health] =
@@ -170,6 +190,57 @@ export function AiInsightsPage({
     }
   };
 
+  const clusterDistribution = useMemo(() => {
+    const clusters = liveQuery.data?.clustering.clusters ?? [];
+    const counts = new Map<string, number>();
+    for (const c of clusters) {
+      counts.set(c.cluster_label, (counts.get(c.cluster_label) ?? 0) + 1);
+    }
+    return Array.from(counts.entries()).sort((a, b) => a[0].localeCompare(b[0]));
+  }, [liveQuery.data?.clustering.clusters]);
+
+  const filteredClusters = useMemo(() => {
+    const clusters = liveQuery.data?.clustering.clusters ?? [];
+    const q = clusterSearch.trim().toLowerCase();
+    return clusters.filter((c) => {
+      if (clusterFilter !== 'all' && c.cluster_label !== clusterFilter) return false;
+      if (q && !`${c.product_name} ${c.category ?? ''} ${c.cluster_label}`.toLowerCase().includes(q)) {
+        return false;
+      }
+      return true;
+    });
+  }, [liveQuery.data?.clustering.clusters, clusterFilter, clusterSearch]);
+
+  const filteredAnomalies = useMemo(() => {
+    const list = liveQuery.data?.anomalies.anomalies ?? [];
+    if (anomalyTypeFilter === 'all') return list;
+    return list.filter((a) => a.anomaly_type === anomalyTypeFilter);
+  }, [liveQuery.data?.anomalies.anomalies, anomalyTypeFilter]);
+
+  const positioningOptions = useMemo(() => {
+    const recs = liveQuery.data?.recommendations.recommendations ?? [];
+    return Array.from(
+      new Set(recs.map((r) => r.positioning).filter((p): p is string => Boolean(p)))
+    ).sort();
+  }, [liveQuery.data?.recommendations.recommendations]);
+
+  const filteredRecommendations = useMemo(() => {
+    const list = liveQuery.data?.recommendations.recommendations ?? [];
+    const q = recSearch.trim().toLowerCase();
+    return list.filter((r) => {
+      if (recPositionFilter !== 'all' && r.positioning !== recPositionFilter) return false;
+      if (
+        q &&
+        !`${r.product_name ?? ''} ${r.sub_category ?? ''} ${r.positioning ?? ''} ${r.explanation ?? ''}`
+          .toLowerCase()
+          .includes(q)
+      ) {
+        return false;
+      }
+      return true;
+    });
+  }, [liveQuery.data?.recommendations.recommendations, recSearch, recPositionFilter]);
+
   if (liveQuery.loading) return <LoadingSkeletonGrid rows={4} />;
   if (liveQuery.error || !liveQuery.data) {
     return (
@@ -189,19 +260,20 @@ export function AiInsightsPage({
     liveQuery.data;
 
   const modelCards = [
-    { key: 'sentiment', title: 'NLP Sentiment (TF-IDF + LogReg)', entry: status.models.sentiment },
+    { key: 'sentiment', title: 'NLP Sentiment (Multilingue)', entry: status.models.sentiment },
     { key: 'clustering', title: 'Product Clustering (K-Means)', entry: status.models.clustering },
-    { key: 'anomaly', title: 'Price Anomalies (IsoForest + IQR)', entry: status.models.anomaly },
+    { key: 'anomaly', title: 'Price Anomalies (IQR + Z-Score)', entry: status.models.anomaly },
     { key: 'forecasting', title: 'Price Forecasting (Ridge)', entry: status.models.forecasting },
     { key: 'recommendations', title: 'Price Recommendations', entry: status.models.recommendations },
   ];
 
+  const displayedClusters = showAllClusters ? filteredClusters : filteredClusters.slice(0, 12);
+  const displayedAnomalies = showAllAnomalies ? filteredAnomalies : filteredAnomalies.slice(0, 10);
+  const displayedRecs = showAllRecs ? filteredRecommendations : filteredRecommendations.slice(0, 10);
+
   return (
     <div className="space-y-6">
-      <LiveStatusBanner
-        lang={lang}
-        lastUpdatedAt={status.last_updated_at}
-      />
+      <LiveStatusBanner lang={lang} lastUpdatedAt={status.last_updated_at} />
 
       {/* Training Trigger & Global Data Readiness */}
       <Card>
@@ -209,15 +281,8 @@ export function AiInsightsPage({
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
               <CardTitle>
-                {lang === 'fr'
-                  ? 'Pilotage du Pipeline Machine Learning & NLP'
-                  : 'Machine Learning & NLP Pipeline Control'}
+                {lang === 'fr' ? 'Pipeline ML & NLP' : 'ML & NLP Pipeline'}
               </CardTitle>
-              <CardDescription className="mt-1">
-                {lang === 'fr'
-                  ? 'Entraînement exclusivement sur les données réelles vérifiées en base SQL. Aucune donnée synthétique.'
-                  : 'Model training exclusively on verified real SQL records. Zero synthetic data.'}
-              </CardDescription>
             </div>
             <span className="text-xs font-mono text-[var(--text-muted)]">
               {lang === 'fr' ? 'Dernière mise à jour :' : 'Last updated:'}{' '}
@@ -292,8 +357,9 @@ export function AiInsightsPage({
               </div>
             </div>
             <div className="rounded-lg bg-[var(--bg-app)] border border-[var(--border-subtle)] p-3">
-              <div className="text-[11px] text-[var(--text-muted)]">Devises</div>
+              <div className="text-[11px] text-[var(--text-muted)]">Score Qualité / Devises</div>
               <div className="font-mono text-xs font-semibold mt-1">
+                {quality.quality_score != null ? `${quality.quality_score.toFixed(1)}/100 · ` : ''}
                 {Object.keys(quality.currencies_present).length > 0
                   ? Object.entries(quality.currencies_present)
                       .map(([c, n]) => `${c}: ${n}`)
@@ -302,33 +368,69 @@ export function AiInsightsPage({
               </div>
             </div>
           </div>
+
+          {quality.warnings && quality.warnings.length > 0 && (
+            <div className="rounded-lg bg-[#F59E0B]/10 border border-[#F59E0B]/30 px-3 py-2 text-[11px] text-[#F59E0B] space-y-0.5">
+              {quality.warnings.map((w, idx) => (
+                <div key={idx}>• {w}</div>
+              ))}
+            </div>
+          )}
         </CardContent>
       </Card>
 
       {/* 5 Model Status Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
         {modelCards.map(({ key, title, entry }) => {
-          const effectiveState = training ? 'training' : entry.state;
+          const hasRun = Boolean(entry.last_trained_at);
+          const effectiveState = training
+            ? 'training'
+            : entry.state === 'ready' && !hasRun
+              ? 'insufficient_data'
+              : entry.state;
           const meta = renderStateMeta(effectiveState, lang);
           const StatusIcon = meta.Icon;
+          const displayLabel =
+            !training && entry.state === 'ready' && !hasRun
+              ? lang === 'fr'
+                ? 'Aucun run exécuté'
+                : 'Not yet trained'
+              : meta.label;
+          const borderAccent =
+            effectiveState === 'ready'
+              ? 'border-[#10B981]/30'
+              : effectiveState === 'failed'
+                ? 'border-[#EF4444]/30'
+                : effectiveState === 'insufficient_data'
+                  ? 'border-[#F59E0B]/30'
+                  : '';
           return (
-            <Card key={key} className="p-4 flex flex-col justify-between gap-3">
-              <div>
-                <div className="text-xs font-semibold text-[var(--text-primary)]">{title}</div>
-                <div className={`inline-flex items-center gap-1.5 text-xs font-medium mt-2 ${meta.color}`}>
-                  <StatusIcon className={`h-3.5 w-3.5 ${training ? 'animate-spin' : ''}`} />
-                  <span>{meta.label}</span>
+            <Card key={key} className={`p-4 flex flex-col justify-between gap-3 ${borderAccent}`}>
+              <div className="space-y-2">
+                <div className="text-xs font-semibold text-[var(--text-primary)] leading-snug">
+                  {title}
                 </div>
+                <div className={`inline-flex items-center gap-1.5 text-xs font-medium ${meta.color}`}>
+                  <StatusIcon className={`h-3.5 w-3.5 shrink-0 ${training ? 'animate-spin' : ''}`} />
+                  <span>{displayLabel}</span>
+                </div>
+                {entry.message && (
+                  <p className="text-[11px] leading-relaxed text-[var(--text-secondary)]">
+                    {entry.message}
+                  </p>
+                )}
               </div>
-              <div className="text-[11px] text-[var(--text-muted)] space-y-1">
-                {entry.message && <p className="line-clamp-3">{entry.message}</p>}
-                <div className="font-mono">
-                  {entry.last_trained_at
-                    ? formatDateShort(entry.last_trained_at, lang)
+              <div className="pt-2 border-t border-[var(--border-subtle)]/70 flex items-center justify-between gap-2 text-[11px]">
+                <span className="text-[var(--text-muted)]">
+                  {lang === 'fr' ? 'Dernier run' : 'Last run'}
+                </span>
+                <span className={`font-mono ${hasRun ? 'text-[var(--text-primary)]' : 'text-[#F59E0B]'}`}>
+                  {hasRun
+                    ? formatDateShort(entry.last_trained_at!, lang)
                     : lang === 'fr'
-                      ? 'Aucun run'
-                      : 'No run'}
-                </div>
+                      ? 'Non exécuté'
+                      : 'Never'}
+                </span>
               </div>
             </Card>
           );
@@ -340,18 +442,20 @@ export function AiInsightsPage({
         <Card>
           <CardHeader>
             <CardTitle>
-              {lang === 'fr' ? 'Segmentation Produits (K-Means)' : 'Product Clustering (K-Means)'}
+              {lang === 'fr'
+                ? `Segmentation Produits K-Means (${filteredClusters.length}/${clustering.total_clustered})`
+                : `Product Clustering K-Means (${filteredClusters.length}/${clustering.total_clustered})`}
             </CardTitle>
             <CardDescription>
               {clustering.model_status === 'ready' && clustering.metrics
-                ? `K=${clustering.metrics.n_clusters ?? '—'} · Devise ${clustering.metrics.currency ?? '—'} · Échantillons=${clustering.metrics.usable_products ?? clustering.total_clustered} · Silhouette=${clustering.metrics.silhouette_score ?? '—'}`
+                ? `K=${clustering.metrics.n_clusters ?? '—'} · ${clustering.metrics.currency ?? '—'} · Silhouette=${clustering.metrics.silhouette_score ?? '—'}${clustering.metrics.davies_bouldin_index != null ? ` · DB=${clustering.metrics.davies_bouldin_index}` : ''}${clustering.metrics.calinski_harabasz_index != null ? ` · CH=${clustering.metrics.calinski_harabasz_index}` : ''}`
                 : clustering.message ??
                   (lang === 'fr'
                     ? 'En attente de données suffisantes et d’entraînement.'
                     : 'Awaiting sufficient data and training.')}
             </CardDescription>
           </CardHeader>
-          <CardContent>
+          <CardContent className="space-y-4">
             {clustering.model_status !== 'ready' || clustering.clusters.length === 0 ? (
               <div className="text-xs text-[var(--text-secondary)] py-6 text-center">
                 {clustering.model_status === 'not_trained'
@@ -364,51 +468,142 @@ export function AiInsightsPage({
                       : 'Insufficient data to compute reliable clusters.')}
               </div>
             ) : (
-              <div className="overflow-x-auto">
-                <table className="w-full text-left border-collapse text-xs">
-                  <thead>
-                    <tr className="border-b border-[var(--border-subtle)] text-[var(--text-secondary)]">
-                      <th className="py-2 pr-3 font-medium">Produit</th>
-                      <th className="py-2 px-3 font-medium">Segment</th>
-                      <th className="py-2 pl-3 font-medium text-right">Distance</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-[var(--border-subtle)]">
-                    {clustering.clusters.slice(0, 8).map((c) => (
-                      <tr key={c.product_id}>
-                        <td className="py-2 pr-3 font-medium text-[var(--text-primary)] truncate max-w-[190px]">
-                          {c.product_name}
-                        </td>
-                        <td className="py-2 px-3 text-[#06B6D4]">{c.cluster_label}</td>
-                        <td className="py-2 pl-3 text-right font-mono tabular-nums">
-                          {c.distance_to_center.toFixed(3)}
-                        </td>
-                      </tr>
+              <>
+                {clusterDistribution.length > 0 && (
+                  <div className="space-y-1.5">
+                    {clusterDistribution.map(([label, cnt], idx) => {
+                      const pct = Math.round((cnt / Math.max(1, clustering.total_clustered)) * 100);
+                      return (
+                        <div key={label} className="text-[11px] space-y-1">
+                          <div className="flex justify-between">
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setClusterFilter((prev) => (prev === label ? 'all' : label))
+                              }
+                              className={`font-medium cursor-pointer hover:underline ${
+                                clusterFilter === label
+                                  ? 'text-[#6366F1]'
+                                  : 'text-[var(--text-primary)]'
+                              }`}
+                            >
+                              {label}
+                            </button>
+                            <span className="font-mono text-[var(--text-muted)]">
+                              {cnt} ({pct}%)
+                            </span>
+                          </div>
+                          <div className="h-1.5 rounded-full bg-[var(--bg-app)] overflow-hidden">
+                            <div
+                              className="h-full rounded-full"
+                              style={{
+                                width: `${Math.max(2, pct)}%`,
+                                backgroundColor: CLUSTER_COLORS[idx % CLUSTER_COLORS.length],
+                              }}
+                            />
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+
+                <div className="flex flex-wrap items-center gap-2">
+                  <div className="relative flex-1 min-w-[160px]">
+                    <Search className="h-3.5 w-3.5 text-[var(--text-muted)] absolute left-2.5 top-1/2 -translate-y-1/2" />
+                    <Input
+                      value={clusterSearch}
+                      onChange={(e) => setClusterSearch(e.target.value)}
+                      placeholder={lang === 'fr' ? 'Filtrer produit…' : 'Filter product…'}
+                      className="pl-8 h-8 text-xs"
+                    />
+                  </div>
+                  <Select
+                    value={clusterFilter}
+                    onChange={(e) => setClusterFilter(e.target.value)}
+                    className="h-8 text-xs"
+                  >
+                    <option value="all">{lang === 'fr' ? 'Tous les segments' : 'All segments'}</option>
+                    {clusterDistribution.map(([label]) => (
+                      <option key={label} value={label}>
+                        {label}
+                      </option>
                     ))}
-                  </tbody>
-                </table>
-              </div>
+                  </Select>
+                </div>
+
+                <div className="overflow-x-auto max-h-[360px] overflow-y-auto">
+                  <table className="w-full text-left border-collapse text-xs">
+                    <thead className="sticky top-0 bg-[var(--bg-card)]">
+                      <tr className="border-b border-[var(--border-subtle)] text-[var(--text-secondary)]">
+                        <th className="py-2 pr-3 font-medium">Produit</th>
+                        <th className="py-2 px-3 font-medium">Segment</th>
+                        <th className="py-2 pl-3 font-medium text-right">Distance</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[var(--border-subtle)]">
+                      {displayedClusters.map((c) => (
+                        <tr key={c.product_id}>
+                          <td className="py-2 pr-3 font-medium text-[var(--text-primary)] truncate max-w-[210px]">
+                            {c.product_name}
+                          </td>
+                          <td className="py-2 px-3 text-[#06B6D4] whitespace-nowrap">{c.cluster_label}</td>
+                          <td className="py-2 pl-3 text-right font-mono tabular-nums">
+                            {c.distance_to_center.toFixed(3)}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+
+                {filteredClusters.length > 12 && (
+                  <div className="flex justify-center">
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setShowAllClusters((p) => !p)}
+                    >
+                      {showAllClusters
+                        ? lang === 'fr'
+                          ? 'Réduire (12 produits)'
+                          : 'Show less (12 products)'
+                        : lang === 'fr'
+                          ? `Voir tout (${filteredClusters.length} produits)`
+                          : `Show all (${filteredClusters.length} products)`}
+                    </Button>
+                  </div>
+                )}
+              </>
             )}
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader>
-            <CardTitle>
-              {lang === 'fr'
-                ? 'Anomalies Tarifaires (Isolation Forest + IQR)'
-                : 'Price Anomalies (Isolation Forest + IQR)'}
-            </CardTitle>
-            <CardDescription>
-              {anomalies.model_status === 'ready'
-                ? `${anomalies.total_anomalies} anomalie(s) détectée(s) sur ${anomalies.metrics?.observations_analyzed ?? 0} observations comparables`
-                : anomalies.message ??
-                  (lang === 'fr'
-                    ? 'Aucune analyse d’anomalie exécutée.'
-                    : 'No anomaly scan executed yet.')}
-            </CardDescription>
+            <div className="flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <CardTitle>
+                  {lang === 'fr'
+                    ? `Anomalies (${filteredAnomalies.length}/${anomalies.total_anomalies})`
+                    : `Anomalies (${filteredAnomalies.length}/${anomalies.total_anomalies})`}
+                </CardTitle>
+              </div>
+              {anomalies.anomalies.length > 0 && (
+                <Select
+                  value={anomalyTypeFilter}
+                  onChange={(e) => setAnomalyTypeFilter(e.target.value)}
+                  className="h-8 text-xs"
+                >
+                  <option value="all">{lang === 'fr' ? 'Tous types' : 'All types'}</option>
+                  <option value="data_error">{lang === 'fr' ? 'Écart extrême / erreur' : 'Data error'}</option>
+                  <option value="statistical_outlier">{lang === 'fr' ? 'Valeur atypique' : 'Statistical outlier'}</option>
+                </Select>
+              )}
+            </div>
           </CardHeader>
-          <CardContent>
+          <CardContent className="space-y-3">
             {anomalies.model_status !== 'ready' ? (
               <div className="text-xs text-[var(--text-secondary)] py-6 text-center">
                 {anomalies.message ??
@@ -416,51 +611,79 @@ export function AiInsightsPage({
                     ? 'Lancez l’entraînement ML lorsque ≥ 5 observations comparables sont présentes.'
                     : 'Run ML training when ≥ 5 comparable price observations are available.')}
               </div>
-            ) : anomalies.anomalies.length === 0 ? (
+            ) : filteredAnomalies.length === 0 ? (
               <div className="text-xs text-[#10B981] py-6 text-center">
                 {lang === 'fr'
-                  ? 'Aucune anomalie tarifaire significative détectée dans les groupes comparables.'
-                  : 'No significant price anomalies detected within comparable groups.'}
+                  ? 'Aucune anomalie tarifaire significative détectée dans cette sélection.'
+                  : 'No significant price anomalies detected in this selection.'}
               </div>
             ) : (
-              <div className="overflow-x-auto">
-                <table className="w-full text-left border-collapse text-xs">
-                  <thead>
-                    <tr className="border-b border-[var(--border-subtle)] text-[var(--text-secondary)]">
-                      <th className="py-2 pr-3 font-medium">Produit</th>
-                      <th className="py-2 px-2 font-medium text-right">Observé</th>
-                      <th className="py-2 px-2 font-medium text-right">Référence</th>
-                      <th className="py-2 pl-2 font-medium text-right">Écart</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-[var(--border-subtle)]">
-                    {anomalies.anomalies.slice(0, 8).map((a) => {
-                      const prodCurrency =
-                        products.find((p) => Number(p.id) === a.product_id)?.currency;
-                      return (
-                        <tr key={a.id}>
-                          <td className="py-2 pr-3 font-medium text-[var(--text-primary)] truncate max-w-[170px]">
-                            {a.product_name}
-                          </td>
-                          <td className="py-2 px-2 text-right font-mono tabular-nums">
-                            {formatCurrency(a.observed_price, currency, prodCurrency)}
-                          </td>
-                          <td className="py-2 px-2 text-right font-mono text-[var(--text-muted)] tabular-nums">
-                            {formatCurrency(a.reference_price, currency, prodCurrency)}
-                          </td>
-                          <td
-                            className={`py-2 pl-2 text-right font-mono font-semibold tabular-nums ${
-                              a.pct_gap > 0 ? 'text-[#EF4444]' : 'text-[#10B981]'
-                            }`}
-                          >
-                            {formatPercent(a.pct_gap)}
-                          </td>
-                        </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
-              </div>
+              <>
+                <div className="overflow-x-auto max-h-[420px] overflow-y-auto">
+                  <table className="w-full text-left border-collapse text-xs">
+                    <thead className="sticky top-0 bg-[var(--bg-card)]">
+                      <tr className="border-b border-[var(--border-subtle)] text-[var(--text-secondary)]">
+                        <th className="py-2 pr-3 font-medium">Produit</th>
+                        <th className="py-2 px-2 font-medium text-right">Observé</th>
+                        <th className="py-2 px-2 font-medium text-right">Référence</th>
+                        <th className="py-2 pl-2 font-medium text-right">Écart</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[var(--border-subtle)]">
+                      {displayedAnomalies.map((a) => {
+                        const prodCurrency =
+                          a.currency ?? products.find((p) => Number(p.id) === a.product_id)?.currency;
+                        return (
+                          <tr key={a.id}>
+                            <td className="py-2 pr-3 max-w-[210px]">
+                              <div className="font-medium text-[var(--text-primary)] truncate">
+                                {a.product_name}
+                              </div>
+                              <div className="text-[10px] text-[var(--text-muted)] font-mono">
+                                {a.sub_category ?? '—'}
+                                {a.peer_group_size ? ` · n=${a.peer_group_size}` : ''}
+                                {a.anomaly_type ? ` · ${a.anomaly_type}` : ''}
+                              </div>
+                            </td>
+                            <td className="py-2 px-2 text-right font-mono tabular-nums whitespace-nowrap">
+                              {formatCurrency(a.observed_price, currency, prodCurrency)}
+                            </td>
+                            <td className="py-2 px-2 text-right font-mono text-[var(--text-muted)] tabular-nums whitespace-nowrap">
+                              {formatCurrency(a.reference_price, currency, prodCurrency)}
+                            </td>
+                            <td
+                              className={`py-2 pl-2 text-right font-mono font-semibold tabular-nums whitespace-nowrap ${
+                                a.pct_gap > 0 ? 'text-[#EF4444]' : 'text-[#10B981]'
+                              }`}
+                            >
+                              {formatPercent(a.pct_gap)}
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+
+                {filteredAnomalies.length > 10 && (
+                  <div className="flex justify-center">
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setShowAllAnomalies((p) => !p)}
+                    >
+                      {showAllAnomalies
+                        ? lang === 'fr'
+                          ? 'Réduire (10 anomalies)'
+                          : 'Show less (10 anomalies)'
+                        : lang === 'fr'
+                          ? `Voir toutes les anomalies (${filteredAnomalies.length})`
+                          : `Show all anomalies (${filteredAnomalies.length})`}
+                    </Button>
+                  </div>
+                )}
+              </>
             )}
           </CardContent>
         </Card>
@@ -471,50 +694,44 @@ export function AiInsightsPage({
         <Card>
           <CardHeader>
             <CardTitle>
-              {lang === 'fr' ? 'Prévision Temporelle des Prix (Ridge)' : 'Price Forecasting (Ridge)'}
+              {lang === 'fr' ? 'Prévision de Prix' : 'Price Forecast'}
             </CardTitle>
             <CardDescription>
               {lang === 'fr'
-                ? 'Prédictions distinctes des observations réelles · Évaluation 80/20 chronologique (≥ 6 relevés requis)'
-                : 'Predictions clearly separated from real observations · 80/20 chronological split (≥ 6 points required)'}
+                ? `${quality.counts.forecast_eligible_series} série(s) éligible(s)`
+                : `${quality.counts.forecast_eligible_series} eligible series`}
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             {products.length === 0 ? (
               <div className="text-xs text-[var(--text-secondary)]">
                 {lang === 'fr'
-                  ? 'Aucun produit LIVE disponible pour lancer une prévision.'
-                  : 'No LIVE products available for forecasting.'}
+                  ? 'Aucun produit disponible pour évaluer une prévision.'
+                  : 'No products available for forecasting.'}
               </div>
             ) : (
               <>
                 <Select
-                  aria-label="Produit pour prévision"
                   value={selectedProductId}
                   onChange={(e) => setSelectedProductId(e.target.value)}
-                  className="w-full"
                 >
                   {products.map((p) => (
                     <option key={p.id} value={p.id}>
-                      {p.name} ({p.platform})
+                      #{p.id} — {p.name} ({p.platform})
                     </option>
                   ))}
                 </Select>
-
                 {forecastLoading && (
                   <div className="text-xs text-[var(--text-muted)]">
                     {lang === 'fr' ? 'Calcul de la prévision…' : 'Computing forecast…'}
                   </div>
                 )}
-                {forecastError && (
-                  <div className="text-xs text-[#EF4444]">{forecastError}</div>
-                )}
-                {!forecastLoading && forecastData && forecastData.status === 'insufficient_data' && (
-                  <div className="rounded-lg bg-[var(--bg-app)] border border-[#F59E0B]/35 p-3 text-xs text-[var(--text-secondary)]">
-                    <div className="font-semibold text-[#F59E0B]">
-                      insufficient_data ({forecastData.observations ?? 0}/{forecastData.min_required ?? 6})
+                {forecastError && <div className="text-xs text-[#EF4444]">{forecastError}</div>}
+                {!forecastLoading && forecastData && forecastData.status !== 'success' && (
+                  <div className="rounded-lg bg-[var(--bg-app)] border border-[var(--border-subtle)] p-3 text-xs text-[var(--text-secondary)]">
+                    <div className="font-mono font-semibold text-[#F59E0B]">
+                      {lang === 'fr' ? 'Données insuffisantes' : 'Insufficient data'} ({forecastData.observations ?? 0}/{forecastData.min_required ?? 6})
                     </div>
-                    <p className="mt-1">{forecastData.message}</p>
                   </div>
                 )}
                 {!forecastLoading && forecastData && forecastData.status === 'success' && (
@@ -523,19 +740,25 @@ export function AiInsightsPage({
                       <div className="rounded-lg bg-[var(--bg-app)] border border-[var(--border-subtle)] p-2.5">
                         <div className="text-[var(--text-muted)]">MAE (Test)</div>
                         <div className="font-mono font-semibold mt-0.5">
-                          {forecastData.metrics?.mae} {forecastData.currency}
+                          {forecastData.metrics?.mae != null
+                            ? formatCurrency(forecastData.metrics.mae, currency, forecastData.currency)
+                            : 'N/D'}
                         </div>
                       </div>
                       <div className="rounded-lg bg-[var(--bg-app)] border border-[var(--border-subtle)] p-2.5">
                         <div className="text-[var(--text-muted)]">RMSE (Test)</div>
                         <div className="font-mono font-semibold mt-0.5">
-                          {forecastData.metrics?.rmse} {forecastData.currency}
+                          {forecastData.metrics?.rmse != null
+                            ? formatCurrency(forecastData.metrics.rmse, currency, forecastData.currency)
+                            : 'N/D'}
                         </div>
                       </div>
                       <div className="rounded-lg bg-[var(--bg-app)] border border-[var(--border-subtle)] p-2.5">
                         <div className="text-[var(--text-muted)]">Baseline Naïve MAE</div>
                         <div className="font-mono font-semibold mt-0.5">
-                          {forecastData.metrics?.baseline_naive_mae} {forecastData.currency}
+                          {forecastData.metrics?.baseline_naive_mae != null
+                            ? formatCurrency(forecastData.metrics.baseline_naive_mae, currency, forecastData.currency)
+                            : 'N/D'}
                         </div>
                       </div>
                     </div>
@@ -547,12 +770,15 @@ export function AiInsightsPage({
                     <div className="divide-y divide-[var(--border-subtle)] rounded-lg border border-[var(--border-subtle)]">
                       {(forecastData.forecasts ?? []).map((fc) => (
                         <div key={fc.date} className="px-3 py-2 flex items-center justify-between">
-                          <span className="font-mono text-[var(--text-muted)]">{fc.date} (Prédiction)</span>
+                          <span className="font-mono text-[var(--text-muted)]">
+                            {fc.date} (Prédiction)
+                          </span>
                           <span className="font-mono font-semibold text-[#6366F1]">
-                            {fc.predicted_price} {forecastData.currency}
+                            {formatCurrency(fc.predicted_price, currency, forecastData.currency)}
                           </span>
                           <span className="font-mono text-[11px] text-[var(--text-secondary)]">
-                            [{fc.lower_bound} – {fc.upper_bound}]
+                            [{formatCurrency(fc.lower_bound, currency, forecastData.currency)} –{' '}
+                            {formatCurrency(fc.upper_bound, currency, forecastData.currency)}]
                           </span>
                         </div>
                       ))}
@@ -567,18 +793,12 @@ export function AiInsightsPage({
         <Card>
           <CardHeader>
             <CardTitle>
-              {lang === 'fr' ? 'Recommandations Tarifaires' : 'Intelligent Price Recommendations'}
+              {lang === 'fr'
+                ? `Recommandations (${filteredRecommendations.length}/${recommendations.total})`
+                : `Recommendations (${filteredRecommendations.length}/${recommendations.total})`}
             </CardTitle>
-            <CardDescription>
-              {recommendations.model_status === 'ready'
-                ? `${recommendations.total} recommandation(s) calculée(s) sur pairs comparables (prédiction algorithmique)`
-                : recommendations.message ??
-                  (lang === 'fr'
-                    ? 'En attente de données comparables et d’entraînement.'
-                    : 'Awaiting comparable peers and training.')}
-            </CardDescription>
           </CardHeader>
-          <CardContent>
+          <CardContent className="space-y-3">
             {recommendations.model_status !== 'ready' || recommendations.recommendations.length === 0 ? (
               <div className="text-xs text-[var(--text-secondary)] py-6 text-center">
                 {recommendations.message ??
@@ -587,31 +807,99 @@ export function AiInsightsPage({
                     : 'No recommendations generated yet.')}
               </div>
             ) : (
-              <div className="space-y-3">
-                {recommendations.recommendations.slice(0, 5).map((rec) => (
-                  <div
-                    key={rec.product_id}
-                    className="rounded-lg bg-[var(--bg-app)] border border-[var(--border-subtle)] p-3 text-xs space-y-1.5"
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-semibold text-[var(--text-primary)] truncate">
-                        {rec.product_name}
-                      </span>
-                      <span className="font-mono text-[#06B6D4] shrink-0">
-                        {rec.positioning} · conf.{' '}
-                        {rec.confidence != null ? `${Math.round(rec.confidence * 100)}%` : 'N/D'}
-                      </span>
-                    </div>
-                    <div className="font-mono text-[var(--text-secondary)]">
-                      Observé : {rec.current_price != null ? rec.current_price : 'N/D'} → Recommandé :{' '}
-                      <strong className="text-[#10B981]">
-                        {rec.recommended_price != null ? rec.recommended_price : 'Données insuffisantes'}
-                      </strong>
-                    </div>
-                    <p className="text-[var(--text-muted)] leading-relaxed">{rec.explanation}</p>
+              <>
+                <div className="flex flex-wrap items-center gap-2">
+                  <div className="relative flex-1 min-w-[160px]">
+                    <Search className="h-3.5 w-3.5 text-[var(--text-muted)] absolute left-2.5 top-1/2 -translate-y-1/2" />
+                    <Input
+                      value={recSearch}
+                      onChange={(e) => setRecSearch(e.target.value)}
+                      placeholder={lang === 'fr' ? 'Filtrer recommandation…' : 'Filter recommendation…'}
+                      className="pl-8 h-8 text-xs"
+                    />
                   </div>
-                ))}
-              </div>
+                  <Select
+                    value={recPositionFilter}
+                    onChange={(e) => setRecPositionFilter(e.target.value)}
+                    className="h-8 text-xs"
+                  >
+                    <option value="all">{lang === 'fr' ? 'Tous positionnements' : 'All positioning'}</option>
+                    {positioningOptions.map((pos) => (
+                      <option key={pos} value={pos}>
+                        {pos}
+                      </option>
+                    ))}
+                  </Select>
+                </div>
+
+                <div className="space-y-2.5 max-h-[420px] overflow-y-auto pr-1">
+                  {displayedRecs.map((rec) => (
+                    <div
+                      key={rec.product_id}
+                      className="rounded-lg bg-[var(--bg-app)] border border-[var(--border-subtle)] p-3 text-xs space-y-1.5"
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <span className="font-semibold text-[var(--text-primary)]">
+                          {rec.product_name}
+                        </span>
+                        <span className="font-mono text-[11px] text-[#06B6D4] shrink-0">
+                          {rec.positioning}
+                        </span>
+                      </div>
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[var(--text-secondary)]">
+                        <span>
+                          Observé :{' '}
+                          {rec.current_price != null
+                            ? formatCurrency(rec.current_price, currency, rec.currency)
+                            : 'N/D'}
+                        </span>
+                        <span>
+                          → Recommandé :{' '}
+                          <strong className="text-[#10B981]">
+                            {rec.recommended_price != null
+                              ? formatCurrency(rec.recommended_price, currency, rec.currency)
+                              : 'Données insuffisantes'}
+                          </strong>
+                        </span>
+                        {rec.confidence != null && (
+                          <span className="text-[11px] text-[var(--text-muted)]">
+                            conf. {Math.round(rec.confidence * 100)}%
+                          </span>
+                        )}
+                      </div>
+                      {rec.peer_median != null && (
+                        <div className="text-[11px] font-mono text-[var(--text-muted)]">
+                          Médiane pairs : {formatCurrency(rec.peer_median, currency, rec.currency)}
+                          {rec.peer_count ? ` (n=${rec.peer_count})` : ''}
+                          {rec.uncertainty_low != null && rec.uncertainty_high != null
+                            ? ` · IQR [${formatCurrency(rec.uncertainty_low, currency, rec.currency)} – ${formatCurrency(rec.uncertainty_high, currency, rec.currency)}]`
+                            : ''}
+                        </div>
+                      )}
+                      <p className="text-[var(--text-muted)] leading-relaxed">{rec.explanation}</p>
+                    </div>
+                  ))}
+                </div>
+
+                {filteredRecommendations.length > 10 && (
+                  <div className="flex justify-center">
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setShowAllRecs((p) => !p)}
+                    >
+                      {showAllRecs
+                        ? lang === 'fr'
+                          ? 'Réduire (10 recommandations)'
+                          : 'Show less (10 recommendations)'
+                        : lang === 'fr'
+                          ? `Voir tout (${filteredRecommendations.length} recommandations)`
+                          : `Show all (${filteredRecommendations.length} recommendations)`}
+                    </Button>
+                  </div>
+                )}
+              </>
             )}
           </CardContent>
         </Card>
@@ -636,16 +924,17 @@ export function AiInsightsPage({
               {Object.entries(overview.eda_summary.price_by_currency).map(([curr, stats]) => (
                 <div
                   key={curr}
-                  className="rounded-lg bg-[var(--bg-app)] border border-[var(--border-subtle)] p-3.5 text-xs space-y-1"
+                  className="rounded-lg bg-[var(--bg-app)] border border-[var(--border-subtle)] p-3.5 text-xs space-y-1.5"
                 >
                   <div className="font-semibold text-[var(--text-primary)]">
                     {curr} ({stats.count} obs.)
                   </div>
                   <div className="font-mono text-[var(--text-secondary)]">
-                    Moy: {stats.mean ?? 'N/D'} · Méd: {stats.median ?? 'N/D'}
+                    Moy: {formatPlainPrice(stats.mean, curr)} · Méd: {formatPlainPrice(stats.median, curr)}
                   </div>
                   <div className="font-mono text-[var(--text-muted)]">
-                    Min: {stats.min ?? 'N/D'} · Max: {stats.max ?? 'N/D'} · σ: {stats.std ?? 'N/D'}
+                    Min: {formatPlainPrice(stats.min)} · Max: {formatPlainPrice(stats.max)} · σ:{' '}
+                    {formatPlainPrice(stats.std)}
                   </div>
                 </div>
               ))}

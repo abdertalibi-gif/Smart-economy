@@ -41,7 +41,9 @@ export function SettingsPage({
 
   useEffect(() => {
     setApiUrlDraft(normalizeBackendApiUrl(preferences.backendApiUrl));
-  }, [preferences.backendApiUrl]);
+    setIntervalDraft(String(preferences.scrapingIntervalHours));
+    setRefreshSecDraft(String(preferences.refreshIntervalSec));
+  }, [preferences.backendApiUrl, preferences.scrapingIntervalHours, preferences.refreshIntervalSec]);
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -101,25 +103,13 @@ export function SettingsPage({
       <Card>
         <CardHeader>
           <CardTitle>
-            {lang === 'fr' ? 'Apparence & Localisation' : 'Appearance & Localization'}
+            {lang === 'fr' ? 'Apparence' : 'Appearance'}
           </CardTitle>
-          <CardDescription>
-            {lang === 'fr'
-              ? 'Personnalisez le thème visuel, la langue de l’interface et la devise de conversion.'
-              : 'Customize visual theme, interface language, and currency conversion.'}
-          </CardDescription>
         </CardHeader>
         <CardContent className="space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[var(--border-subtle)]">
-            <div>
-              <div className="text-sm font-medium text-[var(--text-primary)]">
-                {lang === 'fr' ? 'Thème d’affichage' : 'Display theme'}
-              </div>
-              <div className="text-xs text-[var(--text-secondary)]">
-                {lang === 'fr'
-                  ? 'Mode sombre analytique par défaut ou mode clair'
-                  : 'Analytical dark mode by default or crisp light mode'}
-              </div>
+            <div className="text-sm font-medium text-[var(--text-primary)]">
+              {lang === 'fr' ? 'Thème' : 'Theme'}
             </div>
             <SegmentedTabs
               value={theme}
@@ -132,13 +122,8 @@ export function SettingsPage({
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[var(--border-subtle)]">
-            <div>
-              <div className="text-sm font-medium text-[var(--text-primary)]">
-                {lang === 'fr' ? 'Langue de l’interface' : 'Interface language'}
-              </div>
-              <div className="text-xs text-[var(--text-secondary)]">
-                Français / English
-              </div>
+            <div className="text-sm font-medium text-[var(--text-primary)]">
+              {lang === 'fr' ? 'Langue' : 'Language'}
             </div>
             <SegmentedTabs
               value={lang}
@@ -151,15 +136,8 @@ export function SettingsPage({
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <div>
-              <div className="text-sm font-medium text-[var(--text-primary)]">
-                {lang === 'fr' ? 'Devise principale' : 'Display currency'}
-              </div>
-              <div className="text-xs text-[var(--text-secondary)]">
-                {lang === 'fr'
-                  ? 'Les données LIVE conservent leur devise d’origine vérifiée sans conversion arbitraire'
-                  : 'LIVE records preserve their verified source currency without arbitrary FX conversion'}
-              </div>
+            <div className="text-sm font-medium text-[var(--text-primary)]">
+              {lang === 'fr' ? 'Devise' : 'Currency'}
             </div>
             <Select
               aria-label="Devise"
@@ -177,15 +155,8 @@ export function SettingsPage({
       <Card>
         <CardHeader>
           <CardTitle>
-            {lang === 'fr'
-              ? 'Configuration Backend & Neon PostgreSQL'
-              : 'Backend & Neon PostgreSQL Configuration'}
+            {lang === 'fr' ? 'Backend & Base' : 'Backend & Database'}
           </CardTitle>
-          <CardDescription>
-            {lang === 'fr'
-              ? 'Paramètres de connexion à l’API Python, aux collecteurs et aux modèles ML.'
-              : 'Connection settings for the Python API, collectors, and ML pipeline.'}
-          </CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSave} className="space-y-4">

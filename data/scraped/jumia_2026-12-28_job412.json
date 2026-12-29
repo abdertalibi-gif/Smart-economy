@@ -1,0 +1,20 @@
+{
+  "site": "jumia",
+  "source": "jumia",
+  "scraped_at": "2026-12-28T13:25:04.456Z",
+  "date": "2026-12-28",
+  "status": "completed",
+  "products_count": 1,
+  "products": [
+    {
+      "name": "Trendyol Chemise Pour Femmes - Bleu",
+      "price": 29,
+      "currency": "MAD",
+      "url": "https://www.jumia.ma/trendyol-chemise-pour-femmes-bleu-67156267.html",
+      "image": "https://ma.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/76/265176/1.jpg?2010",
+      "availability": "in_stock",
+      "extracted_at": "2026-12-28T13:25:01.514Z"
+    }
+  ],
+  "errors": []
+}

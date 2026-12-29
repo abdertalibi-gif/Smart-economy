@@ -405,11 +405,6 @@ export function OverviewPage({
                 <CardTitle>
                   {lang === 'fr' ? 'Évolution des Prix par Vendeur' : 'Price Evolution by Seller'}
                 </CardTitle>
-                <CardDescription>
-                  {lang === 'fr'
-                    ? 'Historique des observations réelles (LIVE)'
-                    : 'Observed price timeline (LIVE)'}
-                </CardDescription>
               </div>
               <SegmentedTabs
                 value={chartWindow}
@@ -454,11 +449,6 @@ export function OverviewPage({
                     ? 'Compétition Marché entre Plateformes'
                     : 'Cross-Platform Price Competition'}
                 </CardTitle>
-                <CardDescription>
-                  {lang === 'fr'
-                    ? 'Comparaison à référence et devise équivalentes (LIVE)'
-                    : 'Matched-SKU & single-currency comparison (LIVE)'}
-                </CardDescription>
               </div>
               <button
                 type="button"
@@ -480,19 +470,28 @@ export function OverviewPage({
             />
             {comparisons.length > 0 && (
               <div className="mt-3 pt-3 border-t border-[var(--border-subtle)] flex flex-wrap gap-x-5 gap-y-1.5 text-xs text-[var(--text-secondary)]">
-                {comparisons.slice(0, 3).map((c) => (
-                  <div key={c.id} className="flex items-center gap-1.5">
-                    <span className="font-medium text-[var(--text-primary)]">{c.brand}:</span>
-                    <span className="text-[#10B981] font-medium">{c.cheapestPlatform}</span>
-                    <span className="font-mono tabular-nums text-[var(--text-muted)]">
-                      (
-                      {c.minPrice !== null
-                        ? formatCurrency(c.minPrice, currency, c.currency)
-                        : 'Non disponible'}
-                      )
-                    </span>
-                  </div>
-                ))}
+                {(comparisons.some((c) => c.comparable && c.offers.length >= 2)
+                  ? comparisons.filter((c) => c.comparable && c.offers.length >= 2)
+                  : comparisons
+                )
+                  .slice(0, 3)
+                  .map((c) => (
+                    <div key={c.id} className="flex items-center gap-1.5">
+                      <span className="font-medium text-[var(--text-primary)]">{c.brand}:</span>
+                      <span className="text-[#10B981] font-medium">
+                        {c.cheapestPlatform ??
+                          c.offers[0]?.platform ??
+                          (lang === 'fr' ? 'Offre unique' : 'Single offer')}
+                      </span>
+                      <span className="font-mono tabular-nums text-[var(--text-muted)]">
+                        (
+                        {c.minPrice !== null
+                          ? formatCurrency(c.minPrice, currency, c.currency)
+                          : 'Non disponible'}
+                        )
+                      </span>
+                    </div>
+                  ))}
               </div>
             )}
           </CardContent>
@@ -506,9 +505,6 @@ export function OverviewPage({
             <CardTitle>
               {lang === 'fr' ? 'Répartition par Catégorie' : 'Category Distribution'}
             </CardTitle>
-            <CardDescription>
-              {lang === 'fr' ? 'Structure du catalogue vérifié (LIVE)' : 'Verified catalog breakdown (LIVE)'}
-            </CardDescription>
           </CardHeader>
           <CardContent>
             <CategoryDistributionChart products={products} />
@@ -520,13 +516,8 @@ export function OverviewPage({
             <div className="flex items-center justify-between gap-2">
               <div>
                 <CardTitle>
-                  {lang === 'fr' ? 'Sentiment Clients (LIVE)' : 'Customer Sentiment (LIVE)'}
+                  {lang === 'fr' ? 'Sentiment Clients' : 'Customer Sentiment'}
                 </CardTitle>
-                <CardDescription>
-                  {mlSentiment?.model_status === 'ready'
-                    ? 'TF-IDF + Logistic Regression (LIVE)'
-                    : `Statut NLP : ${mlSentiment?.model_status ?? 'not_trained'}`}
-                </CardDescription>
               </div>
               <button
                 type="button"
@@ -571,9 +562,7 @@ export function OverviewPage({
                   {lang === 'fr' ? 'Tendances Prix Moyens' : 'Average Price Trends'}
                 </CardTitle>
                 <CardDescription>
-                  {lang === 'fr'
-                    ? `Séries SQL (${marketTrends?.primary_currency ?? livePrimaryCurrency ?? '—'})`
-                    : `SQL series (${marketTrends?.primary_currency ?? livePrimaryCurrency ?? '—'})`}
+                  {marketTrends?.primary_currency ?? livePrimaryCurrency ?? '—'}
                 </CardDescription>
               </div>
               <Activity className="h-4 w-4 text-[#06B6D4]" />
@@ -593,8 +582,15 @@ export function OverviewPage({
                     <YAxis
                       stroke="var(--chart-axis)"
                       tick={{ fill: 'var(--chart-axis)', fontSize: 11 }}
+                      tickFormatter={(v) =>
+                        formatCurrency(Number(v), currency, marketTrends.primary_currency ?? undefined)
+                      }
+                      width={78}
                     />
                     <Tooltip
+                      formatter={(val) =>
+                        formatCurrency(Number(val), currency, marketTrends.primary_currency ?? undefined)
+                      }
                       contentStyle={{
                         backgroundColor: 'var(--chart-tooltip-bg)',
                         borderColor: 'var(--border-subtle)',

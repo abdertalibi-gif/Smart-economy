@@ -198,7 +198,7 @@ export function ProductsPage({
             className="border-[#6366F1]/40 text-[#6366F1] hover:bg-[#6366F1]/10 gap-1.5"
           >
             <Sparkles className="h-3.5 w-3.5" />
-            {lang === 'fr' ? 'Extraire un produit (OK)' : 'Extract product (OK)'}
+            {lang === 'fr' ? 'Extraire un produit' : 'Extract product'}
           </Button>
           <SegmentedTabs
             value={viewMode}

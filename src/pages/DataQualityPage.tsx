@@ -44,12 +44,7 @@ export function DataQualityPage({
     <div className="space-y-6">
       <LiveStatusBanner lang={lang} />
 
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="text-xs text-[var(--text-secondary)]">
-          {lang === 'fr'
-            ? 'Audit temps réel de complétude, fraîcheur par source, doublons et isolation des devises'
-            : 'Real-time audit of completeness, source freshness, duplicates, and currency isolation'}
-        </div>
+      <div className="flex items-center justify-end">
         <Button variant="outline" size="sm" onClick={reload}>
           <RefreshCw className="h-3.5 w-3.5" />
           {lang === 'fr' ? 'Actualiser' : 'Refresh'}
@@ -112,13 +107,8 @@ export function DataQualityPage({
         <Card>
           <CardHeader>
             <CardTitle>
-              {lang === 'fr' ? 'Répartition par Statut de Vérification' : 'Verification Status Breakdown'}
+              {lang === 'fr' ? 'Statuts de Vérification' : 'Verification Status'}
             </CardTitle>
-            <CardDescription>
-              {lang === 'fr'
-                ? 'Seules les observations VERIFIED sont exploitées dans les analyses LIVE et ML'
-                : 'Only VERIFIED observations are used in LIVE analytics and ML training'}
-            </CardDescription>
           </CardHeader>
           <CardContent className="space-y-3">
             {Object.keys(breakdown).length === 0 ? (
@@ -140,13 +130,8 @@ export function DataQualityPage({
         <Card>
           <CardHeader>
             <CardTitle>
-              {lang === 'fr' ? 'Règles de Fraîcheur & Devises' : 'Freshness Rules & Currencies'}
+              {lang === 'fr' ? 'Fraîcheur & Devises' : 'Freshness & Currencies'}
             </CardTitle>
-            <CardDescription>
-              {lang === 'fr'
-                ? 'Durée maximale de validité définie par connecteur et séparation monétaire'
-                : 'Max age threshold per source and strict currency separation'}
-            </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4 text-xs">
             <div className="space-y-2">

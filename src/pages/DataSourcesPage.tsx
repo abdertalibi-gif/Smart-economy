@@ -6,7 +6,11 @@ import { getUiCopy } from '../lib/i18n';
 import { useAsyncData } from '../hooks/useAsyncData';
 import { useScrapingMonitor } from '../hooks/useScrapingMonitor';
 import { BackendConnectionError } from '../services/apiClient';
-import { getDatabaseSourceLabel, intelligenceService } from '../services/intelligenceService';
+import {
+  getDatabaseSourceLabel,
+  intelligenceService,
+  type AmazonOriginalProduct,
+} from '../services/intelligenceService';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/card';
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
@@ -63,6 +67,8 @@ export function DataSourcesPage({
   const [scraperKey, setScraperKey] = useState('');
   const [selectedSource, setSelectedSource] = useState<ScrapingSourceId>('jumia');
   const [maxPages, setMaxPages] = useState<number>(2);
+  const [amazonQuery, setAmazonQuery] = useState<string>('laptop');
+  const [amazonDomain, setAmazonDomain] = useState<'amazon.com' | 'amazon.fr'>('amazon.com');
   const [startingSource, setStartingSource] = useState<string | null>(null);
   const [importingAmazon, setImportingAmazon] = useState(false);
   const [amazonFile, setAmazonFile] = useState<{ name: string; content: string } | null>(null);
@@ -123,6 +129,20 @@ export function DataSourcesPage({
       return;
     }
 
+    let targetUrl: string | undefined;
+    if (sourceId === 'amazon') {
+      const cleanedQuery = amazonQuery.trim().replace(/\s+/g, ' ');
+      if (!cleanedQuery || cleanedQuery.length < 2 || /^\d+$/.test(cleanedQuery)) {
+        setTriggerError(
+          lang === 'fr'
+            ? `Mot-clé Amazon invalide ("${cleanedQuery || 'vide'}"). Entrez au moins 2 caractères non purement numériques (ex: laptop, pc portable).`
+            : `Invalid Amazon keyword ("${cleanedQuery || 'empty'}"). Enter at least 2 non-numeric characters (e.g., laptop).`
+        );
+        return;
+      }
+      targetUrl = `https://www.${amazonDomain}/s?k=${encodeURIComponent(cleanedQuery)}`;
+    }
+
     startInFlightRef.current = true;
     setStartingSource(sourceId);
     try {
@@ -130,7 +150,8 @@ export function DataSourcesPage({
         sourceId,
         scraperKey.trim(),
         maxPages,
-        apiBaseUrl
+        apiBaseUrl,
+        targetUrl
       );
       setTriggerSuccess(
         lang === 'fr'
@@ -268,7 +289,13 @@ export function DataSourcesPage({
     return activeFromApi || activeFromMonitor;
   };
 
-  const selectedSourceBlocked = selectedSource === 'amazon';
+  const selectedSourceMeta = sources.find((s) => s.id === selectedSource);
+  const selectedSourceBlocked =
+    selectedSource === 'amazon'
+      ? false
+      : selectedSourceMeta
+        ? !selectedSourceMeta.isExecutable
+        : false;
   const selectedSourceRunning = isSourceActive(selectedSource);
 
   return (
@@ -285,19 +312,8 @@ export function DataSourcesPage({
       <Card>
         <CardHeader>
           <CardTitle>
-            {lang === 'fr'
-              ? 'Déclenchement des Collectes'
-              : 'Collection Trigger'}
+            {lang === 'fr' ? 'Collecte' : 'Collection'}
           </CardTitle>
-          <CardDescription>
-            {authRequired
-              ? lang === 'fr'
-                ? 'Les endpoints de scraping sont protégés côté serveur par Bearer SCRAPER_API_KEY (conservée uniquement en mémoire).'
-                : 'Scraping trigger endpoints are protected server-side via Bearer SCRAPER_API_KEY (kept in memory only).'
-              : lang === 'fr'
-                ? 'Mode développement local : aucune clé SCRAPER_API_KEY externe ni payante requise (collecte directe via Requests + BeautifulSoup4 / robots.txt).'
-                : 'Local development mode: no external or paid SCRAPER_API_KEY required (direct compliant collection).'}
-          </CardDescription>
         </CardHeader>
         <CardContent className="space-y-3">
           <div className="flex flex-wrap items-center gap-3">
@@ -307,10 +323,31 @@ export function DataSourcesPage({
               onChange={(e) => setSelectedSource(e.target.value as ScrapingSourceId)}
               className="h-9 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-app)] px-3 text-xs font-medium text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[#6366F1]/50"
             >
-              <option value="jumia">Jumia Maroc (LIVE HTTP — MAD)</option>
-              <option value="ultrapc">UltraPC Maroc (LIVE HTTP — MAD)</option>
-              <option value="amazon">Amazon (LIVE HTTP — robots.txt, sans API key)</option>
+              <option value="jumia">Jumia Maroc (MAD)</option>
+              <option value="ultrapc">UltraPC Maroc (MAD)</option>
+              <option value="amazon">Amazon</option>
             </select>
+            {selectedSource === 'amazon' && (
+              <>
+                <Input
+                  type="text"
+                  value={amazonQuery}
+                  onChange={(e) => setAmazonQuery(e.target.value)}
+                  placeholder={lang === 'fr' ? 'Mot-clé Amazon (ex: laptop)' : 'Amazon keyword (e.g. laptop)'}
+                  aria-label={lang === 'fr' ? 'Mot-clé de recherche Amazon' : 'Amazon search keyword'}
+                  className="h-9 w-48"
+                />
+                <select
+                  aria-label={lang === 'fr' ? 'Marketplace Amazon' : 'Amazon marketplace'}
+                  value={amazonDomain}
+                  onChange={(e) => setAmazonDomain(e.target.value as 'amazon.com' | 'amazon.fr')}
+                  className="h-9 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-app)] px-2.5 text-xs font-medium text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[#6366F1]/50"
+                >
+                  <option value="amazon.com">Amazon.com (USD)</option>
+                  <option value="amazon.fr">Amazon.fr (EUR)</option>
+                </select>
+              </>
+            )}
             {authRequired && (
               <Input
                 type="password"
@@ -321,16 +358,18 @@ export function DataSourcesPage({
               />
             )}
             <select
-              aria-label={lang === 'fr' ? 'Nombre de pages' : 'Pages to scrape'}
-              value={maxPages}
-              onChange={(e) => setMaxPages(Number(e.target.value) || 1)}
-              className="h-9 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-app)] px-3 text-xs font-medium text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[#6366F1]/50"
-            >
-              <option value={1}>1 {lang === 'fr' ? 'page' : 'page'}</option>
-              <option value={2}>2 {lang === 'fr' ? 'pages' : 'pages'}</option>
-              <option value={3}>3 {lang === 'fr' ? 'pages' : 'pages'}</option>
-              <option value={5}>5 {lang === 'fr' ? 'pages' : 'pages'}</option>
-            </select>
+                aria-label={lang === 'fr' ? 'Nombre de pages' : 'Pages to scrape'}
+                value={maxPages}
+                onChange={(e) => setMaxPages(Number(e.target.value) || 1)}
+                className="h-9 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-app)] px-3 text-xs font-medium text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[#6366F1]/50"
+              >
+                <option value={1}>1 {lang === 'fr' ? 'page' : 'page'}</option>
+                <option value={2}>2 {lang === 'fr' ? 'pages' : 'pages'}</option>
+                <option value={3}>3 {lang === 'fr' ? 'pages' : 'pages'}</option>
+                <option value={5}>5 {lang === 'fr' ? 'pages' : 'pages'}</option>
+                <option value={10}>10 {lang === 'fr' ? 'pages' : 'pages'}</option>
+                <option value={15}>15 {lang === 'fr' ? 'pages' : 'pages'}</option>
+              </select>
             <Button
               variant="primary"
               size="md"
@@ -342,7 +381,9 @@ export function DataSourcesPage({
                 ? lang === 'fr'
                   ? 'Collecte active…'
                   : 'Running…'
-                : 'Run Scraping'}
+                : lang === 'fr'
+                  ? 'Lancer le scraping'
+                  : 'Run Scraping'}
             </Button>
             <Button
               variant="outline"
@@ -360,10 +401,42 @@ export function DataSourcesPage({
           </div>
           {selectedSource === 'amazon' && (
             <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-app)] p-3 space-y-2.5 text-xs">
-              <div className="text-[var(--text-secondary)] leading-relaxed">
+              {selectedSource === 'amazon' && (
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--border-subtle)]/70">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="font-semibold text-[var(--text-primary)]">
+                      {amazonDomain === 'amazon.com' ? 'Amazon.com (US)' : 'Amazon.fr (FR)'}
+                    </span>
+                    <span className="font-mono px-1.5 py-0.5 rounded bg-[var(--bg-muted)] text-[var(--text-secondary)]">
+                      {amazonDomain === 'amazon.com' ? 'USD' : 'EUR'}
+                    </span>
+                    <span
+                      className={`px-2 py-0.5 rounded-full text-[11px] font-medium border ${
+                        amazonDomain === 'amazon.com'
+                          ? 'bg-[#10B981]/10 text-[#10B981] border-[#10B981]/30'
+                          : 'bg-[#F59E0B]/10 text-[#F59E0B] border-[#F59E0B]/30'
+                      }`}
+                    >
+                      {amazonDomain === 'amazon.com'
+                        ? lang === 'fr'
+                          ? 'Dernier test : HTTP 200 (4 produits valides)'
+                          : 'Last test: HTTP 200 (4 valid products)'
+                        : lang === 'fr'
+                          ? 'Dernier test : HTTP 202/503 (AWS WAF, 0 produit)'
+                          : 'Last test: HTTP 202/503 (AWS WAF, 0 products)'}
+                    </span>
+                  </div>
+                  <span className="text-[11px] text-[var(--text-muted)]">
+                    {lang === 'fr'
+                      ? 'Aucune bascule silencieuse de devise/marketplace'
+                      : 'No silent marketplace/currency switching'}
+                  </span>
+                </div>
+              )}
+              <div className="text-[var(--text-secondary)] font-medium">
                 {lang === 'fr'
-                  ? 'Le bouton Run Scraping lance une vraie tentative HTTP LIVE sur Amazon (vérification robots.txt, sans API key et sans fichiers locaux). En cas de blocage HTTP 403/503 ou CAPTCHA, la collecte s’arrête proprement. Option séparée — import manuel d’un fichier local (.html, .json, .csv) :'
-                  : 'Run Scraping performs a real live HTTP attempt against Amazon (robots.txt verified, no API key, no local fixtures). If blocked by HTTP 403/503 or CAPTCHA, collection stops cleanly. Separate option — manual local file import (.html, .json, .csv):'}
+                  ? 'Import local (.html, .json, .csv) :'
+                  : 'Local import (.html, .json, .csv):'}
               </div>
               <div className="flex flex-wrap items-center gap-2.5">
                 <input
@@ -429,6 +502,7 @@ export function DataSourcesPage({
       {/* Live Real-Time SSE Monitor */}
       <ScrapingMonitorPanel
         lang={lang}
+        apiBaseUrl={apiBaseUrl}
         job={monitor.job}
         events={monitor.events}
         connectionState={monitor.connectionState}
@@ -449,7 +523,7 @@ export function DataSourcesPage({
             : (src.monitorStatus ?? src.connectionStatus);
           const badgeClass = getMonitorBadgeClass(badgeStatus);
           const extBaseUrl = safeExternalUrl(src.baseUrl);
-          const isBlockedSource = !src.isExecutable;
+          const isBlockedSource = src.id === 'amazon' ? false : !src.isExecutable;
 
           return (
             <Card key={src.id} className="flex flex-col justify-between">
@@ -651,26 +725,30 @@ export function DataSourcesPage({
                       <td className="py-2.5 px-4 text-right whitespace-nowrap">
                         <div className="inline-flex items-center gap-1.5">
                           {(j.status === 'completed' || j.status === 'partial_success') && (
-                            <>
-                              <a
-                                href={`${apiBaseUrl}/scraping/jobs/${j.id}/export/excel`}
-                                download={`scraping_job_${j.id}_${j.source}.xlsx`}
-                                className="inline-flex items-center gap-1 rounded-md border border-[#10B981]/30 bg-[#10B981]/10 px-2 py-1 text-[11px] font-medium text-[#10B981] hover:bg-[#10B981]/20 transition-colors"
-                                title={lang === 'fr' ? 'Télécharger Excel' : 'Download Excel'}
-                              >
-                                <FileSpreadsheet className="h-3 w-3" />
-                                Excel
-                              </a>
-                              <a
-                                href={`${apiBaseUrl}/scraping/jobs/${j.id}/export/pdf`}
-                                download={`scraping_job_${j.id}_${j.source}.pdf`}
-                                className="inline-flex items-center gap-1 rounded-md border border-[#6366F1]/30 bg-[#6366F1]/10 px-2 py-1 text-[11px] font-medium text-[#6366F1] hover:bg-[#6366F1]/20 transition-colors"
-                                title={lang === 'fr' ? 'Télécharger PDF' : 'Download PDF'}
-                              >
-                                <FileText className="h-3 w-3" />
-                                PDF
-                              </a>
-                            </>
+                            <a
+                              href={`${apiBaseUrl}/scraping/jobs/${j.id}/export/excel`}
+                              download={`scraping_job_${j.id}_${j.source}.xlsx`}
+                              className="inline-flex items-center gap-1 rounded-md border border-[#10B981]/30 bg-[#10B981]/10 px-2 py-1 text-[11px] font-medium text-[#10B981] hover:bg-[#10B981]/20 transition-colors"
+                              title={lang === 'fr' ? 'Télécharger Excel' : 'Download Excel'}
+                            >
+                              <FileSpreadsheet className="h-3 w-3" />
+                              Excel
+                            </a>
+                          )}
+                          {j.status !== 'running' && (
+                            <a
+                              href={`${apiBaseUrl}/scraping/jobs/${j.id}/export/pdf`}
+                              download={`scraping_job_${j.id}_${j.source}.pdf`}
+                              className="inline-flex items-center gap-1 rounded-md border border-[#6366F1]/30 bg-[#6366F1]/10 px-2 py-1 text-[11px] font-medium text-[#6366F1] hover:bg-[#6366F1]/20 transition-colors"
+                              title={
+                                lang === 'fr'
+                                  ? 'Télécharger le rapport PDF généré'
+                                  : 'Download generated PDF report'
+                              }
+                            >
+                              <FileText className="h-3 w-3" />
+                              PDF
+                            </a>
                           )}
                           <Button
                             variant="outline"

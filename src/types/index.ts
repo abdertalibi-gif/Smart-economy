@@ -455,6 +455,8 @@ export interface MlOverviewResponse {
 
 export interface MlSentimentEvaluationMetrics {
   labeling_method?: string;
+  evaluation_status?: string;
+  limitation?: string;
   limitation_note?: string;
   total_annotated_samples?: number;
   train_samples?: number;
@@ -521,6 +523,9 @@ export interface MlClusteringResponse {
     n_clusters?: number;
     currency?: string;
     silhouette_score?: number;
+    davies_bouldin_index?: number | null;
+    calinski_harabasz_index?: number | null;
+    scientific_note?: string;
     usable_products?: number;
     selection_method?: string;
     k_candidates_scores?: Record<string, number>;
@@ -534,6 +539,10 @@ export interface MlAnomalyItem {
   id: number;
   product_id: number;
   product_name: string;
+  sub_category?: string;
+  currency?: string;
+  anomaly_type?: string;
+  peer_group_size?: number;
   observed_price: number;
   reference_price: number;
   absolute_gap: number;
@@ -595,8 +604,15 @@ export interface MlRecommendationItem {
   status?: string;
   product_id: number;
   product_name?: string;
+  sub_category?: string;
+  currency?: string;
   current_price?: number;
+  peer_mean?: number | null;
+  peer_median?: number | null;
+  peer_count?: number;
   recommended_price?: number;
+  uncertainty_low?: number | null;
+  uncertainty_high?: number | null;
   positioning?: string;
   explanation?: string;
   confidence?: number;

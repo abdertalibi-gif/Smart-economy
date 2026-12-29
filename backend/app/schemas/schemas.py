@@ -286,7 +286,7 @@ class MarketTrendsOut(BaseModel):
 class ScrapingJobCreate(BaseModel):
     source: str = Field(pattern="^(amazon|jumia)$")
     target_url: Optional[str] = Field(default=None, max_length=512)
-    max_pages: int = Field(default=1, ge=1, le=5)
+    max_pages: int = Field(default=1, ge=1, le=15)
     async_mode: bool = False
 
     @field_validator("target_url")

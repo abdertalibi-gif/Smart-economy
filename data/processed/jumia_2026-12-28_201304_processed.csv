@@ -1,0 +1,2 @@
+platform,product_id,asin,title,brand,category,description,current_price,old_price,discount,currency,rating,reviews_count,seller,availability,image_url,product_url,scraped_at
+Jumia,JUM-TEST-01,,Test Scraped Item,JumiaLab,Tests,,199.5,,,MAD,,1,Jumia Maroc,unverified,,https://www.jumia.ma/test-01.html,2026-12-28T20:13:04.312750+00:00

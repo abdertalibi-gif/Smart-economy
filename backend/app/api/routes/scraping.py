@@ -1,10 +1,13 @@
 from __future__ import annotations
 
 import asyncio
-import queue
-from typing import List, Optional
+import json
+from datetime import datetime, timezone
+from io import StringIO
+import sys
+from typing import List, Optional, Dict, Any
 
-from fastapi import APIRouter, Depends, Header, HTTPException, Query, Response, status
+from fastapi import APIRouter, Depends, Form, Header, HTTPException, Query, Request, Response, status
 from fastapi.responses import StreamingResponse
 from sqlalchemy.orm import Session, sessionmaker
 
@@ -12,6 +15,7 @@ from app.core.config import get_settings
 from app.core.database import get_db
 from app.core.security import require_scraper_auth
 from app.models.scraping_job import ScrapingJob
+from app.scrapers.amazon_scraper import AmazonScraper as OriginalAmazonScraper
 from app.scheduler.jobs import scheduler_manager
 from app.schemas import (
     DataSourceStatusOut,
@@ -287,3 +291,164 @@ def start_scraping_job_background(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail=str(exc),
         ) from exc
+
+
+# --- Scraper Amazon.fr Selenium Edge (15 pages) — API asynchrone ---
+import threading
+import uuid
+from pydantic import BaseModel, Field
+
+_AMAZON_TASKS_LOCK = threading.Lock()
+_AMAZON_TASKS: Dict[str, Dict[str, Any]] = {}
+_AMAZON_STOP_EVENTS: Dict[str, threading.Event] = {}
+_AMAZON_LAST_TASK_ID: Optional[str] = None
+
+
+class AmazonSeleniumStartRequest(BaseModel):
+    keyword: str = Field(..., min_length=2, max_length=120)
+    start_page: int = Field(default=1, ge=1, le=15)
+    max_pages: int = Field(default=1, ge=1, le=15)
+    output_prefix: str = Field(default="amazon_produits_15pages", min_length=1, max_length=80)
+
+
+def _run_amazon_selenium_task(task_id: str, req: AmazonSeleniumStartRequest) -> None:
+    import sys
+    from pathlib import Path
+
+    backend_dir = str(Path(__file__).resolve().parents[3])
+    if backend_dir not in sys.path:
+        sys.path.insert(0, backend_dir)
+
+    from amazon_scraper_15p import scrape_amazon_15_pages
+
+    stop_event = _AMAZON_STOP_EVENTS[task_id]
+
+    def _on_progress(payload: Dict[str, Any]) -> None:
+        with _AMAZON_TASKS_LOCK:
+            task = _AMAZON_TASKS.get(task_id)
+            if not task:
+                return
+            st = payload.get("status")
+            if st:
+                task["status"] = st
+            if "current_page" in payload:
+                task["current_page"] = payload["current_page"]
+            if "products_count" in payload:
+                task["products_count"] = payload["products_count"]
+            if "products" in payload:
+                task["products"] = payload["products"]
+            if payload.get("error"):
+                task["error"] = payload["error"]
+            total_span = max(1, (req.max_pages - req.start_page + 1))
+            done_pages = max(0, (task.get("current_page") or req.start_page) - req.start_page + 1)
+            task["progress"] = min(100, round((done_pages / total_span) * 100))
+
+    with _AMAZON_TASKS_LOCK:
+        _AMAZON_TASKS[task_id]["status"] = "running"
+
+    try:
+        df = scrape_amazon_15_pages(
+            query=req.keyword,
+            start_page=req.start_page,
+            max_pages=req.max_pages,
+            output_prefix=req.output_prefix,
+            stop_event=stop_event,
+            progress_callback=_on_progress,
+            interactive_captcha=False,
+        )
+        records = df.to_dict(orient="records") if df is not None and not df.empty else []
+        with _AMAZON_TASKS_LOCK:
+            task = _AMAZON_TASKS[task_id]
+            task["products"] = records
+            task["products_count"] = len(records)
+            if task["status"] == "running":
+                task["status"] = "completed" if records else "failed"
+                if not records and not task.get("error"):
+                    task["error"] = "Aucun produit récupéré."
+            task["progress"] = 100 if task["status"] == "completed" else task["progress"]
+            task["finished_at"] = datetime.now(timezone.utc).isoformat()
+    except Exception as exc:
+        with _AMAZON_TASKS_LOCK:
+            task = _AMAZON_TASKS[task_id]
+            task["status"] = "failed"
+            task["error"] = str(exc)
+            task["finished_at"] = datetime.now(timezone.utc).isoformat()
+
+
+@router.post("/amazon/start", status_code=status.HTTP_202_ACCEPTED)
+def start_amazon_selenium_scraping(payload: AmazonSeleniumStartRequest):
+    global _AMAZON_LAST_TASK_ID
+    if payload.start_page > payload.max_pages:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="start_page doit être <= max_pages.",
+        )
+
+    task_id = str(uuid.uuid4())
+    stop_event = threading.Event()
+    task_state: Dict[str, Any] = {
+        "task_id": task_id,
+        "status": "pending",
+        "keyword": payload.keyword.strip(),
+        "start_page": payload.start_page,
+        "max_pages": payload.max_pages,
+        "current_page": payload.start_page,
+        "products_count": 0,
+        "progress": 0,
+        "error": None,
+        "started_at": datetime.now(timezone.utc).isoformat(),
+        "finished_at": None,
+        "products": [],
+    }
+    with _AMAZON_TASKS_LOCK:
+        _AMAZON_TASKS[task_id] = task_state
+        _AMAZON_STOP_EVENTS[task_id] = stop_event
+        _AMAZON_LAST_TASK_ID = task_id
+
+    t = threading.Thread(
+        target=_run_amazon_selenium_task,
+        args=(task_id, payload),
+        daemon=True,
+    )
+    t.start()
+    return {k: v for k, v in task_state.items() if k != "products"}
+
+
+@router.get("/amazon/status")
+def get_amazon_selenium_status(task_id: Optional[str] = Query(default=None)):
+    with _AMAZON_TASKS_LOCK:
+        tid = task_id or _AMAZON_LAST_TASK_ID
+        if not tid or tid not in _AMAZON_TASKS:
+            return {"status": "ready", "task_id": None, "products_count": 0, "progress": 0}
+        task = _AMAZON_TASKS[tid]
+        return {k: v for k, v in task.items() if k != "products"}
+
+
+@router.get("/amazon/results")
+def get_amazon_selenium_results(task_id: Optional[str] = Query(default=None)):
+    with _AMAZON_TASKS_LOCK:
+        tid = task_id or _AMAZON_LAST_TASK_ID
+        if not tid or tid not in _AMAZON_TASKS:
+            return {"task_id": None, "status": "ready", "total": 0, "products": []}
+        task = _AMAZON_TASKS[tid]
+        return {
+            "task_id": tid,
+            "status": task["status"],
+            "total": task["products_count"],
+            "products": task["products"],
+            "error": task.get("error"),
+        }
+
+
+@router.post("/amazon/stop")
+def stop_amazon_selenium_scraping(task_id: Optional[str] = Query(default=None)):
+    with _AMAZON_TASKS_LOCK:
+        tid = task_id or _AMAZON_LAST_TASK_ID
+        if not tid or tid not in _AMAZON_STOP_EVENTS:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail="Aucune tâche Amazon active trouvée.",
+            )
+        _AMAZON_STOP_EVENTS[tid].set()
+        _AMAZON_TASKS[tid]["status"] = "stopped"
+        return {"task_id": tid, "status": "stopping"}

@@ -119,9 +119,6 @@ export function Header({
           <h1 className="font-display text-sm font-semibold text-[var(--text-primary)] truncate">
             {PAGE_META[activePage][lang].title}
           </h1>
-          <p className="text-xs text-[var(--text-muted)] truncate max-w-xs">
-            {copy.academicTag}
-          </p>
         </div>
       </div>
 
@@ -154,7 +151,6 @@ export function Header({
         >
           <Radio className={cn('h-3.5 w-3.5', live.online && 'animate-pulse')} />
           <span>{live.online ? 'LIVE' : 'OFF'}</span>
-          <span className="hidden xl:inline text-[10px] font-normal opacity-80">auto 5s</span>
         </div>
 
         <div className="hidden sm:flex items-center gap-1.5 h-9 px-2.5 rounded-lg bg-[var(--bg-app)] border border-[var(--border-subtle)]">
@@ -276,28 +272,12 @@ export function Header({
             className="flex items-center gap-2 h-9 pl-1.5 pr-2.5 rounded-lg bg-[var(--bg-app)] border border-[var(--border-subtle)] hover:bg-[var(--bg-muted)] transition-colors cursor-pointer shrink-0"
           >
             <div className="h-6 w-6 rounded-md bg-[#6366F1]/15 text-[#6366F1] font-mono text-[10px] font-bold flex items-center justify-center">
-              SD
+              SE
             </div>
-            <span className="hidden md:inline text-xs font-medium text-[var(--text-primary)] whitespace-nowrap">
-              Équipe SDIA
-            </span>
           </button>
 
           {profileOpen && (
-            <div className="absolute right-0 mt-2 w-64 rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)] shadow-xl z-50 p-3 space-y-2.5">
-              <div className="flex items-center gap-3 pb-2.5 border-b border-[var(--border-subtle)]">
-                <div className="h-10 w-10 rounded-lg bg-[#6366F1]/15 text-[#6366F1] font-mono text-sm font-bold flex items-center justify-center shrink-0">
-                  SD
-                </div>
-                <div className="min-w-0">
-                  <div className="text-xs font-semibold text-[var(--text-primary)] truncate">
-                    Équipe Master SDIA
-                  </div>
-                  <div className="text-[11px] text-[var(--text-secondary)] truncate">
-                    FS Meknès · UMI
-                  </div>
-                </div>
-              </div>
+            <div className="absolute right-0 mt-2 w-52 rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)] shadow-xl z-50 p-2 space-y-1">
               <button
                 type="button"
                 onClick={() => {

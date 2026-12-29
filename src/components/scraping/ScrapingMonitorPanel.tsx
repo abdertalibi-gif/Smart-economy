@@ -4,6 +4,7 @@ import {
   AlertTriangle,
   CheckCircle2,
   Clock,
+  FileText,
   Loader2,
   Radio,
   RefreshCw,
@@ -107,6 +108,7 @@ function formatEventDetails(ev: ScrapingJobEventRecord): string | null {
 
 export function ScrapingMonitorPanel({
   lang,
+  apiBaseUrl = '/api/v1',
   job,
   events,
   connectionState,
@@ -116,6 +118,7 @@ export function ScrapingMonitorPanel({
   onReconnect,
 }: {
   lang: Language;
+  apiBaseUrl?: string;
   job: ScrapingJobRecord | null;
   events: ScrapingJobEventRecord[];
   connectionState: SSEConnectionState;
@@ -143,22 +146,13 @@ export function ScrapingMonitorPanel({
           <div className="flex items-center justify-between gap-2">
             <CardTitle className="flex items-center gap-2 text-base">
               <Activity className="h-4 w-4 text-[#6366F1]" />
-              {lang === 'fr'
-                ? 'Moniteur Temps Réel des Collectes (SSE)'
-                : 'Real-Time Scraping Monitor (SSE)'}
+              {lang === 'fr' ? 'Moniteur Temps Réel' : 'Real-Time Monitor'}
             </CardTitle>
             <span className="font-mono text-[11px] text-[var(--text-muted)]">
-              {lang === 'fr' ? 'AUCUNE COLLECTE SÉLECTIONNÉE' : 'NO ACTIVE SELECTION'}
+              {lang === 'fr' ? 'INACTIF' : 'IDLE'}
             </span>
           </div>
         </CardHeader>
-        <CardContent>
-          <p className="text-xs text-[var(--text-secondary)]">
-            {lang === 'fr'
-              ? 'Cliquez sur « Run Scraping » sur Jumia pour suivre en direct les pages visitées, les prix détectés, les écritures base de données et les journaux SSE.'
-              : 'Click "Run Scraping" on Jumia to observe live page visits, detected prices, database writes, and SSE event logs.'}
-          </p>
-        </CardContent>
       </Card>
     );
   }
@@ -166,6 +160,12 @@ export function ScrapingMonitorPanel({
   const statusMeta = getStatusDisplay(job);
   const progress = job.progress;
   const isRunning = job.status === 'running';
+  const pdfDownloadUrl = `${apiBaseUrl}/scraping/jobs/${job.id}/export/pdf`;
+  const completedEvent = [...events].reverse().find((ev) => ev.event === 'job_completed');
+  const completedPdfFilename =
+    typeof completedEvent?.data?.report_pdf_filename === 'string'
+      ? completedEvent.data.report_pdf_filename
+      : `scraping_job_${job.id}_${job.source}.pdf`;
   const measurablePct =
     progress?.measurable && progress.total && progress.total > 0
       ? Math.min(100, Math.max(0, progress.pct ?? (progress.current / progress.total) * 100))
@@ -285,6 +285,22 @@ export function ScrapingMonitorPanel({
                 </span>
               )}
             </span>
+            {!isRunning && (
+              <a
+                href={pdfDownloadUrl}
+                download={completedPdfFilename}
+                data-testid="monitor-download-pdf"
+                className="inline-flex items-center gap-1.5 rounded-md border border-[#6366F1]/40 bg-[#6366F1]/15 px-2.5 py-1.5 text-xs font-medium text-[#6366F1] hover:bg-[#6366F1]/25 transition-colors"
+                title={
+                  lang === 'fr'
+                    ? 'Télécharger le rapport PDF généré pour cette collecte'
+                    : 'Download generated PDF report for this scraping run'
+                }
+              >
+                <FileText className="h-3.5 w-3.5" />
+                {lang === 'fr' ? 'Rapport PDF' : 'PDF Report'}
+              </a>
+            )}
             <Button variant="outline" size="sm" onClick={onReconnect}>
               <RefreshCw className="h-3.5 w-3.5" />
               {lang === 'fr' ? 'Synchroniser' : 'Sync'}
@@ -401,6 +417,27 @@ export function ScrapingMonitorPanel({
             className="rounded-lg border border-[#EF4444]/40 bg-[#EF4444]/10 px-3 py-2 text-xs text-[#EF4444]"
           >
             {job.errors}
+          </div>
+        )}
+
+        {!isRunning && (
+          <div
+            data-testid="monitor-pdf-banner"
+            className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#10B981]/30 bg-[#10B981]/10 px-3 py-2 text-xs text-[var(--text-primary)]"
+          >
+            <span className="inline-flex items-center gap-1.5">
+              <FileText className="h-3.5 w-3.5 text-[#10B981] shrink-0" />
+              <span>
+                {completedPdfFilename}
+              </span>
+            </span>
+            <a
+              href={pdfDownloadUrl}
+              download={completedPdfFilename}
+              className="font-medium text-[#10B981] hover:underline shrink-0"
+            >
+              {lang === 'fr' ? 'Télécharger PDF' : 'Download PDF'}
+            </a>
           </div>
         )}
 

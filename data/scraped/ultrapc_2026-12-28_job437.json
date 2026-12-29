@@ -1,0 +1,587 @@
+{
+  "site": "ultrapc",
+  "source": "ultrapc",
+  "scraped_at": "2026-12-28T16:36:05.024Z",
+  "date": "2026-12-28",
+  "status": "completed",
+  "products_count": 64,
+  "products": [
+    {
+      "name": "PC Gamer Ryzen 5 5600X/16GB/512GB SSD/RTX5060",
+      "price": 13962,
+      "currency": "MAD",
+      "url": "https://www.ultrapc.ma/amd-ryzen-5/10258-pc-gamer-ryzen-5-5600x16gb512gb-ssdrtx5060.html",
+      "image": "https://www.ultrapc.ma/85560-large_banner/pc-gamer-ryzen-5-5600x16gb512gb-ssdrtx5060.jpg",
+      "availability": "in_stock",
+      "extracted_at": "2026-12-28T16:34:23.738Z"
+    },
+    {
+      "name": "PC Gamer UltraPC Édition XTRMLAB Ryzen 5...",
+      "price": 15829,
+      "currency": "MAD",
+      "url": "https://www.ultrapc.ma/amd-ryzen-5/12922-pc-gamer-ultrapc-edition-xtrmlab-ryzen-5-5600x-16gb-1tb-ssd-rtx5060.html",
+      "image": "https://www.ultrapc.ma/88236-large_banner/pc-gamer-ultrapc-edition-xtrmlab-ryzen-5-5600x-16gb-1tb-ssd-rtx5060.jpg",
+      "availability": "in_stock",
+      "extracted_at": "2026-12-28T16:34:23.740Z"
+    },
+    {
+      "name": "PC Gamer UltraPC Édition DeepCool Ryzen 7...",
+      "price": 17889,
+      "currency": "MAD",
+      "url": "https://www.ultrapc.ma/amd-ryzen-7/12916-pc-gamer-ultrapc-edition-deepcool-ryzen-7-5700x-32gb-1tb-ssd-rtx5060.html",
+      "image": "https://www.ultrapc.ma/88230-large_banner/pc-gamer-ultrapc-edition-deepcool-ryzen-7-5700x-32gb-1tb-ssd-rtx5060.jpg",
+      "availability": "in_stock",
+      "extracted_at": "2026-12-28T16:34:23.740Z"
+    },
+    {
+      "name": "PC Gamer UltraPC Édition NZXT Ryzen 7...",
+      "price": 18121,
+      "currency": "MAD",
+      "url": "https://www.ultrapc.ma/amd-ryzen-7/12898-pc-gamer-ultrapc-edition-nzxt-ryzen-7-5700x-32gb-1tb-ssd-rtx5060.html",
+      "image": "https://www.ultrapc.ma/88191-large_banner/pc-gamer-ultrapc-edition-nzxt-ryzen-7-5700x-32gb-1tb-ssd-rtx5060.jpg",
+      "availability": "in_stock",
+      "extracted_at": "2026-12-28T16:34:23.741Z"
+    },
+    {
+      "name": "PC Gamer UltraPC Intel Core i7 14700KF/1TB...",
+      "price": 16929,
+      "currency": "MAD",
+      "url": "https://www.ultrapc.ma/intel-core-i7/12131-pc-gamer-ultrapc-intel-core-i7-14700kf-1tb-ssd-32gb-ddr5-rtx3060.html",
+      "image": "https://www.ultrapc.ma/88083-large_banner/pc-gamer-ultrapc-intel-core-i7-14700kf-1tb-ssd-32gb-ddr5-rtx3060.jpg",
+      "availability": "in_stock",
+      "extracted_at": "2026-12-28T16:34:23.742Z"
+    },
+    {
+      "name": "PC Gamer UltraPC Intel Core i5...",
+      "price": 14562,
+      "currency": "MAD",
+      "url": "https://www.ultrapc.ma/intel-core-i5/11764-pc-gamer-ultrapc-intel-core-i5-14400f512gb-ssd16gbrtx5060.html",
+      "image": "https://www.ultrapc.ma/85564-large_banner/pc-gamer-ultrapc-intel-core-i5-14400f512gb-ssd16gbrtx5060.jpg",
+      "availability": "in_stock",
+      "extracted_at": "2026-12-28T16:34:23.744Z"
+    },
+    {
+      "name": "PC Gamer UltraPC Intel Core i5...",
+      "price": 13049,
+      "currency": "MAD",
+      "url": "https://www.ultrapc.ma/intel-core-i5/11760-pc-gamer-ultrapc-intel-core-i5-14400f512gb-ssd16gbrtx3060-12gb.html",
+      "image": "https://www.ultrapc.ma/88305-large_banner/pc-gamer-ultrapc-intel-core-i5-14400f512gb-ssd16gbrtx3060-12gb.jpg",
+      "availability": "in_stock",
+      "extracted_at": "2026-12-28T16:34:23.745Z"
+    },
+    {
+      "name": "PC Gamer Ryzen 5 5500/16GB/512GB SSD/RTX5060",
+      "price": 13443,
+      "currency": "MAD",
+      "url": "https://www.ultrapc.ma/amd-ryzen-5/10256-pc-gamer-ryzen-5-5500-16gb-512gb-ssd-rtx5060.html",
+      "image": "https://www.ultrapc.ma/85558-large_banner/pc-gamer-ryzen-5-5500-16gb-512gb-ssd-rtx5060.jpg",
+      "availability": "in_stock",
+      "extracted_at": "2026-12-28T16:34:23.746Z"
+    },
+    {
+      "name": "PC Gamer UltraPC Intel Core i7 14700KF/1TB...",
+      "price": 19979,
+      "currency": "MAD",
+      "url": "https://www.ultrapc.ma/intel-core-i7/8204-pc-gamer-ultrapc-intel-core-i7-14700kf-1tb-ssd-32gb-ddr5-rtx3060.html",
+      "image": "https://www.ultrapc.ma/87918-large_banner/pc-gamer-ultrapc-intel-core-i7-14700kf-1tb-ssd-32gb-ddr5-rtx3060.jpg",
+      "availability": "in_stock",
+      "extracted_at": "2026-12-28T16:34:23.747Z"
+    },
+    {
+      "name": "PC Gamer UltraPC Ryzen 5 5500/16Go/512Go...",
+      "price": 12099,
+      "currency": "MAD",
+      "url": "https://www.ultrapc.ma/amd-ryzen-5/5178-pc-gamer-ultrapc-ryzen-5-5500-16gb-512gb-ssd-rtx3060-12gb.html",
+      "image": "https://www.ultrapc.ma/88309-large_banner/pc-gamer-ultrapc-ryzen-5-5500-16gb-512gb-ssd-rtx3060-12gb.jpg",
+      "availability": "in_stock",
+      "extracted_at": "2026-12-28T16:34:23.748Z"
+    },
+    {
+      "name": "PC Gamer UltraPC Ryzen 5 5600X/16Go/512Go...",
+      "price": 12819,
+      "currency": "MAD",
+      "url": "https://www.ultrapc.ma/amd-ryzen-5/4218-pc-gamer-ultrapc-ryzen-5-5600x-16gb-512gb-ssd-rtx3060-12gb.html",
+      "image": "https://www.ultrapc.ma/88311-large_banner/pc-gamer-ultrapc-ryzen-5-5600x-16gb-512gb-ssd-rtx3060-12gb.jpg",
+      "availability": "in_stock",
+      "extracted_at": "2026-12-28T16:34:23.749Z"
+    },
+    {
+      "name": "PC Gamer UltraPC Édition White Core i7...",
+      "price": 32492,
+      "currency": "MAD",
+      "url": "https://www.ultrapc.ma/intel-core-i7/12902-pc-gamer-ultrapc-edition-white-core-i7-14700kf-32gb-ddr5-1tb-ssd-rtx5070.html",
+      "image": "https://www.ultrapc.ma/88195-large_banner/pc-gamer-ultrapc-edition-white-core-i7-14700kf-32gb-ddr5-1tb-ssd-rtx5070.jpg",
+      "availability": "in_stock",
+      "extracted_at": "2026-12-28T16:34:23.750Z"
+    },
+    {
+      "name": "PC Gamer UltraPC Édition Lian Li Core i7...",
+      "price": 32162,
+      "currency": "MAD",
+      "url": "https://www.ultrapc.ma/intel-core-i7/12893-pc-gamer-ultrapc-edition-lian-li-core-i7-14700kf-32gb-ddr5-1tb-ssd-rtx5070.html",
+      "image": "https://www.ultrapc.ma/91321-large_banner/pc-gamer-ultrapc-edition-lian-li-core-i7-14700kf-32gb-ddr5-1tb-ssd-rtx5070.jpg",
+      "availability": "in_stock",
+      "extracted_at": "2026-12-28T16:34:23.754Z"
+    },
+    {
+      "name": "PC Gamer UltraPC Ryzen 7 7700X/1TB...",
+      "price": 29469,
+      "currency": "MAD",
+      "url": "https://www.ultrapc.ma/amd-ryzen-7/11134-pc-gamer-ultrapc-ryzen-7-7700x-1tb-ssd-32gb-ddr5-rtx5070.html",
+      "image": "https://www.ultrapc.ma/86208-large_banner/pc-gamer-ultrapc-ryzen-7-7700x-1tb-ssd-32gb-ddr5-rtx5070.jpg",
+      "availability": "in_stock",
+      "extracted_at": "2026-12-28T16:34:23.756Z"
+    },
+    {
+      "name": "PC Gamer Ultrapc Intel Core i7 14700KF/1TB...",
+      "price": 30839,
+      "currency": "MAD",
+      "url": "https://www.ultrapc.ma/intel-core-i7/9737-pc-gamer-i7-14700kf-1tb-ssd-32gb-ddr5-rtx5070.html",
+      "image": "https://www.ultrapc.ma/86206-large_banner/pc-gamer-i7-14700kf-1tb-ssd-32gb-ddr5-rtx5070.jpg",
+      "availability": "in_stock",
+      "extracted_at": "2026-12-28T16:34:23.757Z"
+    },
+    {
+      "name": "PC Gamer UltraPC Édition Cooler Master...",
+      "price": 33073,
+      "currency": "MAD",
+      "url": "https://www.ultrapc.ma/intel-core-i7/12914-pc-gamer-ultrapc-edition-cooler-master-core-i7-14700kf-32gb-ddr5-1tb-ssd-rtx5070.html",
+      "image": "https://www.ultrapc.ma/88228-large_banner/pc-gamer-ultrapc-edition-cooler-master-core-i7-14700kf-32gb-ddr5-1tb-ssd-rtx5070.jpg",
+      "availability": "in_stock",
+      "extracted_at": "2026-12-28T16:34:23.758Z"
+    },
+    {
+      "name": "PC Gamer UltraPC Édition NZXT Ryzen 7...",
+      "price": 34923,
+      "currency": "MAD",
+      "url": "https://www.ultrapc.ma/amd-ryzen-7/12899-pc-gamer-ultrapc-edition-nzxt-ryzen-7-7700-32gb-ddr5-1tb-ssd-rtx5070.html",
+      "image": "https://www.ultrapc.ma/88192-large_banner/pc-gamer-ultrapc-edition-nzxt-ryzen-7-7700-32gb-ddr5-1tb-ssd-rtx5070.jpg",
+      "availability": "in_stock",
+      "extracted_at": "2026-12-28T16:34:23.759Z"
+    },
+    {
+      "name": "PC Gamer UltraPC Édition Corsair Ryzen 7...",
+      "price": 31823,
+      "currency": "MAD",
+      "url": "https://www.ultrapc.ma/amd-ryzen-7/12896-pc-gamer-ultrapc-edition-corsair-ryzen-7-7700-32gb-ddr5-1tb-ssd-rtx5070.html",
+      "image": "https://www.ultrapc.ma/88189-large_banner/pc-gamer-ultrapc-edition-corsair-ryzen-7-7700-32gb-ddr5-1tb-ssd-rtx5070.jpg",
+      "availability": "in_stock",
+      "extracted_at": "2026-12-28T16:34:23.760Z"
+    },
+    {
+      "name": "PC Gamer UltraPC Édition Corsair Core i5...",
+      "price": 23780,
+      "currency": "MAD",
+      "url": "https://www.ultrapc.ma/intel-core-i5/12895-pc-gamer-ultrapc-edition-corsair-core-i5-14400f-32gb-1tb-ssd-rtx5060.html",
+      "image": "https://www.ultrapc.ma/91324-large_banner/pc-gamer-ultrapc-edition-corsair-core-i5-14400f-32gb-1tb-ssd-rtx5060.jpg",
+      "availability": "in_stock",
+      "extracted_at": "2026-12-28T16:34:23.760Z"
+    },
+    {
+      "name": "PC Gamer UltraPC Intel Core i7 14700KF/1TB...",
+      "price": 17522,
+      "currency": "MAD",
+      "url": "https://www.ultrapc.ma/intel-core-i7/12132-pc-gamer-ultrapc-intel-core-i7-14700kf1tb-ssd16gb-ddr4rtx5060.html",
+      "image": "https://www.ultrapc.ma/86196-large_banner/pc-gamer-ultrapc-intel-core-i7-14700kf1tb-ssd16gb-ddr4rtx5060.jpg",
+      "availability": "in_stock",
+      "extracted_at": "2026-12-28T16:34:23.763Z"
+    },
+    {
+      "name": "PC Gamer Ultrapc Ryzen 7 7700X/32GB...",
+      "price": 22899,
+      "currency": "MAD",
+      "url": "https://www.ultrapc.ma/amd-ryzen-7/11910-pc-gamer-ultrapc-ryzen-7-7700x-1tb-ssd-32gb-ddr5-rtx5060ti-16g.html",
+      "image": "https://www.ultrapc.ma/86767-large_banner/pc-gamer-ultrapc-ryzen-7-7700x-1tb-ssd-32gb-ddr5-rtx5060ti-16g.jpg",
+      "availability": "in_stock",
+      "extracted_at": "2026-12-28T16:34:23.764Z"
+    },
+    {
+      "name": "PC Gamer UltraPC Intel Core i7 14700KF/1TB...",
+      "price": 20863,
+      "currency": "MAD",
+      "url": "https://www.ultrapc.ma/intel-core-i7/11389-pc-gamer-ultrapc-intel-core-i7-14700kf-1tb-ssd-32gb-ddr5-rtx3060.html",
+      "image": "https://www.ultrapc.ma/89877-large_banner/pc-gamer-ultrapc-intel-core-i7-14700kf-1tb-ssd-32gb-ddr5-rtx3060.jpg",
+      "availability": "in_stock",
+      "extracted_at": "2026-12-28T16:34:23.764Z"
+    },
+    {
+      "name": "PC Gamer UltraPC Édition MSI Core i7...",
+      "price": 35163,
+      "currency": "MAD",
+      "url": "https://www.ultrapc.ma/intel-core-i7/12908-pc-gamer-ultrapc-edition-msi-core-i7-14700kf-32gb-ddr5-1tb-ssd-rtx5070.html",
+      "image": "https://www.ultrapc.ma/88222-large_banner/pc-gamer-ultrapc-edition-msi-core-i7-14700kf-32gb-ddr5-1tb-ssd-rtx5070.jpg",
+      "availability": "in_stock",
+      "extracted_at": "2026-12-28T16:34:23.765Z"
+    },
+    {
+      "name": "PC Gamer UltraPC Édition be quiet! Core i7...",
+      "price": 34772,
+      "currency": "MAD",
+      "url": "https://www.ultrapc.ma/intel-core-i7/12920-pc-gamer-ultrapc-edition-be-quiet-core-i7-14700kf-32gb-ddr5-1tb-ssd-rtx5070.html",
+      "image": "https://www.ultrapc.ma/88234-large_banner/pc-gamer-ultrapc-edition-be-quiet-core-i7-14700kf-32gb-ddr5-1tb-ssd-rtx5070.jpg",
+      "availability": "in_stock",
+      "extracted_at": "2026-12-28T16:34:23.766Z"
+    },
+    {
+      "name": "PC Gamer UltraPC Édition White Ryzen 7...",
+      "price": 23992,
+      "currency": "MAD",
+      "url": "https://www.ultrapc.ma/amd-ryzen-7/12901-pc-gamer-ultrapc-edition-white-ryzen-7-7700-32gb-ddr5-1tb-ssd-rtx5060.html",
+      "image": "https://www.ultrapc.ma/88194-large_banner/pc-gamer-ultrapc-edition-white-ryzen-7-7700-32gb-ddr5-1tb-ssd-rtx5060.jpg",
+      "availability": "in_stock",
+      "extracted_at": "2026-12-28T16:34:23.767Z"
+    },
+    {
+      "name": "PC Gamer UltraPC Édition Lian Li Ryzen 7...",
+      "price": 17411,
+      "currency": "MAD",
+      "url": "https://www.ultrapc.ma/amd-ryzen-7/12892-pc-gamer-ultrapc-edition-lian-li-ryzen-7-5700x-32gb-1tb-ssd-rtx5060.html",
+      "image": "https://www.ultrapc.ma/88185-large_banner/pc-gamer-ultrapc-edition-lian-li-ryzen-7-5700x-32gb-1tb-ssd-rtx5060.jpg",
+      "availability": "in_stock",
+      "extracted_at": "2026-12-28T16:34:23.769Z"
+    },
+    {
+      "name": "PC Gamer i7 14700KF/1TB SSD/16GB...",
+      "price": 18722,
+      "currency": "MAD",
+      "url": "https://www.ultrapc.ma/intel-core-i7/12133-pc-gamer-i7-14700kf1tb-ssd16gb-ddr4rtx5060ti-8gb.html",
+      "image": "https://www.ultrapc.ma/86049-large_banner/pc-gamer-i7-14700kf1tb-ssd16gb-ddr4rtx5060ti-8gb.jpg",
+      "availability": "in_stock",
+      "extracted_at": "2026-12-28T16:34:23.770Z"
+    },
+    {
+      "name": "PC Gamer Ultrapc Ryzen 7 7700X/32GB...",
+      "price": 24192,
+      "currency": "MAD",
+      "url": "https://www.ultrapc.ma/amd-ryzen-7/11909-pc-gamer-ultrapc-ryzen-7-7700x-1tb-ssd-32gb-ddr5-rtx5060ti-16g.html",
+      "image": "https://www.ultrapc.ma/86768-large_banner/pc-gamer-ultrapc-ryzen-7-7700x-1tb-ssd-32gb-ddr5-rtx5060ti-16g.jpg",
+      "availability": "in_stock",
+      "extracted_at": "2026-12-28T16:34:23.771Z"
+    },
+    {
+      "name": "PC Gamer UltraPC Ryzen 7 9700X/32GB...",
+      "price": 23742,
+      "currency": "MAD",
+      "url": "https://www.ultrapc.ma/amd-ryzen-7/11906-pc-gamer-ultrapc-ryzen-7-9700x-32gb-ddr5-1tb-ssd-rtx5080.html",
+      "image": "https://www.ultrapc.ma/86106-large_banner/pc-gamer-ultrapc-ryzen-7-9700x-32gb-ddr5-1tb-ssd-rtx5080.jpg",
+      "availability": "in_stock",
+      "extracted_at": "2026-12-28T16:34:23.772Z"
+    },
+    {
+      "name": "PC Gamer Ryzen 5 5600/16GB/512GB SSD/RTX5060",
+      "price": 13812,
+      "currency": "MAD",
+      "url": "https://www.ultrapc.ma/amd-ryzen-5/10261-pc-gamer-ryzen-5-5600-16gb-512gb-ssd-rtx5060.html",
+      "image": "https://www.ultrapc.ma/85559-large_banner/pc-gamer-ryzen-5-5600-16gb-512gb-ssd-rtx5060.jpg",
+      "availability": "in_stock",
+      "extracted_at": "2026-12-28T16:34:23.773Z"
+    },
+    {
+      "name": "PC Gamer Ultrapc Ryzen 7 7700/1TB SSD/32GB...",
+      "price": 22682,
+      "currency": "MAD",
+      "url": "https://www.ultrapc.ma/amd-ryzen-7/10232-pc-gamer-r7-7700-1tb-ssd-32gb-ddr5-rtx5060ti-8gb.html",
+      "image": "https://www.ultrapc.ma/86096-large_banner/pc-gamer-r7-7700-1tb-ssd-32gb-ddr5-rtx5060ti-8gb.jpg",
+      "availability": "in_stock",
+      "extracted_at": "2026-12-28T16:34:23.774Z"
+    },
+    {
+      "name": "PC Gamer Ultrapc Intel Core i7 14700KF/1TB...",
+      "price": 22063,
+      "currency": "MAD",
+      "url": "https://www.ultrapc.ma/intel-core-i7/10230-pc-gamer-i7-14700kf-1tb-ssd-32gb-ddr5-rtx5060ti-8gb.html",
+      "image": "https://www.ultrapc.ma/89883-large_banner/pc-gamer-i7-14700kf-1tb-ssd-32gb-ddr5-rtx5060ti-8gb.jpg",
+      "availability": "in_stock",
+      "extracted_at": "2026-12-28T16:34:23.775Z"
+    },
+    {
+      "name": "PC Gamer Ryzen 5 5500/16GB/512GB...",
+      "price": 13743,
+      "currency": "MAD",
+      "url": "https://www.ultrapc.ma/amd-ryzen-5/10228-pc-gamer-ryzen-5-5500-16gb-512gb-ssd-rtx5060ti-8gb.html",
+      "image": "https://www.ultrapc.ma/70925-large_banner/pc-gamer-ryzen-5-5500-16gb-512gb-ssd-rtx5060ti-8gb.jpg",
+      "availability": "in_stock",
+      "extracted_at": "2026-12-28T16:34:25.350Z"
+    },
+    {
+      "name": "PC Gamer UltraPC Ryzen 7 9700X/32GB...",
+      "price": 29009,
+      "currency": "MAD",
+      "url": "https://www.ultrapc.ma/amd-ryzen-7/9878-pc-gamer-ultrapc-ryzen-7-9700x-32gb-ddr5-1tb-ssd-rtx5070.html",
+      "image": "https://www.ultrapc.ma/86212-large_banner/pc-gamer-ultrapc-ryzen-7-9700x-32gb-ddr5-1tb-ssd-rtx5070.jpg",
+      "availability": "in_stock",
+      "extracted_at": "2026-12-28T16:34:25.351Z"
+    },
+    {
+      "name": "PC Gamer UltraPC Ryzen 7 7700/16GB...",
+      "price": 18459,
+      "currency": "MAD",
+      "url": "https://www.ultrapc.ma/amd-ryzen-7/9378-pc-gamer-ultrapc-ryzen-7-7700-32gb-ddr5-1tb-ssd-rtx3060-12g.html",
+      "image": "https://www.ultrapc.ma/87935-large_banner/pc-gamer-ultrapc-ryzen-7-7700-32gb-ddr5-1tb-ssd-rtx3060-12g.jpg",
+      "availability": "in_stock",
+      "extracted_at": "2026-12-28T16:34:25.352Z"
+    },
+    {
+      "name": "PC Gamer UltraPC Ryzen 7 5700X/512Go...",
+      "price": 13289,
+      "currency": "MAD",
+      "url": "https://www.ultrapc.ma/amd-ryzen-7/5671-pc-gamer-ultrapc-ryzen-7-5700x-512gb-ssd-16gb-rtx3060-12gb.html",
+      "image": "https://www.ultrapc.ma/88315-large_banner/pc-gamer-ultrapc-ryzen-7-5700x-512gb-ssd-16gb-rtx3060-12gb.jpg",
+      "availability": "in_stock",
+      "extracted_at": "2026-12-28T16:34:25.353Z"
+    },
+    {
+      "name": "PC Gamer UltraPC Ryzen 7 5800X/1TB...",
+      "price": 14679,
+      "currency": "MAD",
+      "url": "https://www.ultrapc.ma/amd-ryzen-7/4226-pc-gamer-ultrapc-ryzen-7-5800x-1tb-ssd-32gb-rtx3060-12gb.html",
+      "image": "https://www.ultrapc.ma/87879-large_banner/pc-gamer-ultrapc-ryzen-7-5800x-1tb-ssd-32gb-rtx3060-12gb.jpg",
+      "availability": "in_stock",
+      "extracted_at": "2026-12-28T16:34:25.353Z"
+    },
+    {
+      "name": "PC Gamer UltraPC Intel Core i5...",
+      "price": 14852,
+      "currency": "MAD",
+      "url": "https://www.ultrapc.ma/intel-core-i5/11766-pc-gamer-ultrapc-intel-core-i5-14400f512gb-ssd16gbrtx5060ti-8g.html",
+      "image": "https://www.ultrapc.ma/70975-large_banner/pc-gamer-ultrapc-intel-core-i5-14400f512gb-ssd16gbrtx5060ti-8g.jpg",
+      "availability": "in_stock",
+      "extracted_at": "2026-12-28T16:34:25.354Z"
+    },
+    {
+      "name": "PC Gamer UltraPC Ryzen 7 7700X/1TB...",
+      "price": 35319,
+      "currency": "MAD",
+      "url": "https://www.ultrapc.ma/amd-ryzen-7/11135-pc-gamer-ultrapc-ryzen-7-7700x-1tb-ssd-32gb-ddr5-rtx5070ti.html",
+      "image": "https://www.ultrapc.ma/91071-large_banner/pc-gamer-ultrapc-ryzen-7-7700x-1tb-ssd-32gb-ddr5-rtx5070ti.jpg",
+      "availability": "in_stock",
+      "extracted_at": "2026-12-28T16:34:25.355Z"
+    },
+    {
+      "name": "PC Gamer Ultrapc Ryzen 7 7700/1TB SSD/32GB...",
+      "price": 21652,
+      "currency": "MAD",
+      "url": "https://www.ultrapc.ma/amd-ryzen-7/11128-pc-gamer-r7-7700-1tb-ssd-32gb-ddr5-rtx5060.html",
+      "image": "https://www.ultrapc.ma/86199-large_banner/pc-gamer-r7-7700-1tb-ssd-32gb-ddr5-rtx5060.jpg",
+      "availability": "in_stock",
+      "extracted_at": "2026-12-28T16:34:25.356Z"
+    },
+    {
+      "name": "PC Gamer UltraPC Ryzen 7 5700X/1TB...",
+      "price": 28909,
+      "currency": "MAD",
+      "url": "https://www.ultrapc.ma/amd-ryzen-7/11122-pc-gamer-ultrapc-ryzen-7-5700x1tb-ssd32gbrtx5070ti.html",
+      "image": "https://www.ultrapc.ma/91072-large_banner/pc-gamer-ultrapc-ryzen-7-5700x1tb-ssd32gbrtx5070ti.jpg",
+      "availability": "in_stock",
+      "extracted_at": "2026-12-28T16:34:25.357Z"
+    },
+    {
+      "name": "PC Gamer UltraPC Ryzen 5 7600/32GB...",
+      "price": 27069,
+      "currency": "MAD",
+      "url": "https://www.ultrapc.ma/amd-ryzen-5/11092-pc-gamer-ultrapc-ryzen-5-7600-32gb-ddr5-1tb-ssd-rtx5070.html",
+      "image": "https://www.ultrapc.ma/91163-large_banner/pc-gamer-ultrapc-ryzen-5-7600-32gb-ddr5-1tb-ssd-rtx5070.jpg",
+      "availability": "in_stock",
+      "extracted_at": "2026-12-28T16:34:25.358Z"
+    },
+    {
+      "name": "PC Gamer UltraPC Ryzen 5 7600/16GB...",
+      "price": 18784,
+      "currency": "MAD",
+      "url": "https://www.ultrapc.ma/amd-ryzen-5/11090-pc-gamer-ultrapc-ryzen-5-7600-16gb-ddr5-512gb-ssd-rtx5060ti-8gb.html",
+      "image": "https://www.ultrapc.ma/89879-large_banner/pc-gamer-ultrapc-ryzen-5-7600-16gb-ddr5-512gb-ssd-rtx5060ti-8gb.jpg",
+      "availability": "in_stock",
+      "extracted_at": "2026-12-28T16:34:25.359Z"
+    },
+    {
+      "name": "PC Gamer UltraPC Ryzen 5 7600/16GB...",
+      "price": 18484,
+      "currency": "MAD",
+      "url": "https://www.ultrapc.ma/amd-ryzen-5/11089-pc-gamer-ultrapc-ryzen-5-7600-16gb-ddr5-512gb-ssd-rtx5060.html",
+      "image": "https://www.ultrapc.ma/86699-large_banner/pc-gamer-ultrapc-ryzen-5-7600-16gb-ddr5-512gb-ssd-rtx5060.jpg",
+      "availability": "in_stock",
+      "extracted_at": "2026-12-28T16:34:25.360Z"
+    },
+    {
+      "name": "PC Gamer UltraPC Ryzen 7 5700X/1TB...",
+      "price": 22589,
+      "currency": "MAD",
+      "url": "https://www.ultrapc.ma/amd-ryzen-7/10406-pc-gamer-ultrapc-ryzen-7-5700x-1tb-ssd-32gb-rtx5070.html",
+      "image": "https://www.ultrapc.ma/86808-large_banner/pc-gamer-ultrapc-ryzen-7-5700x-1tb-ssd-32gb-rtx5070.jpg",
+      "availability": "in_stock",
+      "extracted_at": "2026-12-28T16:34:25.361Z"
+    },
+    {
+      "name": "PC Gamer Ryzen 7 5800X/16GB/1TB SSD/RTX5060",
+      "price": 14952,
+      "currency": "MAD",
+      "url": "https://www.ultrapc.ma/amd-ryzen-7/10262-pc-gamer-ryzen-7-5800x-32gb-1tb-ssd-rtx5060.html",
+      "image": "https://www.ultrapc.ma/86201-large_banner/pc-gamer-ryzen-7-5800x-32gb-1tb-ssd-rtx5060.jpg",
+      "availability": "in_stock",
+      "extracted_at": "2026-12-28T16:34:25.362Z"
+    },
+    {
+      "name": "PC Gamer Ultrapc Ryzen 7 5800X/16GB/1TB...",
+      "price": 16672,
+      "currency": "MAD",
+      "url": "https://www.ultrapc.ma/amd-ryzen-7/10224-pc-gamer-ultrapc-ryzen-7-5800x16gb1tb-ssdrtx5060ti-8g.html",
+      "image": "https://www.ultrapc.ma/86809-large_banner/pc-gamer-ultrapc-ryzen-7-5800x16gb1tb-ssdrtx5060ti-8g.jpg",
+      "availability": "in_stock",
+      "extracted_at": "2026-12-28T16:34:25.362Z"
+    },
+    {
+      "name": "PC Gamer Ryzen 7 5700X/16GB/512GB...",
+      "price": 15402,
+      "currency": "MAD",
+      "url": "https://www.ultrapc.ma/amd-ryzen-7/10223-pc-gamer-ryzen-7-5700x-16gb-1tb-ssd-rtx5060ti-8gb.html",
+      "image": "https://www.ultrapc.ma/70932-large_banner/pc-gamer-ryzen-7-5700x-16gb-1tb-ssd-rtx5060ti-8gb.jpg",
+      "availability": "in_stock",
+      "extracted_at": "2026-12-28T16:34:25.363Z"
+    },
+    {
+      "name": "PC Gamer Ryzen 5 5600/16GB/512GB...",
+      "price": 14102,
+      "currency": "MAD",
+      "url": "https://www.ultrapc.ma/amd-ryzen-5/10222-pc-gamer-ryzen-5-5600-16gb-512gb-ssd-rtx5060ti-8gb.html",
+      "image": "https://www.ultrapc.ma/70928-large_banner/pc-gamer-ryzen-5-5600-16gb-512gb-ssd-rtx5060ti-8gb.jpg",
+      "availability": "unverified",
+      "extracted_at": "2026-12-28T16:34:25.364Z"
+    },
+    {
+      "name": "PC Gamer Ryzen 5 5600X/16GB/512GB...",
+      "price": 14642,
+      "currency": "MAD",
+      "url": "https://www.ultrapc.ma/amd-ryzen-5/10221-pc-gamer-ryzen-5-5600x-16gb-512gb-ssd-rtx5060ti-8gb.html",
+      "image": "https://www.ultrapc.ma/70930-large_banner/pc-gamer-ryzen-5-5600x-16gb-512gb-ssd-rtx5060ti-8gb.jpg",
+      "availability": "in_stock",
+      "extracted_at": "2026-12-28T16:34:25.367Z"
+    },
+    {
+      "name": "PC Gamer UltraPC Ryzen 7 9700X/32GB...",
+      "price": 34869,
+      "currency": "MAD",
+      "url": "https://www.ultrapc.ma/amd-ryzen-7/9876-pc-gamer-ultrapc-ryzen-7-9700x-32gb-ddr5-1tb-ssd-rtx5070-ti.html",
+      "image": "https://www.ultrapc.ma/91074-large_banner/pc-gamer-ultrapc-ryzen-7-9700x-32gb-ddr5-1tb-ssd-rtx5070-ti.jpg",
+      "availability": "in_stock",
+      "extracted_at": "2026-12-28T16:34:25.369Z"
+    },
+    {
+      "name": "PC Gamer UltraPC Ryzen 7 7700/32GB...",
+      "price": 28039,
+      "currency": "MAD",
+      "url": "https://www.ultrapc.ma/amd-ryzen-7/9872-pc-gamer-ultrapc-ryzen-7-7700-32gb-ddr5-1tb-ssd-rtx5070.html",
+      "image": "https://www.ultrapc.ma/86213-large_banner/pc-gamer-ultrapc-ryzen-7-7700-32gb-ddr5-1tb-ssd-rtx5070.jpg",
+      "availability": "in_stock",
+      "extracted_at": "2026-12-28T16:34:25.370Z"
+    },
+    {
+      "name": "PC Gamer Ultrapc Ryzen 5 5600X/32GB/1TB...",
+      "price": 22209,
+      "currency": "MAD",
+      "url": "https://www.ultrapc.ma/amd-ryzen-5/9843-pc-gamer-ryzen-5-5600x-16gb-1tb-ssd-rtx5070.html",
+      "image": "https://www.ultrapc.ma/86810-large_banner/pc-gamer-ryzen-5-5600x-16gb-1tb-ssd-rtx5070.jpg",
+      "availability": "in_stock",
+      "extracted_at": "2026-12-28T16:34:25.371Z"
+    },
+    {
+      "name": "PC Gamer Ultrapc Intel Core i7 14700KF/1TB...",
+      "price": 36509,
+      "currency": "MAD",
+      "url": "https://www.ultrapc.ma/intel-core-i7/9759-pc-gamer-i7-14700kf-1tb-ssd-32gb-ddr5-rtx5070ti.html",
+      "image": "https://www.ultrapc.ma/91078-large_banner/pc-gamer-i7-14700kf-1tb-ssd-32gb-ddr5-rtx5070ti.jpg",
+      "availability": "in_stock",
+      "extracted_at": "2026-12-28T16:34:25.372Z"
+    },
+    {
+      "name": "PC Gamer UltraPC Ryzen 7 5800X/1TB...",
+      "price": 23239,
+      "currency": "MAD",
+      "url": "https://www.ultrapc.ma/amd-ryzen-7/9730-pc-gamer-ultrapc-ryzen-7-5800x-1tb-ssd-32gb-rtx5070.html",
+      "image": "https://www.ultrapc.ma/86811-large_banner/pc-gamer-ultrapc-ryzen-7-5800x-1tb-ssd-32gb-rtx5070.jpg",
+      "availability": "in_stock",
+      "extracted_at": "2026-12-28T16:34:25.373Z"
+    },
+    {
+      "name": "PC Gamer UltraPC Ryzen 5 7600/16GB...",
+      "price": 16819,
+      "currency": "MAD",
+      "url": "https://www.ultrapc.ma/amd-ryzen-5/7553-pc-gamer-ultrapc-ryzen-5-7600-16gb-ddr5-512gb-ssd-rtx3060-12gb.html",
+      "image": "https://www.ultrapc.ma/88312-large_banner/pc-gamer-ultrapc-ryzen-5-7600-16gb-ddr5-512gb-ssd-rtx3060-12gb.jpg",
+      "availability": "in_stock",
+      "extracted_at": "2026-12-28T16:34:25.374Z"
+    },
+    {
+      "name": "PC Gamer UltraPC Ryzen 5 5600/16GB/512GB...",
+      "price": 12529,
+      "currency": "MAD",
+      "url": "https://www.ultrapc.ma/amd-ryzen-5/5670-pc-gamer-ultrapc-ryzen-5-560016gb512gb-ssdrtx3060-12gb.html",
+      "image": "https://www.ultrapc.ma/88310-large_banner/pc-gamer-ultrapc-ryzen-5-560016gb512gb-ssdrtx3060-12gb.jpg",
+      "availability": "in_stock",
+      "extracted_at": "2026-12-28T16:34:25.375Z"
+    },
+    {
+      "name": "PC Gamer UltraPC Édition XTRMLAB Ryzen 7...",
+      "price": 30272,
+      "currency": "MAD",
+      "url": "https://www.ultrapc.ma/amd-ryzen-7/12924-pc-gamer-ultrapc-edition-xtrmlab-ryzen-7-7700-32gb-ddr5-1tb-ssd-rtx5070.html",
+      "image": "https://www.ultrapc.ma/88238-large_banner/pc-gamer-ultrapc-edition-xtrmlab-ryzen-7-7700-32gb-ddr5-1tb-ssd-rtx5070.jpg",
+      "availability": "in_stock",
+      "extracted_at": "2026-12-28T16:34:25.376Z"
+    },
+    {
+      "name": "PC Gamer UltraPC Édition DeepCool Ryzen 7...",
+      "price": 30423,
+      "currency": "MAD",
+      "url": "https://www.ultrapc.ma/amd-ryzen-7/12917-pc-gamer-ultrapc-edition-deepcool-ryzen-7-8700f-32gb-ddr5-1tb-ssd-rtx5070.html",
+      "image": "https://www.ultrapc.ma/88231-large_banner/pc-gamer-ultrapc-edition-deepcool-ryzen-7-8700f-32gb-ddr5-1tb-ssd-rtx5070.jpg",
+      "availability": "in_stock",
+      "extracted_at": "2026-12-28T16:34:25.377Z"
+    },
+    {
+      "name": "PC Gamer UltraPC Édition ASUS Ryzen 7...",
+      "price": 19991,
+      "currency": "MAD",
+      "url": "https://www.ultrapc.ma/amd-ryzen-7/12910-pc-gamer-ultrapc-edition-asus-ryzen-7-5700x-32gb-1tb-ssd-rtx5060.html",
+      "image": "https://www.ultrapc.ma/88224-large_banner/pc-gamer-ultrapc-edition-asus-ryzen-7-5700x-32gb-1tb-ssd-rtx5060.jpg",
+      "availability": "in_stock",
+      "extracted_at": "2026-12-28T16:34:25.378Z"
+    },
+    {
+      "name": "PC Gamer UltraPC Ryzen 7 7800X3D/1TB...",
+      "price": 24342,
+      "currency": "MAD",
+      "url": "https://www.ultrapc.ma/amd-ryzen-7/11908-pc-gamer-ultrapc-ryzen-7-7800x3d1tb-ssd32gb-ddr5rtx-5060ti-8g.html",
+      "image": "https://www.ultrapc.ma/86102-large_banner/pc-gamer-ultrapc-ryzen-7-7800x3d1tb-ssd32gb-ddr5rtx-5060ti-8g.jpg",
+      "availability": "in_stock",
+      "extracted_at": "2026-12-28T16:34:25.379Z"
+    },
+    {
+      "name": "PC Gamer UltraPC Ryzen 5 5655G/1TB...",
+      "price": 6119,
+      "currency": "MAD",
+      "url": "https://www.ultrapc.ma/amd-ryzen-5/11779-pc-gamer-ultrapc-ryzen-5-5655g480gb-ssd16gbradeon-vega7.html",
+      "image": "https://www.ultrapc.ma/91282-large_banner/pc-gamer-ultrapc-ryzen-5-5655g480gb-ssd16gbradeon-vega7.jpg",
+      "availability": "in_stock",
+      "extracted_at": "2026-12-28T16:34:25.380Z"
+    },
+    {
+      "name": "PC Gamer UltraPC Ryzen 5 5655G/1TB...",
+      "price": 5559,
+      "currency": "MAD",
+      "url": "https://www.ultrapc.ma/amd-ryzen-5/11778-pc-gamer-ultrapc-ryzen-5-5655g480gb-ssd8gbradeon-vega7.html",
+      "image": "https://www.ultrapc.ma/91281-large_banner/pc-gamer-ultrapc-ryzen-5-5655g480gb-ssd8gbradeon-vega7.jpg",
+      "availability": "in_stock",
+      "extracted_at": "2026-12-28T16:34:25.387Z"
+    },
+    {
+      "name": "PC Gamer UltraPC Ryzen 5 7600X/1TB...",
+      "price": 27519,
+      "currency": "MAD",
+      "url": "https://www.ultrapc.ma/amd-ryzen-5/11097-pc-gamer-ultrapc-ryzen-r5-7600x-1tb-ssd-32gb-ddr5-rtx5070.html",
+      "image": "https://www.ultrapc.ma/86813-large_banner/pc-gamer-ultrapc-ryzen-r5-7600x-1tb-ssd-32gb-ddr5-rtx5070.jpg",
+      "availability": "in_stock",
+      "extracted_at": "2026-12-28T16:34:25.387Z"
+    }
+  ],
+  "errors": []
+}

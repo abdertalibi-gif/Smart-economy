@@ -73,6 +73,7 @@ describe('Node/Express Real-Time Scraping Monitor & SSE', () => {
   let baseUrl = '';
   const prevApiKey = process.env.SCRAPER_API_KEY;
   const prevDbUrl = process.env.DATABASE_URL;
+  const prevPythonApiBaseUrl = process.env.PYTHON_API_BASE_URL;
 
   beforeEach(async () => {
     resetRuntimeScrapingForTests();
@@ -90,6 +91,8 @@ describe('Node/Express Real-Time Scraping Monitor & SSE', () => {
     else process.env.SCRAPER_API_KEY = prevApiKey;
     if (prevDbUrl === undefined) delete process.env.DATABASE_URL;
     else process.env.DATABASE_URL = prevDbUrl;
+    if (prevPythonApiBaseUrl === undefined) delete process.env.PYTHON_API_BASE_URL;
+    else process.env.PYTHON_API_BASE_URL = prevPythonApiBaseUrl;
 
     if (server) {
       await new Promise<void>((resolve) => server!.close(() => resolve()));
@@ -116,6 +119,70 @@ describe('Node/Express Real-Time Scraping Monitor & SSE', () => {
       body: JSON.stringify({ source: 'jumia', max_pages: 1 }),
     });
     expect(invalidKeyRes.status).toBe(401);
+  });
+
+  it('forwards Amazon Original multipart requests to the Python API instead of returning the /api 404', async () => {
+    let forwardedPath = '';
+    let forwardedAuthorization = '';
+    let forwardedContentType = '';
+    let forwardedBody = '';
+    const pythonApi = http.createServer((req, res) => {
+      const chunks: Buffer[] = [];
+      req.on('data', (chunk: Buffer) => chunks.push(chunk));
+      req.on('end', () => {
+        forwardedPath = req.url || '';
+        forwardedAuthorization = req.headers.authorization || '';
+        forwardedContentType = req.headers['content-type'] || '';
+        forwardedBody = Buffer.concat(chunks).toString('utf8');
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({
+          success: true,
+          products: [],
+          total_products: 0,
+          valid_products: 0,
+          errors: [],
+          execution_info: {
+            query: 'camera',
+            max_pages: 2,
+            execution_mode: 'amazon_original',
+            timestamp: '2026-12-29T14:00:00Z',
+          },
+        }));
+      });
+    });
+    await new Promise<void>((resolve) => pythonApi.listen(0, '127.0.0.1', resolve));
+    const address = pythonApi.address();
+    if (!address || typeof address === 'string') throw new Error('Python API test server failed to start.');
+    process.env.PYTHON_API_BASE_URL = `http://127.0.0.1:${address.port}/api/v1`;
+
+    try {
+      const formData = new FormData();
+      formData.set('query', 'camera');
+      formData.set('max_pages', '2');
+      const response = await fetch(`${baseUrl}/scraping/amazon/original`, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${TEST_API_KEY}` },
+        body: formData,
+      });
+
+      expect(response.status).toBe(200);
+      expect(response.headers.get('content-type')).toContain('application/json');
+      expect(forwardedPath).toBe('/api/v1/scraping/amazon/original');
+      expect(forwardedAuthorization).toBe(`Bearer ${TEST_API_KEY}`);
+      expect(forwardedContentType).toMatch(/^multipart\/form-data; boundary=/);
+      expect(forwardedBody).toContain('name="query"');
+      expect(forwardedBody).toContain('camera');
+      expect(forwardedBody).toContain('name="max_pages"');
+      expect(forwardedBody).toContain('2');
+      expect(await response.json()).toMatchObject({
+        success: true,
+        execution_info: { execution_mode: 'amazon_original' },
+      });
+    } finally {
+      await new Promise<void>((resolve, reject) => {
+        pythonApi.close((err) => err ? reject(err) : resolve());
+      });
+    }
   });
 
   it('streams all real scraping events over SSE and reports PARTIAL_SUCCESS when Postgres DB is not configured', async () => {

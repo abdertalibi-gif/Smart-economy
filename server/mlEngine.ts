@@ -30,23 +30,23 @@ export type ProductSubCategory =
   | 'audio'
   | 'peripheral'
   | 'storage_network'
+  | 'home_appliance'
   | 'other';
 
 export function inferSubCategory(product: Pick<ProductRecord, 'name' | 'category'>): ProductSubCategory {
   const n = (product.name || '').toLowerCase();
-  const c = (product.category || '').toLowerCase();
   if (/support\s*mural|support\s*tv|wall\s*mount|bras\s*tv|fixation\s*tv/.test(n)) return 'mount_support';
   if (/projecteur|vidéoprojecteur|videoprojecteur|datashow|projector/.test(n)) return 'projector';
   if (/tv\s*box|android\s*box|box\s*tv|stick\s*tv|mi\s*box|fire\s*tv|décodeur|recepteur/.test(n)) return 'tv_box';
   if (/smart\s*tv|qled|oled|uhd|crystal\s*uhd|téléviseur|televiseur|\btv\s*\d{2}|\b\d{2}\s*(?:pouces|"|inch)/.test(n)) return 'tv';
+  if (/chauffage|mixeur|blender|aspirateur|cafetière|cafetiere|ventilateur|fer\s*à\s*repasser|micro[-\s]?onde|réfrigérateur|refrigerateur|climatiseur|lave[-\s]?linge|machine\s*à\s*laver|bouilloire|friteuse|grille[-\s]?pain|sèche[-\s]?cheveux|seche[-\s]?cheveux|hachoir|pétrin|petrin/.test(n)) return 'home_appliance';
   if (/pc\s*gamer|setup\s*complet|ryzen\s*\d|i[3579]-\d{4,}|rtx\s*\d{4}|gtx\s*\d{4}/.test(n) && !/portable|laptop/.test(n)) return 'desktop_pc';
-  if (/pc\s*portable|laptop|macbook|notebook|ultrabook|thinkpad|ideapad|vivobook|zenbook/.test(n)) return 'laptop_pc';
-  if (/smartphone|galaxy\s*a\d|iphone|redmi|xiaomi|itel|infinix|tecno|oppo|realme/.test(n) && !/coque|verre|protection|cable|chargeur|étui|etui/.test(n)) return 'smartphone';
-  if (/câble|cable|adaptateur|chargeur|hdmi|multiprise|coque|verre|antenne|télécommande|telecommande/.test(n)) return 'cable_accessory';
-  if (/casque|écouteur|ecouteur|headphone|earbud|airpod|haut-parleur|enceinte|soundbar|barre de son|speaker/.test(n)) return 'audio';
-  if (/souris|clavier|mouse|keyboard|webcam|micro|manette/.test(n)) return 'peripheral';
-  if (/ssd|hdd|disque|clé usb|routeur|switch|wifi|repeater|répéteur/.test(n)) return 'storage_network';
-  if (c.includes('informatique') || c.includes('computing')) return 'laptop_pc';
+  if (/pc\s*portable|laptop|macbook|notebook|ultrabook|thinkpad|ideapad|vivobook|zenbook|latitude|inspiron|pavilion|elitebook|chromebook/.test(n)) return 'laptop_pc';
+  if (/smartphone|galaxy\s*a\d|iphone|redmi|xiaomi|itel|infinix|tecno|oppo|realme/.test(n) && !/coque|verre|protection|câble|cable|chargeur|étui|etui/.test(n)) return 'smartphone';
+  if (/barre\s*de\s*son|soundbar|home\s*cinéma|home\s*cinema|casque|écouteur|ecouteur|headphone|earbud|airpod|haut[-\s]?parleur|enceinte|speaker|subwoofer|caisson\s*de\s*basses/.test(n)) return 'audio';
+  if (/tapis\s*de\s*souris|souris|clavier|mouse|keyboard|webcam|microphone|\bmicro\b|manette/.test(n)) return 'peripheral';
+  if (/ssd|hdd|disque\s*dur|clé\s*usb|cle\s*usb|routeur|switch\s*réseau|wifi|repeater|répéteur/.test(n)) return 'storage_network';
+  if (/câble|cable|adaptateur|chargeur|hdmi|multiprise|coque|verre\s*trempé|antenne|télécommande|telecommande/.test(n)) return 'cable_accessory';
   return 'other';
 }
 

@@ -37,6 +37,31 @@ export interface DashboardSummary {
   }[];
 }
 
+export interface AmazonOriginalProduct {
+  title: string;
+  price: number | null;
+  currency: string;
+  rating: number | null;
+  url: string;
+  collected_at: string;
+  availability: string;
+}
+
+export interface AmazonOriginalScrapeResponse {
+  success: boolean;
+  products: AmazonOriginalProduct[];
+  total_products: number;
+  valid_products: number;
+  errors: string[];
+  execution_info: {
+    query: string;
+    max_pages: number;
+    execution_mode: string;
+    timestamp: string;
+    error?: string;
+  };
+}
+
 interface BackendProductOut {
   id: number;
   name: string;
@@ -155,6 +180,7 @@ interface BackendReviewOut {
   verification_status?: string;
   review_date: string;
   collected_at: string;
+  sentiment_label?: string | null;
 }
 
 interface BackendScrapingProgressOut {
@@ -572,6 +598,12 @@ export const intelligenceService = {
       sourceUrl: r.source_url ?? null,
       verificationStatus: r.verification_status ?? 'verified',
       verifiedPurchase: r.verification_status === 'verified',
+      sentimentLabel:
+        r.sentiment_label === 'positive' ||
+        r.sentiment_label === 'neutral' ||
+        r.sentiment_label === 'negative'
+          ? r.sentiment_label
+          : undefined,
     }));
   },
 
@@ -920,18 +952,23 @@ export const intelligenceService = {
     source: 'amazon' | 'jumia' | 'ultrapc',
     apiKey: string,
     maxPages = 1,
-    baseUrl = DEFAULT_API_CONFIG.baseUrl
+    baseUrl = DEFAULT_API_CONFIG.baseUrl,
+    targetUrl?: string
   ): Promise<ScrapingJobRecord> {
     const trimmedKey = apiKey.trim();
     const headers: Record<string, string> = trimmedKey
       ? { Authorization: `Bearer ${trimmedKey}` }
       : {};
+    const payload: Record<string, unknown> = { source, max_pages: maxPages };
+    if (targetUrl && targetUrl.trim()) {
+      payload.target_url = targetUrl.trim();
+    }
     const j = await apiRequest<BackendScrapingJobOut>(
       '/scraping/jobs/start',
       {
         method: 'POST',
         headers,
-        body: JSON.stringify({ source, max_pages: maxPages }),
+        body: JSON.stringify(payload),
       },
       baseUrl,
       15000

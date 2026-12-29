@@ -470,9 +470,10 @@ describe('Frontend Real-Time Scraping Monitor', () => {
     await waitFor(() => expect(screen.getByText('Jumia Maroc')).toBeInTheDocument());
 
     // Source already has activeJobId=900 -> its Run button must show Running… and be disabled,
-    // and Amazon must show BLOCKED and be disabled.
-    const blockedButton = screen.getByRole('button', { name: /BLOCKED/i });
-    expect(blockedButton).toBeDisabled();
+    // and Amazon Run button is now enabled (local import remains available as fallback).
+    const amazonButtons = screen.getAllByRole('button', { name: /Run Scraping/i });
+    expect(amazonButtons.length).toBeGreaterThanOrEqual(1);
+    expect(amazonButtons.some((btn) => !(btn as HTMLButtonElement).disabled)).toBe(true);
 
     const activeTriggerButtons = screen.getAllByRole('button', { name: /Running…/i });
     expect(activeTriggerButtons.length).toBeGreaterThanOrEqual(1);

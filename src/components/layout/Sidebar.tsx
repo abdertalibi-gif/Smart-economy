@@ -92,9 +92,6 @@ export function Sidebar({
             <div className="font-display text-sm font-bold tracking-tight text-[var(--text-primary)] truncate">
               Smart E-Commerce
             </div>
-            <div className="text-[11px] text-[var(--text-muted)] truncate">
-              Intelligence Suite
-            </div>
           </div>
         </div>
         <button
@@ -147,15 +144,6 @@ export function Sidebar({
           </div>
         ))}
       </nav>
-
-      {/* Academic Attribution Footer */}
-      <div className="px-4 py-3.5 border-t border-[var(--border-subtle)] text-[11px] text-[var(--text-muted)] space-y-0.5 shrink-0">
-        <div className="font-medium text-[var(--text-secondary)] flex items-center gap-1.5">
-          <Sparkles className="h-3 w-3 text-[#06B6D4] shrink-0" />
-          <span className="truncate">Master SDIA · FS Meknès</span>
-        </div>
-        <div className="truncate">Université Moulay Ismaïl</div>
-      </div>
     </div>
   );
 
