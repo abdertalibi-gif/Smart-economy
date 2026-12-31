@@ -2106,6 +2106,9 @@ apiRouter.get('/ml/status', (_req: Request, res: Response) => {
         eligible_series: quality.counts.forecast_eligible_series,
         last_trained_at: null,
         metrics: null,
+        message: quality.readiness.forecasting
+          ? `${quality.counts.forecast_eligible_series} série(s) éligible(s) (≥6 relevés) — calcul à la demande par produit.`
+          : 'Aucune série n’atteint 6 relevés chronologiques pour la prévision.',
       },
     },
     data_readiness: quality.readiness,

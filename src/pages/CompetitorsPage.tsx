@@ -3,9 +3,7 @@ import {
   Bar,
   BarChart,
   CartesianGrid,
-  Cell,
   Legend,
-  ReferenceLine,
   ResponsiveContainer,
   Tooltip,
   XAxis,
@@ -47,18 +45,6 @@ export function CompetitorsPage({
     if (!competitors) return [];
     return competitors.filter((c) => platformFilter === 'all' || c.platform === platformFilter);
   }, [competitors, platformFilter]);
-
-  const pricePositionData = filtered.filter(
-    (c) => c.priceIndexVsMarket !== null && Number.isFinite(c.priceIndexVsMarket)
-  );
-  const priceIndexValues = pricePositionData.map((c) => c.priceIndexVsMarket ?? 100);
-  const priceIndexMin = Math.min(100, ...priceIndexValues);
-  const priceIndexMax = Math.max(100, ...priceIndexValues);
-  const priceIndexPadding = Math.max(2, (priceIndexMax - priceIndexMin) * 0.12);
-  const priceIndexDomain: [number, number] = [
-    Math.floor(priceIndexMin - priceIndexPadding),
-    Math.ceil(priceIndexMax + priceIndexPadding),
-  ];
 
   if (loading) return <LoadingSkeletonGrid rows={5} />;
   if (error || !competitors) {
@@ -115,89 +101,8 @@ export function CompetitorsPage({
         </Select>
       </div>
 
-      {/* Charts Row: Price Positioning Index + Rating Comparison */}
-      <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
-        <Card>
-          <CardHeader>
-            <CardTitle>
-              {lang === 'fr'
-                ? 'Positionnement Prix'
-                : 'Seller Price Positioning'}
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            {pricePositionData.length === 0 ? (
-              <div className="h-72 flex items-center justify-center text-center px-6 text-xs text-[var(--text-secondary)]">
-                {lang === 'fr'
-                  ? 'Aucun SKU commun dans la même devise entre plusieurs vendeurs pour calculer un indice prix comparatif.'
-                  : 'No shared SKU in the same currency across multiple sellers to compute a comparative price index.'}
-              </div>
-            ) : (
-              <div className="h-72 w-full">
-                <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={pricePositionData} margin={{ top: 10, right: 16, left: 0, bottom: 20 }}>
-                    <CartesianGrid stroke="var(--chart-grid)" strokeDasharray="3 3" vertical={false} />
-                    <XAxis
-                      dataKey="sellerName"
-                      stroke="var(--chart-axis)"
-                      tick={{ fill: 'var(--chart-axis)', fontSize: 11 }}
-                      axisLine={false}
-                      tickLine={false}
-                      tickFormatter={(v: string) => v.split(' ')[0]}
-                    />
-                    <YAxis
-                      domain={priceIndexDomain}
-                      stroke="var(--chart-axis)"
-                      tick={{ fill: 'var(--chart-axis)', fontSize: 11 }}
-                      axisLine={false}
-                      tickLine={false}
-                    />
-                    <ReferenceLine
-                      y={100}
-                      stroke="var(--text-secondary)"
-                      strokeDasharray="4 4"
-                      label={{
-                        value: lang === 'fr' ? 'Marché · 100' : 'Market · 100',
-                        position: 'insideTopRight',
-                        fill: 'var(--text-secondary)',
-                        fontSize: 11,
-                      }}
-                    />
-                    <Tooltip
-                      contentStyle={{
-                        backgroundColor: 'var(--chart-tooltip-bg)',
-                        borderColor: 'var(--border-subtle)',
-                        borderRadius: '0.75rem',
-                        fontSize: '12px',
-                        color: 'var(--text-primary)',
-                      }}
-                    />
-                    <Legend wrapperStyle={{ fontSize: '12px' }} />
-                    <Bar
-                      dataKey="priceIndexVsMarket"
-                      name={lang === 'fr' ? 'Indice Prix (Base 100)' : 'Price Index (Base 100)'}
-                      radius={[4, 4, 0, 0]}
-                    >
-                      {pricePositionData.map((competitor) => (
-                        <Cell
-                          key={competitor.id}
-                          fill={
-                            (competitor.priceIndexVsMarket ?? 100) < 100
-                              ? '#10B981'
-                              : (competitor.priceIndexVsMarket ?? 100) > 100
-                                ? '#F59E0B'
-                                : '#6366F1'
-                          }
-                        />
-                      ))}
-                    </Bar>
-                  </BarChart>
-                </ResponsiveContainer>
-              </div>
-            )}
-          </CardContent>
-        </Card>
-
+      {/* Stock Reliability Chart */}
+      <div className="grid grid-cols-1 gap-6">
         <Card>
           <CardHeader>
             <CardTitle>

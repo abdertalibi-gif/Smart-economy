@@ -383,15 +383,19 @@ export function AiInsightsPage({
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
         {modelCards.map(({ key, title, entry }) => {
           const hasRun = Boolean(entry.last_trained_at);
+          const isOnDemandReady = key === 'forecasting' && entry.state === 'ready' && !hasRun;
           const effectiveState = training
             ? 'training'
-            : entry.state === 'ready' && !hasRun
+            : entry.state === 'ready' && !hasRun && !isOnDemandReady
               ? 'insufficient_data'
               : entry.state;
           const meta = renderStateMeta(effectiveState, lang);
           const StatusIcon = meta.Icon;
-          const displayLabel =
-            !training && entry.state === 'ready' && !hasRun
+          const displayLabel = isOnDemandReady
+            ? lang === 'fr'
+              ? 'Prêt (à la demande)'
+              : 'Ready (on demand)'
+            : !training && entry.state === 'ready' && !hasRun
               ? lang === 'fr'
                 ? 'Aucun run exécuté'
                 : 'Not yet trained'
@@ -422,14 +426,28 @@ export function AiInsightsPage({
               </div>
               <div className="pt-2 border-t border-[var(--border-subtle)]/70 flex items-center justify-between gap-2 text-[11px]">
                 <span className="text-[var(--text-muted)]">
-                  {lang === 'fr' ? 'Dernier run' : 'Last run'}
+                  {isOnDemandReady
+                    ? lang === 'fr'
+                      ? 'Mode'
+                      : 'Mode'
+                    : lang === 'fr'
+                      ? 'Dernier run'
+                      : 'Last run'}
                 </span>
-                <span className={`font-mono ${hasRun ? 'text-[var(--text-primary)]' : 'text-[#F59E0B]'}`}>
+                <span
+                  className={`font-mono ${
+                    hasRun || isOnDemandReady ? 'text-[var(--text-primary)]' : 'text-[#F59E0B]'
+                  }`}
+                >
                   {hasRun
                     ? formatDateShort(entry.last_trained_at!, lang)
-                    : lang === 'fr'
-                      ? 'Non exécuté'
-                      : 'Never'}
+                    : isOnDemandReady
+                      ? lang === 'fr'
+                        ? 'À la demande'
+                        : 'On demand'
+                      : lang === 'fr'
+                        ? 'Non exécuté'
+                        : 'Never'}
                 </span>
               </div>
             </Card>

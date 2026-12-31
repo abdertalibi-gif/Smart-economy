@@ -1,0 +1,74 @@
+{
+  "site": "amazon",
+  "source": "amazon",
+  "scraped_at": "2026-12-31T21:43:37.922Z",
+  "date": "2026-12-31",
+  "status": "completed",
+  "products_count": 7,
+  "products": [
+    {
+      "name": "Dell Alienware 15.3\" WUXGA 165Hz Gaming Laptop, Ryzen 7 260, NVIDIA GeForce RTX 5060 8GB GDDR7, 16GB RAM, 2TB Storage (1TB SSD+1TB Docking Station), Backlit Keyboard, Num Pad, Win11 Pro, Nova Black",
+      "price": 14780.14,
+      "currency": "USD",
+      "url": "https://www.amazon.com/Dell-Alienware-GeForce-Storage-Keyboard/dp/B0HJ887ZNV/ref=sr_1_3",
+      "image": "https://m.media-amazon.com/images/I/81uLiZEKC7L._AC_UY218_.jpg",
+      "availability": "unverified",
+      "extracted_at": "2026-12-31T21:43:26.575Z"
+    },
+    {
+      "name": "Dell 15.6\" FHD Touchscreen Laptop | 13th Gen Intel Core i5-1334U | 8GB RAM | 512GB PCIe SSD | Wi-Fi 6 | 1080p Webcam | Copilot AI | HDMI | Business & Study Ready | Windows 11",
+      "price": 5689.39,
+      "currency": "USD",
+      "url": "https://www.amazon.com/Dell-Touchscreen-i5-1334U-Copilot-Business/dp/B0GT4RKHLB/ref=sr_1_5",
+      "image": "https://m.media-amazon.com/images/I/61bVfs-T2QL._AC_UY218_.jpg",
+      "availability": "unverified",
+      "extracted_at": "2026-12-31T21:43:26.575Z"
+    },
+    {
+      "name": "ASUS Vivobook Go 15 Laptop, 15.6” FHD 60Hz, AMD Ryzen 5 40, AMD Radeon Graphics, 8GB RAM, 512GB SSD, Military Grade, ErgoSense Keyboard, WiFi 6E, Windows 11, Cool Silver, E1504FA-AS54-S",
+      "price": 5741.16,
+      "currency": "USD",
+      "url": "https://www.amazon.com/ASUS-Vivobook-Graphics-ErgoSense-E1504FA-AS54-S/dp/B0GYMRPNVJ/ref=sr_1_7",
+      "image": "https://m.media-amazon.com/images/I/61XiWbe1-oL._AC_UY218_.jpg",
+      "availability": "unverified",
+      "extracted_at": "2026-12-31T21:43:26.575Z"
+    },
+    {
+      "name": "HP OmniBook 3 16\" 2K IPS Touchscreen Laptop, AMD Ryzen 5 CPU, 256GB Storage",
+      "price": 4912.84,
+      "currency": "USD",
+      "url": "https://www.amazon.com/HP-OmniBook-Touchscreen-Microsoft-Reduction/dp/B0HGBN7Y38/ref=sr_1_8",
+      "image": "https://m.media-amazon.com/images/I/71JEKmoXlDL._AC_UY218_.jpg",
+      "availability": "unverified",
+      "extracted_at": "2026-12-31T21:43:26.575Z"
+    },
+    {
+      "name": "HP OmniBook X Flip 2-in-1 Laptop, 16\" FHD+ OLED Touchscreen Display, AMD Ryzen AI 9 465, 32GB RAM, 1.5TB Storage (512GB SSD+1TB Docking Station), Copilot+ PC, Backlit Keyboard, Wi-Fi 7, Win 11, Silver",
+      "price": 12937.14,
+      "currency": "USD",
+      "url": "https://www.amazon.com/HP-OmniBook-Touchscreen-Display-Keyboard/dp/B0HK3HF5TJ/ref=sr_1_15",
+      "image": "https://m.media-amazon.com/images/I/81wrT8kAWqL._AC_UY218_.jpg",
+      "availability": "unverified",
+      "extracted_at": "2026-12-31T21:43:26.575Z"
+    },
+    {
+      "name": "Acer Nitro V 16 Gaming Laptop, 16\" 2K 165Hz IPS Display, Intel Core 7 240H 10-Core Processor(Upto 5.2GHz), NVIDIA GeForce RTX 5060, 16GB DDR5, 512GB SSD, RGB KB, Thunderbolt4, Win11 Home, w/Res Cooler",
+      "price": 12812.9,
+      "currency": "USD",
+      "url": "https://www.amazon.com/Acer-Display-10-Core-Processor-Thunderbolt4/dp/B0HSRKP8LP/ref=sr_1_17",
+      "image": "https://m.media-amazon.com/images/I/81hnL44f55L._AC_UY218_.jpg",
+      "availability": "unverified",
+      "extracted_at": "2026-12-31T21:43:26.575Z"
+    },
+    {
+      "name": "Panasonic Toughbook FZ-55 MK1 Rugged Laptop,14-in i7, 16GB, 512GB (Renewed)",
+      "price": 8279.01,
+      "currency": "USD",
+      "url": "https://www.amazon.com/Panasonic-ToughBook-FZ-55-MK1-Touchscreen/dp/B0G2Q2K3LF/ref=sr_1_28",
+      "image": "https://m.media-amazon.com/images/I/61kGA-BPBRL._AC_UY218_.jpg",
+      "availability": "unverified",
+      "extracted_at": "2026-12-31T21:43:26.575Z"
+    }
+  ],
+  "errors": []
+}
